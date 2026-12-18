@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { GetHoldem } from '../../components/get-holdem'
+import { STORE_PRICE } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: 'Holdem vs Dropshelf: Dropshelf Alternative for Windows',
@@ -48,11 +49,11 @@ const faqs = [
   },
   {
     q: "How does Holdem's price compare to Dropshelf's?",
-    a: 'Dropshelf is free with a 3-second wait, and Dropshelf Pro is a one-time in-app purchase (see its Store listing for the current price). Holdem is a one-time purchase on the Microsoft Store ($4.99 in the US) and has no wait timer. A free, open-source version with fewer features is also available.',
+    a: `Dropshelf is free with a 3-second wait, and Dropshelf Pro is a one-time in-app purchase (see its Store listing for the current price). Holdem is a one-time purchase on the Microsoft Store (${STORE_PRICE} in the US) and has no wait timer. A free, open-source version with fewer features is also available.`,
   },
   {
     q: 'What can Dropshelf do that Holdem cannot?',
-    a: 'Less than before. Both take files, folders, links, text snippets and web images, and both keep several shelves. Dropshelf lets you color shelves (a Pro feature) and shows favicons for web links. Holdem has no wait timer, and it has named shelves as tabs, edge peek, 25 languages, and drops of emails and attachments from classic Outlook.',
+    a: 'Less than before. Both take files, folders, links, text snippets and web images, and both keep several shelves. Dropshelf Pro lets you name and color shelves and can open a shelf when a new file lands in a watched folder. Dropshelf also shows favicons for web links. Holdem has no wait timer, and it has named shelves as tabs, edge peek, 25 languages, and drops of emails and attachments from classic Outlook.',
   },
   {
     q: 'How do the triggers compare?',
@@ -124,8 +125,8 @@ export default function VsDropshelfPage() {
               <tr>
                 <td className="px-4 py-3 font-medium">Pricing</td>
                 <td className="px-4 py-3">
-                  $4.99 one-time on the Microsoft Store. A free, open-source
-                  version with fewer features is also available.
+                  {STORE_PRICE} one-time on the Microsoft Store. A free,
+                  open-source version with fewer features is also available.
                 </td>
                 <td className="px-4 py-3">
                   Free with 3-second wait; Pro is a one-time in-app purchase

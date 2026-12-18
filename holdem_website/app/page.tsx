@@ -57,7 +57,7 @@ const faqSchema = {
 }
 
 const STORE_POINTS = [
-  'Everything in the open-source version: shake, hotkey, shelves, preview, image tools',
+  'Shake, hotkey, several shelves, preview and image tools',
   'Edge peek',
   'The new app icon',
   'Every new feature from here on',

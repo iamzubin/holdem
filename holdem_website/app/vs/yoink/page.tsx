@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { GetHoldem } from '../../components/get-holdem'
+import { STORE_PRICE } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: 'Holdem vs Yoink: Yoink Alternative for Windows',
@@ -48,7 +49,7 @@ const faqs = [
   },
   {
     q: 'How much does Yoink cost vs Holdem?',
-    a: 'Per the developer site and Mac App Store, Yoink is a $8.99 (US) one-time purchase, also available through Setapp, with a free trial on the developer website. Holdem is a one-time purchase on the Microsoft Store ($4.99 in the US). A free, open-source version with fewer features is also available.',
+    a: `Per the developer site and Mac App Store, Yoink is a $8.99 (US) one-time purchase, also available through Setapp, with a free trial on the developer website. Holdem is a one-time purchase on the Microsoft Store (${STORE_PRICE} in the US). A free, open-source version with fewer features is also available.`,
   },
   {
     q: "Does Holdem work like Yoink's shelf?",
@@ -137,8 +138,8 @@ export default function VsYoinkPage() {
               <tr>
                 <td className="px-4 py-3 font-medium">Pricing</td>
                 <td className="px-4 py-3">
-                  $4.99 one-time on the Microsoft Store. A free, open-source
-                  version with fewer features is also available.
+                  {STORE_PRICE} one-time on the Microsoft Store. A free,
+                  open-source version with fewer features is also available.
                 </td>
                 <td className="px-4 py-3">
                   $8.99 (US) one-time from the Mac App Store, direct, or Setapp;
@@ -294,14 +295,14 @@ export default function VsYoinkPage() {
           <Link href="/vs/droppoint">DropPoint</Link>.
         </p>
 
-        <h2>Pricing: $4.99 vs $8.99 once</h2>
+        <h2>Pricing: {STORE_PRICE} vs $8.99 once</h2>
         <p>
           Yoink uses the friendliest kind of commercial pricing. You pay $8.99
           once (US Mac App Store price; also sold direct and in Setapp), get
           free updates, and can try it first with the free trial from the
           developer&apos;s site. There is no subscription and no per-feature
           unlock. Holdem works the same way on Windows. It is a one-time
-          purchase on the Microsoft Store ($4.99 in the US) with no
+          purchase on the Microsoft Store ({STORE_PRICE} in the US) with no
           subscription. A free, open-source version with fewer features is also
           available. Neither app has a wait timer, unlike the freemium shelves
           on Windows and Mac. See <Link href="/pricing">pricing</Link> for

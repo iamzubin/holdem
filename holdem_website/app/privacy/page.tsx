@@ -3,7 +3,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Holdem',
+  title: 'Privacy policy',
   description:
     'What Holdem keeps on your computer, the optional usage data it sends, and what the website measures.',
   alternates: {

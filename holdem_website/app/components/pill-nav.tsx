@@ -38,6 +38,7 @@ export function PillNav() {
           href={STORE_URL}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Get Holdem from the Microsoft Store"
           className="bg-ink hover:bg-ink/85 ml-0.5 rounded-full px-3 py-1 font-medium text-white transition-colors"
         >
           Get

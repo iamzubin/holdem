@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { GetHoldem } from '../../components/get-holdem'
+import { STORE_PRICE } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: 'Holdem vs Dropover: Dropover Alternative for Windows',
@@ -48,7 +49,7 @@ const faqs = [
   },
   {
     q: "How does Holdem's price compare to Dropover's?",
-    a: 'Dropover is a free download with a 14-day full trial. After the trial, a 3-second wait applies unless you buy Dropover Pro ($6.99 one-time). Holdem is a one-time purchase on the Microsoft Store ($4.99 in the US) and has no wait timer. A free, open-source version with fewer features is also available.',
+    a: `Dropover is a free download with a 14-day full trial. After the trial, a 3-second wait applies unless you buy Dropover Pro ($6.99 one-time). Holdem is a one-time purchase on the Microsoft Store (${STORE_PRICE} in the US) and has no wait timer. A free, open-source version with fewer features is also available.`,
   },
   {
     q: "Does Holdem work like Dropover's shelf?",
@@ -134,8 +135,8 @@ export default function VsDropoverPage() {
               <tr>
                 <td className="px-4 py-3 font-medium">Pricing</td>
                 <td className="px-4 py-3">
-                  $4.99 one-time on the Microsoft Store. A free, open-source
-                  version with fewer features is also available.
+                  {STORE_PRICE} one-time on the Microsoft Store. A free,
+                  open-source version with fewer features is also available.
                 </td>
                 <td className="px-4 py-3">
                   Free download; Dropover Pro $6.99 one-time in-app purchase
@@ -276,7 +277,7 @@ export default function VsDropoverPage() {
           and DropPoint. See our <Link href="/vs">full comparison index</Link>.
         </p>
 
-        <h2>Pricing: $4.99 vs $6.99 once</h2>
+        <h2>Pricing: {STORE_PRICE} vs $6.99 once</h2>
         <p>
           Dropover follows the classic indie Mac model. The download is free and
           includes a fully working 14-day trial. After the trial you are not
@@ -285,8 +286,8 @@ export default function VsDropoverPage() {
           (per its Mac App Store listing; check the current price before
           buying). That is fair pricing for a mature app, but it still puts a
           wait on the core action. Holdem is a one-time purchase on the
-          Microsoft Store ($4.99 in the US). It never adds a wait timer, and
-          there is no subscription. A free, open-source version with fewer
+          Microsoft Store ({STORE_PRICE} in the US). It never adds a wait timer,
+          and there is no subscription. A free, open-source version with fewer
           features is also available. See <Link href="/pricing">pricing</Link>{' '}
           for details.
         </p>
