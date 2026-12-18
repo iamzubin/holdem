@@ -173,6 +173,22 @@
   "whatsNew": {
     "title": "Holdem {{version}} 新功能",
     "description": "以下是變更內容及其所在位置。",
+    "newTitle": "此版本的新功能",
+    "hideName": "不使用時隱藏暫存架。",
+    "hideText": "開啟 {{path}} 後，暫存架在你設定的時間內未被使用就會隱藏，無論以何種方式開啟，即使上面有項目。項目下次仍會在上面。",
+    "dragOutName": "拖曳出去時複製或移動。",
+    "dragOutText": "在 {{path}} 中選擇複製、移動或與檔案總管相同。Shift 仍為移動，Ctrl 仍為複製。",
+    "quietName": "安靜啟動。",
+    "quietText": "Holdem 隨 Windows 啟動時，螢幕上不再閃現空白視窗。",
+    "missingName": "已刪除的檔案更快離開暫存架。",
+    "missingText": "檔案已被刪除或移走的項目會在每次開啟暫存架時離開，而不只是在 Holdem 啟動時。",
+    "storeTitle": "Microsoft Store 中的 Holdem",
+    "storeName": "新功能將加入 Store 版本。",
+    "storeText": "此版本會繼續獲得錯誤修正。新功能現在加入 Microsoft Store 中的 Holdem，一次性購買，用於支持開發。",
+    "earlierTitle": "自 Holdem 3.1 以來的其他新功能",
+    "openShelfSettings": "開啟暫存架設定",
+    "screenEdgeName": "已移除螢幕邊緣選項。",
+    "screenEdgeText": "Holdem 3.2.0 可在您拖曳並停留在螢幕邊緣時開啟暫存架。此選項已移除，請改為在拖曳時晃動滑鼠，或按下快速鍵。",
     "changesTitle": "運作方式的變更",
     "changes": [
       {
@@ -186,10 +202,6 @@
       {
         "name": "拖放失敗時會顯示原因。",
         "text": "無法新增內容時，暫存架會顯示原因。按一下訊息上的「詳細資料」可查看更多資訊。"
-      },
-      {
-        "name": "已移除螢幕邊緣選項。",
-        "text": "Holdem 3.2.0 可在您拖曳並停留在螢幕邊緣時開啟暫存架。此選項已移除，請改為在拖曳時晃動滑鼠，或按下快速鍵。"
       }
     ],
     "shakeName": "晃動可在更多應用程式中使用。",

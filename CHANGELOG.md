@@ -10,13 +10,15 @@ release — do not hand-edit it.
 
 ### Added
 
-- A "What's new" window on the first start after updating from 3.2.0 or
-  earlier: what changed, where to find it, and links to support Holdem,
-  request a feature or report a problem. New installs don't see it.
 - The open-source version's Settings window shows a notice that this
   version now gets bug fixes only and that new features ship in the
   Microsoft Store version, with a button that opens the Store listing. Close
   it with its X and it stays hidden. The Store version never shows it.
+- A "What's new" window on the first start after updating: what's new in
+  3.3 and where to find it, a note on the Microsoft Store version, and
+  links to support Holdem, request a feature or report a problem. People
+  updating from 3.1 or earlier also get a tour of 3.2. New installs don't
+  see it.
 - "Hide the shelf when not in use", in a new Shelf section of Settings. The
   shelf hides after the set time however it was opened, even with items on
   it, and the items are still there the next time it opens. Off by default:

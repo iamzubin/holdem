@@ -180,6 +180,22 @@
   "whatsNew": {
     "title": "Neu in Holdem {{version}}",
     "description": "Das hat sich geändert, und hier finden Sie es.",
+    "newTitle": "Neu in dieser Version",
+    "hideName": "Ablage ausblenden, wenn Sie sie nicht benutzen.",
+    "hideText": "Schalten Sie {{path}} ein, und die Ablage wird ausgeblendet, sobald Sie sie für die eingestellte Zeit nicht benutzt haben, egal wie sie geöffnet wurde und auch mit Elementen darauf. Die Elemente sind beim nächsten Mal noch da.",
+    "dragOutName": "Kopieren oder Verschieben beim Herausziehen.",
+    "dragOutText": "Wählen Sie unter {{path}} Kopieren, Verschieben oder Wie im Explorer. Shift verschiebt weiterhin, Strg kopiert weiterhin.",
+    "quietName": "Ein ruhiger Start.",
+    "quietText": "Wenn Holdem mit Windows startet, blitzt kein leeres Fenster mehr auf.",
+    "missingName": "Gelöschte Dateien verlassen die Ablage früher.",
+    "missingText": "Elemente, deren Datei gelöscht oder verschoben wurde, verlassen die Ablage bei jedem Öffnen, nicht nur beim Start von Holdem.",
+    "storeTitle": "Holdem im Microsoft Store",
+    "storeName": "Neue Funktionen gibt es in der Store-Version.",
+    "storeText": "Diese Version erhält weiterhin Fehlerbehebungen. Neue Funktionen kommen jetzt in Holdem aus dem Microsoft Store, einem einmaligen Kauf, der die Entwicklung finanziert.",
+    "earlierTitle": "Ebenfalls neu seit Holdem 3.1",
+    "openShelfSettings": "Ablage-Einstellungen öffnen",
+    "screenEdgeName": "Die Option für den Bildschirmrand gibt es nicht mehr.",
+    "screenEdgeText": "Holdem 3.2.0 konnte die Ablage öffnen, wenn Sie beim Ziehen an einem Bildschirmrand verharrten. Diese Option wurde entfernt. Schütteln Sie stattdessen beim Ziehen oder drücken Sie Ihren Hotkey.",
     "changesTitle": "Was jetzt anders funktioniert",
     "changes": [
       {
@@ -193,10 +209,6 @@
       {
         "name": "Fehlgeschlagenes Ablegen nennt den Grund.",
         "text": "Wenn sich etwas nicht hinzufügen lässt, zeigt die Ablage den Grund an. Klicken Sie in der Meldung auf Details, um mehr zu erfahren."
-      },
-      {
-        "name": "Die Option für den Bildschirmrand gibt es nicht mehr.",
-        "text": "Holdem 3.2.0 konnte die Ablage öffnen, wenn Sie beim Ziehen an einem Bildschirmrand verharrten. Diese Option wurde entfernt. Schütteln Sie stattdessen beim Ziehen oder drücken Sie Ihren Hotkey."
       }
     ],
     "shakeName": "Schütteln funktioniert in mehr Apps.",

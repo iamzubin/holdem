@@ -173,6 +173,22 @@
   "whatsNew": {
     "title": "Có gì mới trong Holdem {{version}}",
     "description": "Dưới đây là những thay đổi và nơi tìm thấy chúng.",
+    "newTitle": "Có gì mới trong phiên bản này",
+    "hideName": "Ẩn kệ khi bạn không dùng.",
+    "hideText": "Bật {{path}} và kệ sẽ ẩn khi bạn không dùng nó trong khoảng thời gian đã đặt, dù kệ được mở bằng cách nào và kể cả khi có mục trên kệ. Các mục vẫn còn ở đó lần sau.",
+    "dragOutName": "Sao chép hoặc di chuyển khi kéo ra ngoài.",
+    "dragOutText": "Chọn Sao chép, Di chuyển hoặc Giống File Explorer trong {{path}}. Shift vẫn để di chuyển và Ctrl vẫn để sao chép.",
+    "quietName": "Khởi động êm.",
+    "quietText": "Khi Holdem khởi động cùng Windows, không còn cửa sổ trống nháy lên trên màn hình.",
+    "missingName": "Tệp đã xóa rời kệ sớm hơn.",
+    "missingText": "Các mục có tệp đã bị xóa hoặc di chuyển sẽ rời kệ mỗi khi kệ mở ra, không chỉ khi Holdem khởi động.",
+    "storeTitle": "Holdem trên Microsoft Store",
+    "storeName": "Tính năng mới dành cho phiên bản Store.",
+    "storeText": "Phiên bản này vẫn tiếp tục được sửa lỗi. Tính năng mới giờ có trong Holdem trên Microsoft Store, mua một lần để hỗ trợ phát triển.",
+    "earlierTitle": "Cũng mới kể từ Holdem 3.1",
+    "openShelfSettings": "Mở cài đặt kệ",
+    "screenEdgeName": "Tùy chọn cạnh màn hình đã bị gỡ bỏ.",
+    "screenEdgeText": "Holdem 3.2.0 có thể mở kệ khi bạn giữ thao tác kéo sát cạnh màn hình. Tùy chọn đó đã bị gỡ bỏ, vì vậy hãy lắc trong khi kéo hoặc nhấn phím tắt của bạn.",
     "changesTitle": "Những gì hoạt động khác đi",
     "changes": [
       {
@@ -186,10 +202,6 @@
       {
         "name": "Thả không thành công sẽ cho biết lý do.",
         "text": "Khi không thể thêm một thứ gì đó, kệ sẽ hiện lý do. Nhấp vào “Chi tiết” trên thông báo để xem thêm."
-      },
-      {
-        "name": "Tùy chọn cạnh màn hình đã bị gỡ bỏ.",
-        "text": "Holdem 3.2.0 có thể mở kệ khi bạn giữ thao tác kéo sát cạnh màn hình. Tùy chọn đó đã bị gỡ bỏ, vì vậy hãy lắc trong khi kéo hoặc nhấn phím tắt của bạn."
       }
     ],
     "shakeName": "Lắc hoạt động trong nhiều ứng dụng hơn.",

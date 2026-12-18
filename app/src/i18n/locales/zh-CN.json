@@ -173,6 +173,22 @@
   "whatsNew": {
     "title": "Holdem {{version}} 新功能",
     "description": "以下是更改内容及其所在位置。",
+    "newTitle": "此版本的新功能",
+    "hideName": "不使用时隐藏暂存架。",
+    "hideText": "打开 {{path}} 后，暂存架在你设定的时间内未被使用就会隐藏，无论以何种方式打开，即使上面有项目。项目下次仍会在上面。",
+    "dragOutName": "拖出时复制或移动。",
+    "dragOutText": "在 {{path}} 中选择复制、移动或与资源管理器相同。Shift 仍为移动，Ctrl 仍为复制。",
+    "quietName": "安静启动。",
+    "quietText": "Holdem 随 Windows 启动时，屏幕上不再闪现空白窗口。",
+    "missingName": "已删除的文件更快离开暂存架。",
+    "missingText": "文件已被删除或移走的项目会在每次打开暂存架时离开，而不只是在 Holdem 启动时。",
+    "storeTitle": "Microsoft Store 中的 Holdem",
+    "storeName": "新功能将加入 Store 版本。",
+    "storeText": "此版本会继续获得错误修复。新功能现在加入 Microsoft Store 中的 Holdem，一次性购买，用于支持开发。",
+    "earlierTitle": "自 Holdem 3.1 以来的其他新功能",
+    "openShelfSettings": "打开暂存架设置",
+    "screenEdgeName": "已移除屏幕边缘选项。",
+    "screenEdgeText": "Holdem 3.2.0 可以在您拖动并停留在屏幕边缘时打开暂存架。此选项已移除，请改为在拖动时晃动鼠标或按下热键。",
     "changesTitle": "行为变化",
     "changes": [
       {
@@ -186,10 +202,6 @@
       {
         "name": "拖放失败时会显示原因。",
         "text": "无法添加内容时，暂存架会显示原因。单击消息上的“详细信息”可查看更多。"
-      },
-      {
-        "name": "已移除屏幕边缘选项。",
-        "text": "Holdem 3.2.0 可以在您拖动并停留在屏幕边缘时打开暂存架。此选项已移除，请改为在拖动时晃动鼠标或按下热键。"
       }
     ],
     "shakeName": "晃动可在更多应用中使用。",

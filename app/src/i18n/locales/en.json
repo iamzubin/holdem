@@ -180,6 +180,22 @@
   "whatsNew": {
     "title": "What's new in Holdem {{version}}",
     "description": "Here is what changed and where to find it.",
+    "newTitle": "New in this version",
+    "hideName": "Hide the shelf when you're not using it.",
+    "hideText": "Turn on {{path}} and the shelf hides once you haven't used it for the time you set, however you opened it and even with items on it. The items are still there next time.",
+    "dragOutName": "Copy or move when dragging out.",
+    "dragOutText": "Choose Copy, Move or Like Explorer in {{path}}. Shift still moves and Ctrl still copies.",
+    "quietName": "A quiet start.",
+    "quietText": "When Holdem starts with Windows, no empty window flashes on screen anymore.",
+    "missingName": "Deleted files leave the shelf sooner.",
+    "missingText": "Items whose file was deleted or moved away leave the shelf each time it opens, not only when Holdem starts.",
+    "storeTitle": "Holdem on the Microsoft Store",
+    "storeName": "New features go to the Store version.",
+    "storeText": "This version keeps getting bug fixes. New features now come to Holdem on the Microsoft Store, a one-time purchase that funds its development.",
+    "earlierTitle": "Also new since Holdem 3.1",
+    "openShelfSettings": "Open Shelf settings",
+    "screenEdgeName": "The screen-edge option is gone.",
+    "screenEdgeText": "Holdem 3.2.0 could open the shelf when you held a drag against a screen edge. That option is removed, so shake while dragging or press your hotkey instead.",
     "changesTitle": "What works differently",
     "changes": [
       {
@@ -193,10 +209,6 @@
       {
         "name": "Drops that fail say why.",
         "text": "When something can't be added, the shelf shows the reason. Click Details on the message for more."
-      },
-      {
-        "name": "The screen-edge option is gone.",
-        "text": "Holdem 3.2.0 could open the shelf when you held a drag against a screen edge. That option is removed, so shake while dragging or press your hotkey instead."
       }
     ],
     "shakeName": "Shake works in more apps.",

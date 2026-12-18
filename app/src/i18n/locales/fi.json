@@ -180,6 +180,22 @@
   "whatsNew": {
     "title": "Uutta Holdemin versiossa {{version}}",
     "description": "Tässä on, mikä muuttui ja mistä sen löydät.",
+    "newTitle": "Uutta tässä versiossa",
+    "hideName": "Piilota hylly, kun et käytä sitä.",
+    "hideText": "Ota {{path}} käyttöön, niin hylly piilotetaan, kun et ole käyttänyt sitä asettamaasi aikaan, avattiinpa se miten tahansa ja myös kun siinä on kohteita. Kohteet ovat siinä vielä seuraavalla kerralla.",
+    "dragOutName": "Kopioi tai siirrä vedettäessä ulos.",
+    "dragOutText": "Valitse Kopioi, Siirrä tai Kuten Resurssienhallinta kohdassa {{path}}. Shift siirtää ja Ctrl kopioi edelleen.",
+    "quietName": "Hiljainen käynnistys.",
+    "quietText": "Kun Holdem käynnistyy Windowsin mukana, näytöllä ei enää välähdä tyhjää ikkunaa.",
+    "missingName": "Poistetut tiedostot poistuvat hyllystä aiemmin.",
+    "missingText": "Kohteet, joiden tiedosto on poistettu tai siirretty, poistuvat hyllystä aina sen avautuessa, ei vain Holdemin käynnistyessä.",
+    "storeTitle": "Holdem Microsoft Storessa",
+    "storeName": "Uudet ominaisuudet tulevat Store-versioon.",
+    "storeText": "Tämä versio saa edelleen virhekorjauksia. Uudet ominaisuudet tulevat nyt Microsoft Storen Holdemiin, joka on kertaostos ja rahoittaa sen kehitystä.",
+    "earlierTitle": "Myös uutta Holdem 3.1:n jälkeen",
+    "openShelfSettings": "Avaa hyllyn asetukset",
+    "screenEdgeName": "Näytön reunan asetus on poistettu.",
+    "screenEdgeText": "Holdem 3.2.0 pystyi avaamaan hyllyn, kun pidit vetoa näytön reunaa vasten. Asetus on poistettu, joten ravista vedon aikana tai paina pikanäppäintäsi.",
     "changesTitle": "Mikä toimii toisin",
     "changes": [
       {
@@ -193,10 +209,6 @@
       {
         "name": "Epäonnistunut pudotus kertoo syyn.",
         "text": "Kun jotain ei voi lisätä, hylly näyttää syyn. Saat lisätietoja napsauttamalla viestissä Tiedot."
-      },
-      {
-        "name": "Näytön reunan asetus on poistettu.",
-        "text": "Holdem 3.2.0 pystyi avaamaan hyllyn, kun pidit vetoa näytön reunaa vasten. Asetus on poistettu, joten ravista vedon aikana tai paina pikanäppäintäsi."
       }
     ],
     "shakeName": "Ravistus toimii useammissa sovelluksissa.",

@@ -180,6 +180,22 @@
   "whatsNew": {
     "title": "Nieuw in Holdem {{version}}",
     "description": "Dit is er veranderd en hier vind je het.",
+    "newTitle": "Nieuw in deze versie",
+    "hideName": "Plank verbergen als je hem niet gebruikt.",
+    "hideText": "Zet {{path}} aan en de plank verdwijnt zodra je hem de ingestelde tijd niet hebt gebruikt, hoe hij ook is geopend en ook met items erop. De items staan er de volgende keer nog.",
+    "dragOutName": "Kopiëren of verplaatsen bij naar buiten slepen.",
+    "dragOutText": "Kies Kopiëren, Verplaatsen of Zoals Verkenner bij {{path}}. Shift verplaatst en Ctrl kopieert nog steeds.",
+    "quietName": "Een rustige start.",
+    "quietText": "Als Holdem met Windows start, flitst er geen leeg venster meer op het scherm.",
+    "missingName": "Verwijderde bestanden verdwijnen sneller van de plank.",
+    "missingText": "Items waarvan het bestand is verwijderd of verplaatst, verdwijnen van de plank telkens als die opent, niet alleen bij het starten van Holdem.",
+    "storeTitle": "Holdem in de Microsoft Store",
+    "storeName": "Nieuwe functies gaan naar de Store-versie.",
+    "storeText": "Deze versie krijgt nog steeds bugfixes. Nieuwe functies komen nu naar Holdem in de Microsoft Store, een eenmalige aankoop die de ontwikkeling financiert.",
+    "earlierTitle": "Ook nieuw sinds Holdem 3.1",
+    "openShelfSettings": "Plankinstellingen openen",
+    "screenEdgeName": "De optie voor de schermrand is verdwenen.",
+    "screenEdgeText": "Holdem 3.2.0 kon de plank openen als je tijdens het slepen tegen een schermrand bleef drukken. Die optie is verwijderd, dus schud tijdens het slepen of druk in plaats daarvan op je sneltoets.",
     "changesTitle": "Wat anders werkt",
     "changes": [
       {
@@ -193,10 +209,6 @@
       {
         "name": "Bij mislukt neerzetten zie je waarom.",
         "text": "Als iets niet kan worden toegevoegd, toont de plank de reden. Klik op Details in het bericht voor meer informatie."
-      },
-      {
-        "name": "De optie voor de schermrand is verdwenen.",
-        "text": "Holdem 3.2.0 kon de plank openen als je tijdens het slepen tegen een schermrand bleef drukken. Die optie is verwijderd, dus schud tijdens het slepen of druk in plaats daarvan op je sneltoets."
       }
     ],
     "shakeName": "Schudden werkt in meer apps.",

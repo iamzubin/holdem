@@ -346,7 +346,7 @@ fn accept_drops_on_popup(app: &AppHandle, popup: &WebviewWindow) {
 }
 
 /// Settings fields other windows may point at (the id of the control).
-const SETTINGS_FIELDS: &[&str] = &["mica"];
+const SETTINGS_FIELDS: &[&str] = &["mica", "hide_when_idle"];
 
 /// Sent to an open Settings window with the id of the field to show.
 const SETTINGS_FOCUS_EVENT: &str = "settings-focus";
@@ -440,10 +440,15 @@ pub(crate) fn open_updater_window<R: Runtime>(app: &AppHandle<R>) -> tauri::Resu
 /// It opens even when Holdem started with Windows: the updater restarts the
 /// app with the arguments it had, so the first start of a new version often
 /// carries `--autostart`.
-pub(crate) fn open_whats_new_window(app: &AppHandle) {
+///
+/// `since_3_1` adds the 3.2 tour, for users who never ran 3.2.
+pub(crate) fn open_whats_new_window(app: &AppHandle, since_3_1: bool) {
     let app = app.clone();
     tauri::async_runtime::spawn(async move {
-        let url = format!("/whats-new?release={}", crate::config::WHATS_NEW_RELEASE);
+        let mut url = format!("/whats-new?release={}", crate::config::WHATS_NEW_RELEASE);
+        if since_3_1 {
+            url.push_str("&since=3.1");
+        }
         let built = WebviewWindowBuilder::new(&app, "whats-new", WebviewUrl::App(url.into()))
             .title("What's new in Holdem")
             .decorations(false)

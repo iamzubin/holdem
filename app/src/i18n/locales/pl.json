@@ -198,6 +198,22 @@
   "whatsNew": {
     "title": "Co nowego w Holdem {{version}}",
     "description": "Oto co się zmieniło i gdzie to znaleźć.",
+    "newTitle": "Nowości w tej wersji",
+    "hideName": "Chowanie półki, gdy jej nie używasz.",
+    "hideText": "Włącz {{path}}, a półka schowa się, gdy nie używasz jej przez ustawiony czas, niezależnie od tego, jak została otwarta, także z elementami. Elementy będą na niej następnym razem.",
+    "dragOutName": "Kopiowanie lub przenoszenie przy przeciąganiu na zewnątrz.",
+    "dragOutText": "Wybierz Kopiuj, Przenieś lub Jak Eksplorator w {{path}}. Shift nadal przenosi, a Ctrl nadal kopiuje.",
+    "quietName": "Cichy start.",
+    "quietText": "Gdy Holdem uruchamia się z Windows, na ekranie nie miga już puste okno.",
+    "missingName": "Usunięte pliki szybciej znikają z półki.",
+    "missingText": "Elementy, których plik usunięto lub przeniesiono, znikają z półki przy każdym jej otwarciu, nie tylko przy starcie Holdem.",
+    "storeTitle": "Holdem w Microsoft Store",
+    "storeName": "Nowe funkcje trafiają do wersji ze Sklepu.",
+    "storeText": "Ta wersja nadal dostaje poprawki błędów. Nowe funkcje trafiają teraz do Holdem w Microsoft Store, jednorazowego zakupu, który finansuje jego rozwój.",
+    "earlierTitle": "Także nowe od Holdem 3.1",
+    "openShelfSettings": "Otwórz ustawienia półki",
+    "screenEdgeName": "Opcja krawędzi ekranu została usunięta.",
+    "screenEdgeText": "Holdem 3.2.0 potrafił otworzyć półkę, gdy przeciągany element był przytrzymany przy krawędzi ekranu. Ta opcja została usunięta, więc zamiast tego potrząśnij podczas przeciągania lub naciśnij swój skrót klawiszowy.",
     "changesTitle": "Co działa inaczej",
     "changes": [
       {
@@ -211,10 +227,6 @@
       {
         "name": "Nieudane upuszczenie pokazuje przyczynę.",
         "text": "Gdy czegoś nie da się dodać, półka pokazuje przyczynę. Kliknij Szczegóły w komunikacie, aby dowiedzieć się więcej."
-      },
-      {
-        "name": "Opcja krawędzi ekranu została usunięta.",
-        "text": "Holdem 3.2.0 potrafił otworzyć półkę, gdy przeciągany element był przytrzymany przy krawędzi ekranu. Ta opcja została usunięta, więc zamiast tego potrząśnij podczas przeciągania lub naciśnij swój skrót klawiszowy."
       }
     ],
     "shakeName": "Potrząśnięcie działa w większej liczbie aplikacji.",

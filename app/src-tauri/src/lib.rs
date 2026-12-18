@@ -177,6 +177,8 @@ fn build_app() -> tauri::Builder<tauri::Wry> {
             // Start-on-login is registered with Windows only once the user
             // answers the first-run window (see persist_analytics_consent).
             let config = config::AppConfig::load(app.handle());
+            // Before anything can save the shelf (see `used_3_2`).
+            let shelf_saved_before = shelf_store::exists(app.handle());
             // The shelf from the previous run, saved again on every change.
             let loaded = shelf_store::load(app.handle());
             if loaded.failed {
@@ -246,8 +248,9 @@ fn build_app() -> tauri::Builder<tauri::Wry> {
             // get the consent window instead (App.tsx), never this one.
             if config.needs_whats_new() {
                 let seen = config.last_seen_version.as_deref().unwrap_or("3.2.0 or earlier");
-                info!("Updated from {}; showing what's new", seen);
-                commands::window_ops::open_whats_new_window(app.handle());
+                let since_3_1 = !config.used_3_2(shelf_saved_before);
+                info!("Updated from {}; showing what's new (3.2 tour: {})", seen, since_3_1);
+                commands::window_ops::open_whats_new_window(app.handle(), since_3_1);
             }
 
             // Check for updates on startup

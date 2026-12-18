@@ -180,6 +180,22 @@
   "whatsNew": {
     "title": "Nytt i Holdem {{version}}",
     "description": "Her er hva som er endret, og hvor du finner det.",
+    "newTitle": "Nytt i denne versjonen",
+    "hideName": "Skjul hyllen når du ikke bruker den.",
+    "hideText": "Slå på {{path}}, så skjules hyllen når du ikke har brukt den på den tiden du har valgt, uansett hvordan den ble åpnet og også med elementer på. Elementene er der fortsatt neste gang.",
+    "dragOutName": "Kopier eller flytt når du drar ut.",
+    "dragOutText": "Velg Kopier, Flytt eller Som Filutforsker under {{path}}. Shift flytter fortsatt, og Ctrl kopierer fortsatt.",
+    "quietName": "En stille start.",
+    "quietText": "Når Holdem starter med Windows, blinker ikke lenger et tomt vindu på skjermen.",
+    "missingName": "Slettede filer forsvinner fra hyllen tidligere.",
+    "missingText": "Elementer der filen er slettet eller flyttet, forsvinner fra hyllen hver gang den åpnes, ikke bare når Holdem starter.",
+    "storeTitle": "Holdem i Microsoft Store",
+    "storeName": "Nye funksjoner kommer i Store-versjonen.",
+    "storeText": "Denne versjonen får fortsatt feilrettinger. Nye funksjoner kommer nå til Holdem i Microsoft Store, et engangskjøp som finansierer utviklingen.",
+    "earlierTitle": "Også nytt siden Holdem 3.1",
+    "openShelfSettings": "Åpne innstillinger for hyllen",
+    "screenEdgeName": "Alternativet for skjermkanten er fjernet.",
+    "screenEdgeText": "Holdem 3.2.0 kunne åpne hyllen når du holdt et element du dro, mot en skjermkant. Det alternativet er fjernet, så rist mens du drar, eller trykk på hurtigtasten din i stedet.",
     "changesTitle": "Dette fungerer annerledes",
     "changes": [
       {
@@ -193,10 +209,6 @@
       {
         "name": "Mislykkede slipp viser årsaken.",
         "text": "Når noe ikke kan legges til, viser hyllen årsaken. Klikk på Detaljer i meldingen for mer informasjon."
-      },
-      {
-        "name": "Alternativet for skjermkanten er fjernet.",
-        "text": "Holdem 3.2.0 kunne åpne hyllen når du holdt et element du dro, mot en skjermkant. Det alternativet er fjernet, så rist mens du drar, eller trykk på hurtigtasten din i stedet."
       }
     ],
     "shakeName": "Risting fungerer i flere apper.",

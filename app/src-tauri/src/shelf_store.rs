@@ -46,6 +46,11 @@ pub struct Loaded {
     pub failed: bool,
 }
 
+/// True when a saved shelf exists, which only Holdem 3.2.0 and later write.
+pub fn exists(app: &AppHandle) -> bool {
+    store_path(app).is_ok_and(|path| path.exists())
+}
+
 /// Shelf entries saved by the previous run, in their original order, with
 /// fresh ids. A corrupt file is kept as `shelf.json.bak` for recovery.
 pub fn load(app: &AppHandle) -> Loaded {

@@ -180,6 +180,22 @@
   "whatsNew": {
     "title": "Nyt i Holdem {{version}}",
     "description": "Her kan du se, hvad der er ændret, og hvor du finder det.",
+    "newTitle": "Nyt i denne version",
+    "hideName": "Skjul hylden, når du ikke bruger den.",
+    "hideText": "Slå {{path}} til, så skjules hylden, når du ikke har brugt den i den tid, du har valgt, uanset hvordan den blev åbnet, og også med elementer på. Elementerne er der stadig næste gang.",
+    "dragOutName": "Kopiér eller flyt, når du trækker ud.",
+    "dragOutText": "Vælg Kopiér, Flyt eller Som Stifinder under {{path}}. Shift flytter stadig, og Ctrl kopierer stadig.",
+    "quietName": "En stille start.",
+    "quietText": "Når Holdem starter med Windows, blinker der ikke længere et tomt vindue på skærmen.",
+    "missingName": "Slettede filer forlader hylden hurtigere.",
+    "missingText": "Elementer, hvis fil er slettet eller flyttet, forlader hylden, hver gang den åbnes, ikke kun når Holdem starter.",
+    "storeTitle": "Holdem i Microsoft Store",
+    "storeName": "Nye funktioner kommer i Store-versionen.",
+    "storeText": "Denne version får fortsat fejlrettelser. Nye funktioner kommer nu til Holdem i Microsoft Store, et engangskøb, der finansierer udviklingen.",
+    "earlierTitle": "Også nyt siden Holdem 3.1",
+    "openShelfSettings": "Åbn indstillinger for hylden",
+    "screenEdgeName": "Indstillingen for skærmkanten er fjernet.",
+    "screenEdgeText": "Holdem 3.2.0 kunne åbne hylden, når du holdt et træk mod en skærmkant. Den indstilling er fjernet, så ryst i stedet musen, mens du trækker, eller tryk på din genvejstast.",
     "changesTitle": "Det virker anderledes",
     "changes": [
       {
@@ -193,10 +209,6 @@
       {
         "name": "Mislykkede slip viser årsagen.",
         "text": "Når noget ikke kan tilføjes, viser hylden årsagen. Klik på Detaljer i meddelelsen for at se mere."
-      },
-      {
-        "name": "Indstillingen for skærmkanten er fjernet.",
-        "text": "Holdem 3.2.0 kunne åbne hylden, når du holdt et træk mod en skærmkant. Den indstilling er fjernet, så ryst i stedet musen, mens du trækker, eller tryk på din genvejstast."
       }
     ],
     "shakeName": "Rystelser virker i flere apps.",

@@ -180,6 +180,22 @@
   "whatsNew": {
     "title": "Nyheter i Holdem {{version}}",
     "description": "Här ser du vad som har ändrats och var du hittar det.",
+    "newTitle": "Nytt i den här versionen",
+    "hideName": "Dölj hyllan när du inte använder den.",
+    "hideText": "Slå på {{path}} så döljs hyllan när du inte har använt den under den tid du valt, oavsett hur den öppnades och även med objekt på. Objekten finns kvar nästa gång.",
+    "dragOutName": "Kopiera eller flytta när du drar ut.",
+    "dragOutText": "Välj Kopiera, Flytta eller Som Utforskaren under {{path}}. Shift flyttar fortfarande och Ctrl kopierar fortfarande.",
+    "quietName": "En tyst start.",
+    "quietText": "När Holdem startar med Windows blinkar inte längre ett tomt fönster på skärmen.",
+    "missingName": "Borttagna filer försvinner från hyllan tidigare.",
+    "missingText": "Objekt vars fil har tagits bort eller flyttats försvinner från hyllan varje gång den öppnas, inte bara när Holdem startar.",
+    "storeTitle": "Holdem i Microsoft Store",
+    "storeName": "Nya funktioner kommer i Store-versionen.",
+    "storeText": "Den här versionen får fortsatt buggfixar. Nya funktioner kommer nu till Holdem i Microsoft Store, ett engångsköp som finansierar utvecklingen.",
+    "earlierTitle": "Också nytt sedan Holdem 3.1",
+    "openShelfSettings": "Öppna hyllinställningar",
+    "screenEdgeName": "Alternativet för skärmkanten är borttaget.",
+    "screenEdgeText": "Holdem 3.2.0 kunde öppna hyllan när du höll en dragning mot en skärmkant. Det alternativet är borttaget, så skaka medan du drar eller tryck på din snabbtangent i stället.",
     "changesTitle": "Det här fungerar annorlunda",
     "changes": [
       {
@@ -193,10 +209,6 @@
       {
         "name": "Misslyckade släpp visar varför.",
         "text": "När något inte kan läggas till visar hyllan orsaken. Klicka på Detaljer i meddelandet för mer information."
-      },
-      {
-        "name": "Alternativet för skärmkanten är borttaget.",
-        "text": "Holdem 3.2.0 kunde öppna hyllan när du höll en dragning mot en skärmkant. Det alternativet är borttaget, så skaka medan du drar eller tryck på din snabbtangent i stället."
       }
     ],
     "shakeName": "Skakning fungerar i fler appar.",

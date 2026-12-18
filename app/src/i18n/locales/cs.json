@@ -198,6 +198,22 @@
   "whatsNew": {
     "title": "Novinky v Holdem {{version}}",
     "description": "Co se změnilo a kde to najdete.",
+    "newTitle": "Novinky v této verzi",
+    "hideName": "Skrytí poličky, když ji nepoužíváte.",
+    "hideText": "Zapněte {{path}} a polička se skryje, jakmile ji po nastavenou dobu nepoužíváte, bez ohledu na to, jak byla otevřena, i s položkami. Položky na ní příště zůstanou.",
+    "dragOutName": "Kopírování nebo přesun při přetažení ven.",
+    "dragOutText": "V {{path}} zvolte Kopírovat, Přesunout nebo Jako Průzkumník. Shift stále přesouvá a Ctrl stále kopíruje.",
+    "quietName": "Tiché spuštění.",
+    "quietText": "Když se Holdem spouští s Windows, už na obrazovce neblikne prázdné okno.",
+    "missingName": "Smazané soubory zmizí z poličky dřív.",
+    "missingText": "Položky, jejichž soubor byl smazán nebo přesunut, zmizí z poličky při každém jejím otevření, nejen při spuštění Holdemu.",
+    "storeTitle": "Holdem v Microsoft Storu",
+    "storeName": "Nové funkce dostává verze ze Storu.",
+    "storeText": "Tato verze dál dostává opravy chyb. Nové funkce teď přicházejí do Holdemu v Microsoft Storu, jednorázového nákupu, který financuje jeho vývoj.",
+    "earlierTitle": "Také nové od Holdemu 3.1",
+    "openShelfSettings": "Otevřít nastavení poličky",
+    "screenEdgeName": "Možnost okraje obrazovky byla odebrána.",
+    "screenEdgeText": "Holdem 3.2.0 uměl otevřít poličku, když jste při přetahování drželi ukazatel u okraje obrazovky. Tato možnost byla odebrána, proto při přetahování zatřeste myší nebo stiskněte svou klávesovou zkratku.",
     "changesTitle": "Co funguje jinak",
     "changes": [
       {
@@ -211,10 +227,6 @@
       {
         "name": "Neúspěšné přetažení uvede důvod.",
         "text": "Když něco nejde přidat, polička zobrazí důvod. Další informace zobrazíte kliknutím na Podrobnosti ve zprávě."
-      },
-      {
-        "name": "Možnost okraje obrazovky byla odebrána.",
-        "text": "Holdem 3.2.0 uměl otevřít poličku, když jste při přetahování drželi ukazatel u okraje obrazovky. Tato možnost byla odebrána, proto při přetahování zatřeste myší nebo stiskněte svou klávesovou zkratku."
       }
     ],
     "shakeName": "Zatřesení funguje ve více aplikacích.",
