@@ -6,7 +6,7 @@ current version lives in `holdem_website/`; the updater manifest
 (`holdem_website/public/update.json`) is synced manually after each
 release — do not hand-edit it.
 
-## [Unreleased]
+## [3.3.0] - 2026-12-18
 
 ### Added
 
@@ -68,6 +68,8 @@ release — do not hand-edit it.
 
 - Items whose file or folder was deleted or moved away now leave the shelf
   each time the shelf or its item list opens, not only when Holdem starts.
+- Items on a network share that stops answering partway through that check
+  stay on the shelf as offline. They were removed as if deleted.
 - Starting with Windows no longer flashes an empty window on screen before
   Holdem goes to the tray.
 - Website: pages now use the Inter font. They had fallen back to the system
