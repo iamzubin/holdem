@@ -163,6 +163,7 @@ fn build_app() -> tauri::Builder<tauri::Wry> {
             save_config,
             open_settings_window,
             open_store_listing,
+            shelf_watch::shelf_notice_shown,
             is_store_build,
             set_autostart,
             register_hotkey,

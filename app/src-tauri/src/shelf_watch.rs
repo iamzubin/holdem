@@ -22,6 +22,15 @@ const HIDDEN_TICK: Duration = Duration::from_millis(500);
 /// Set when the shelf's items change (a drop, a paste, a removal), which
 /// counts as use even when the pointer never went near it.
 static ITEMS_CHANGED: AtomicBool = AtomicBool::new(false);
+/// Set while the shelf shows a message (see `shelf_notice_shown`): the user
+/// gets the whole delay after it goes, to read it first.
+static NOTICE_SHOWN: AtomicBool = AtomicBool::new(false);
+
+/// The shelf page reports when a message appears on it and when it goes.
+#[tauri::command]
+pub fn shelf_notice_shown(shown: bool) {
+    NOTICE_SHOWN.store(shown, Ordering::Relaxed);
+}
 
 /// Counts down from the last use of a shown shelf.
 #[derive(Debug, Default)]
@@ -98,10 +107,11 @@ pub fn start(app: AppHandle) {
 
 /// True while the user is doing something with the shelf: pointing at it,
 /// holding a button (a drag may be on its way to it), dragging items out,
-/// or using the item list.
+/// using the item list, or reading a message on it.
 fn in_use(app: &AppHandle, shelf: HWND) -> bool {
     use crate::commands::window_ops::cursor_over;
-    if crate::mouse_monitor::is_mouse_button_down()
+    if NOTICE_SHOWN.load(Ordering::Relaxed)
+        || crate::mouse_monitor::is_mouse_button_down()
         || crate::commands::drag_ops::OUTGOING_DRAG.load(Ordering::SeqCst)
         || cursor_over(shelf)
     {
