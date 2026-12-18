@@ -415,6 +415,7 @@
     "keep": "切換，但保留此複本",
     "stay": "繼續使用此複本",
     "cantRemove": "此複本無法自行移除。請選擇「切換，但保留此複本」，然後在 Windows 設定 > 應用程式中解除安裝。",
-    "cantStart": "Holdem 無法啟動 Store 版本。請改從「開始」功能表啟動 Holdem。"
+    "cantStart": "Holdem 無法啟動 Store 版本。請改從「開始」功能表啟動 Holdem。",
+    "cantHandOver": "Holdem 無法將你的暫存架和設定交給 Store 版本，因此未做任何變更。"
   }
 }

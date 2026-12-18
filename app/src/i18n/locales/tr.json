@@ -443,6 +443,7 @@
     "keep": "Geç, ama bu kopyayı tut",
     "stay": "Bu kopyayı kullanmaya devam et",
     "cantRemove": "Bu kopya kendini kaldıramıyor. \"Geç, ama bu kopyayı tut\" seçeneğini seçin, ardından Windows Ayarları > Uygulamalar'dan kaldırın.",
-    "cantStart": "Holdem, Store sürümünü başlatamadı. Holdem'i Başlat menüsünden başlatın."
+    "cantStart": "Holdem, Store sürümünü başlatamadı. Holdem'i Başlat menüsünden başlatın.",
+    "cantHandOver": "Holdem raflarınızı ve ayarlarınızı Store sürümüne aktaramadı, bu yüzden hiçbir şey değişmedi."
   }
 }

@@ -443,6 +443,7 @@
     "keep": "Mudar, mas manter esta cópia",
     "stay": "Continuar usando esta cópia",
     "cantRemove": "Esta cópia não consegue se remover. Escolha \"Mudar, mas manter esta cópia\" e depois desinstale-a em Configurações do Windows > Aplicativos.",
-    "cantStart": "O Holdem não conseguiu abrir a versão da Store. Abra o Holdem pelo menu Iniciar."
+    "cantStart": "O Holdem não conseguiu abrir a versão da Store. Abra o Holdem pelo menu Iniciar.",
+    "cantHandOver": "O Holdem não conseguiu passar suas prateleiras e configurações para a versão da Store, então nada foi alterado."
   }
 }

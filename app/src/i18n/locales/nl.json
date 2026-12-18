@@ -443,6 +443,7 @@
     "keep": "Overstappen, maar deze kopie houden",
     "stay": "Deze kopie blijven gebruiken",
     "cantRemove": "Deze kopie kan zichzelf niet verwijderen. Kies 'Overstappen, maar deze kopie houden' en verwijder hem daarna via Windows-instellingen > Apps.",
-    "cantStart": "Holdem kon de Store-versie niet starten. Start Holdem in plaats daarvan vanuit het menu Start."
+    "cantStart": "Holdem kon de Store-versie niet starten. Start Holdem in plaats daarvan vanuit het menu Start.",
+    "cantHandOver": "Holdem kon je planken en instellingen niet overdragen aan de Store-versie, dus er is niets veranderd."
   }
 }

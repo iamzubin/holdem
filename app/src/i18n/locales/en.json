@@ -443,6 +443,7 @@
     "keep": "Switch, but keep this copy",
     "stay": "Keep using this copy",
     "cantRemove": "This copy can't remove itself. Choose \"Switch, but keep this copy\", then uninstall it in Windows Settings > Apps.",
-    "cantStart": "Holdem couldn't start the Store version. Start Holdem from the Start menu instead."
+    "cantStart": "Holdem couldn't start the Store version. Start Holdem from the Start menu instead.",
+    "cantHandOver": "Holdem couldn't hand your shelves and settings to the Store version, so nothing was changed."
   }
 }

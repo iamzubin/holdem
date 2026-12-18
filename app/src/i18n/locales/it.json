@@ -443,6 +443,7 @@
     "keep": "Passa, ma mantieni questa copia",
     "stay": "Continua a usare questa copia",
     "cantRemove": "Questa copia non può rimuoversi da sola. Scegli \"Passa, ma mantieni questa copia\", poi disinstallala in Impostazioni di Windows > App.",
-    "cantStart": "Holdem non è riuscito ad avviare la versione dello Store. Avvia Holdem dal menu Start."
+    "cantStart": "Holdem non è riuscito ad avviare la versione dello Store. Avvia Holdem dal menu Start.",
+    "cantHandOver": "Holdem non è riuscito a passare mensole e impostazioni alla versione dello Store, quindi non è cambiato nulla."
   }
 }
