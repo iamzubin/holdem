@@ -442,6 +442,7 @@
     "remove": "Remover esta cópia e mudar",
     "keep": "Mudar, mas manter esta cópia",
     "stay": "Continuar a utilizar esta cópia",
-    "failed": "O Holdem não conseguiu mudar: {{error}}"
+    "cantRemove": "Esta cópia não consegue remover-se a si própria. Escolha \"Mudar, mas manter esta cópia\" e depois desinstale-a em Definições do Windows > Aplicações.",
+    "cantStart": "O Holdem não conseguiu iniciar a versão da Store. Inicie o Holdem a partir do menu Iniciar."
   }
 }

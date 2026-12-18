@@ -502,6 +502,7 @@
     "remove": "Odebrat tuto kopii a přejít",
     "keep": "Přejít, ale ponechat tuto kopii",
     "stay": "Dál používat tuto kopii",
-    "failed": "Holdem nemohl přejít: {{error}}"
+    "cantRemove": "Tato kopie se nemůže sama odebrat. Zvolte „Přejít, ale ponechat tuto kopii“ a pak ji odinstalujte v Nastavení Windows > Aplikace.",
+    "cantStart": "Holdem nemohl spustit verzi ze Storu. Spusťte Holdem z nabídky Start."
   }
 }

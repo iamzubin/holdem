@@ -6,7 +6,7 @@
 //! the next time the shelf opens.
 
 use crate::config::AppConfig;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 use tauri::{AppHandle, Listener, Manager};
@@ -25,6 +25,25 @@ static ITEMS_CHANGED: AtomicBool = AtomicBool::new(false);
 /// Set while the shelf shows a message (see `shelf_notice_shown`): the user
 /// gets the whole delay after it goes, to read it first.
 static NOTICE_SHOWN: AtomicBool = AtomicBool::new(false);
+
+/// Counts how often the shelf was opened, so a timer started before an
+/// opening can tell it is out of date (see `mouse_monitor`).
+static OPENINGS: AtomicU64 = AtomicU64::new(0);
+
+/// Called whenever something shows the shelf.
+pub fn note_opened() {
+    OPENINGS.fetch_add(1, Ordering::SeqCst);
+}
+
+/// The current opening; compare with [`opened_since`].
+pub fn opening() -> u64 {
+    OPENINGS.load(Ordering::SeqCst)
+}
+
+/// True when the shelf was opened again after `opening`.
+pub fn opened_since(opening: u64) -> bool {
+    OPENINGS.load(Ordering::SeqCst) != opening
+}
 
 /// The shelf page reports when a message appears on it and when it goes.
 #[tauri::command]
@@ -103,6 +122,13 @@ pub fn start(app: AppHandle) {
             std::thread::sleep(TICK);
         }
     });
+}
+
+/// [`in_use`] for callers without the shelf's window handle.
+pub fn shelf_in_use(app: &AppHandle) -> bool {
+    app.get_webview_window("main")
+        .and_then(|window| window.hwnd().ok())
+        .is_some_and(|hwnd| in_use(app, HWND(hwnd.0 as _)))
 }
 
 /// True while the user is doing something with the shelf: pointing at it,

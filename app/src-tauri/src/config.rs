@@ -40,6 +40,11 @@ pub struct AppConfig {
     /// write. Not saved. See [`AppConfig::used_3_2`].
     #[serde(skip)]
     pub written_since_3_2: bool,
+    /// Whether the "what's new" window includes the 3.2 tour, decided at the
+    /// first start of the release it describes and saved then, before this
+    /// version writes the files the decision reads (see `settle_whats_new_tour`).
+    #[serde(default)]
+    pub whats_new_tour: Option<bool>,
     /// The user chose "Keep using this copy" when offered the Microsoft
     /// Store build (see `store_switch`), so starting Holdem doesn't ask again.
     pub store_switch_declined: bool,
@@ -158,6 +163,7 @@ impl Default for AppConfig {
             last_seen_version: Some(APP_VERSION.to_string()),
             written_since_3_2: false,
             store_switch_declined: false,
+            whats_new_tour: None,
         }
     }
 }
@@ -192,6 +198,7 @@ impl AppConfig {
     pub fn keeping_app_state(mut self, current: &AppConfig) -> Self {
         self.last_seen_version = current.last_seen_version.clone();
         self.store_switch_declined = current.store_switch_declined;
+        self.whats_new_tour = current.whats_new_tour;
         self
     }
 
@@ -211,6 +218,23 @@ impl AppConfig {
             None => true,
             Some(seen) => version_key(seen) < version_key(WHATS_NEW_RELEASE),
         }
+    }
+
+    /// At the first start that will show the "what's new" window, decides
+    /// whether it includes the 3.2 tour (see [`Self::used_3_2`]) and returns
+    /// true when the config must be saved to keep that answer. Later starts
+    /// keep it, even though this version has written `mica` and `shelf.json`
+    /// by then.
+    pub fn settle_whats_new_tour(&mut self, shelf_saved: bool) -> bool {
+        self.settle_whats_new_tour_in(shelf_saved, APP_VERSION)
+    }
+
+    fn settle_whats_new_tour_in(&mut self, shelf_saved: bool, running: &str) -> bool {
+        if self.whats_new_tour.is_some() || !self.needs_whats_new_in(running) {
+            return false;
+        }
+        self.whats_new_tour = Some(!self.used_3_2(shelf_saved));
+        true
     }
 
     /// Whether this user ran Holdem 3.2.0 or later before, as far as their
@@ -444,6 +468,32 @@ mod whats_new_tests {
         let upgrade = AppConfig { last_seen_version: None, ..Default::default() };
         assert!(!upgrade.needs_whats_new_in("3.2.9"));
         assert!(upgrade.needs_whats_new_in(WHATS_NEW_RELEASE));
+    }
+
+    #[test]
+    fn the_3_2_tour_answer_is_kept_once_this_version_writes_its_files() {
+        let mut config = AppConfig::from_json(r#"{"hotkey": "Win+Shift+H"}"#).unwrap();
+        assert!(config.settle_whats_new_tour_in(false, WHATS_NEW_RELEASE), "first start: save it");
+        assert_eq!(config.whats_new_tour, Some(true));
+        // This version saved the config (now with `mica`) and the shelf.
+        let saved = serde_json::to_string(&config).unwrap();
+        let mut next = AppConfig::from_json(&saved).unwrap();
+        assert!(next.used_3_2(true));
+        assert!(!next.settle_whats_new_tour_in(true, WHATS_NEW_RELEASE), "already decided");
+        assert_eq!(next.whats_new_tour, Some(true));
+        // Settings' copy can't drop it.
+        let stale = AppConfig { whats_new_tour: None, ..Default::default() };
+        assert_eq!(stale.keeping_app_state(&next).whats_new_tour, Some(true));
+    }
+
+    #[test]
+    fn nothing_is_settled_when_the_window_wont_show() {
+        // A fresh install of the release: Default records it as seen.
+        let mut fresh = AppConfig { last_seen_version: Some(WHATS_NEW_RELEASE.into()), ..Default::default() };
+        assert!(!fresh.settle_whats_new_tour_in(false, WHATS_NEW_RELEASE));
+        let mut old_build = AppConfig { last_seen_version: None, ..Default::default() };
+        assert!(!old_build.settle_whats_new_tour_in(false, "3.2.0"));
+        assert_eq!(old_build.whats_new_tour, None);
     }
 
     #[test]

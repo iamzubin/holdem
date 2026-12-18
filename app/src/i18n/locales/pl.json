@@ -502,6 +502,7 @@
     "remove": "Usuń tę kopię i przejdź",
     "keep": "Przejdź, ale zachowaj tę kopię",
     "stay": "Używaj dalej tej kopii",
-    "failed": "Holdem nie mógł przejść: {{error}}"
+    "cantRemove": "Ta kopia nie może się sama usunąć. Wybierz „Przejdź, ale zachowaj tę kopię”, a potem odinstaluj ją w Ustawieniach systemu Windows > Aplikacje.",
+    "cantStart": "Holdem nie mógł uruchomić wersji ze Sklepu. Uruchom Holdem z menu Start."
   }
 }

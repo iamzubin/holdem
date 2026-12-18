@@ -472,6 +472,7 @@
     "remove": "Eliminați această copie și treceți",
     "keep": "Treceți, dar păstrați această copie",
     "stay": "Continuați cu această copie",
-    "failed": "Holdem nu a putut trece: {{error}}"
+    "cantRemove": "Această copie nu se poate elimina singură. Alegeți „Treceți, dar păstrați această copie”, apoi dezinstalați-o din Setări Windows > Aplicații.",
+    "cantStart": "Holdem nu a putut porni versiunea din Store. Porniți Holdem din meniul Start."
   }
 }

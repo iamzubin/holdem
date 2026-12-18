@@ -11,7 +11,6 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use tauri::AppHandle;
-use tauri_plugin_autostart::ManagerExt;
 use tracing::{info, warn};
 use windows::core::{HSTRING, PCWSTR};
 use windows::Win32::Foundation::{ERROR_INSUFFICIENT_BUFFER, ERROR_SUCCESS};
@@ -25,6 +24,13 @@ const STORE_APP_ID: &str = "iamzub.in.Holdem-DragDropShelf_62757h4m4rxkt!Holdem"
 
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
+/// Where start-with-Windows entries live; the value is named after the app
+/// (tauri-plugin-autostart). StartupApproved holds Windows' on/off switch.
+const RUN_KEYS: [&str; 2] = [
+    r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run",
+    r"HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run",
+];
+
 #[derive(Debug, thiserror::Error)]
 pub enum SwitchError {
     #[error("Holdem couldn't find its own folder: {0}")]
@@ -33,6 +39,16 @@ pub enum SwitchError {
     NoUninstaller(PathBuf),
     #[error("Holdem couldn't start the Store version: {0}")]
     Start(std::io::Error),
+}
+
+impl SwitchError {
+    /// The page shows a translated message for each (StoreSwitch.tsx).
+    pub fn code(&self) -> &'static str {
+        match self {
+            Self::OwnFolder(_) | Self::NoUninstaller(_) => "cantRemove",
+            Self::Start(_) => "cantStart",
+        }
+    }
 }
 
 /// True when the Store build is installed for this Windows user.
@@ -65,12 +81,7 @@ pub fn switch_to_store_build(app: &AppHandle, remove: bool) -> Result<(), Switch
         if !uninstaller.is_file() {
             return Err(SwitchError::NoUninstaller(uninstaller));
         }
-        // The uninstaller may leave the Run entry, which would start a
-        // missing program at every sign-in.
-        if let Err(e) = app.autolaunch().disable() {
-            warn!("Couldn't remove the start-with-Windows entry: {}", e);
-        }
-        uninstall_then(&uninstaller, &dir, &start_store)
+        uninstall_then(&uninstaller, &dir, &app.package_info().name, &start_store)
     } else {
         start_store
     };
@@ -85,16 +96,24 @@ pub fn switch_to_store_build(app: &AppHandle, remove: bool) -> Result<(), Switch
     Ok(())
 }
 
-/// The cmd.exe line that uninstalls this copy, then runs `then`.
+/// The cmd.exe line that uninstalls this copy, then runs `then` either way.
 ///
 /// `/S` uninstalls silently and keeps shelves and settings. `_?=` runs the
-/// uninstaller in place, so `start /wait` really waits; running in place it
-/// can't delete itself, hence the `del`. The folder is removed only if
-/// empty: the default one, %LOCALAPPDATA%\holdem, also holds saved drops
+/// uninstaller in place, so `start /wait` really waits and sets ERRORLEVEL
+/// to its exit code. `&&` would not do: it looks at `start` itself, which
+/// succeeds either way. Only when the uninstaller succeeded (declining an
+/// administrator prompt fails it) does the rest go: the start-with-Windows entry, which would
+/// start a missing program at every sign-in, and the uninstaller itself,
+/// which can't delete itself when run in place. The folder is removed only
+/// if empty: the default one, %LOCALAPPDATA%\holdem, also holds saved drops
 /// and logs.
-fn uninstall_then(uninstaller: &Path, dir: &Path, then: &str) -> String {
+fn uninstall_then(uninstaller: &Path, dir: &Path, run_name: &str, then: &str) -> String {
+    let forget_startup: String = RUN_KEYS
+        .iter()
+        .map(|key| format!("reg delete \"{key}\" /v \"{run_name}\" /f >nul 2>&1 & "))
+        .collect();
     format!(
-        "start \"\" /wait \"{u}\" /S _?={d} & del \"{u}\" & rmdir \"{d}\" & {then}",
+        "start \"\" /wait \"{u}\" /S _?={d} & (if not errorlevel 1 ({forget_startup}del \"{u}\" & rmdir \"{d}\")) & {then}",
         u = uninstaller.display(),
         d = dir.display(),
     )
@@ -105,17 +124,32 @@ mod tests {
     use super::*;
 
     #[test]
-    fn uninstalls_in_place_and_keeps_a_folder_that_isnt_empty() {
+    fn cleans_up_only_after_the_uninstaller_succeeds() {
         let line = uninstall_then(
             Path::new(r"C:\Users\A\AppData\Local\holdem\uninstall.exe"),
             Path::new(r"C:\Users\A\AppData\Local\holdem"),
+            "holdem",
             "next",
         );
+        let (uninstall, rest) = line.split_once(" & (if not errorlevel 1 ").expect("cleanup waits for success");
         assert_eq!(
-            line,
-            r#"start "" /wait "C:\Users\A\AppData\Local\holdem\uninstall.exe" /S _?=C:\Users\A\AppData\Local\holdem & del "C:\Users\A\AppData\Local\holdem\uninstall.exe" & rmdir "C:\Users\A\AppData\Local\holdem" & next"#
+            uninstall,
+            r#"start "" /wait "C:\Users\A\AppData\Local\holdem\uninstall.exe" /S _?=C:\Users\A\AppData\Local\holdem"#
         );
-        assert!(!line.contains("/s /q"), "never a recursive delete");
+        // The `if` is in parentheses, so `then` isn't part of it.
+        let (cleanup, then) = rest.rsplit_once(")) & ").expect("then runs either way");
+        assert_eq!(then, "next");
+        assert!(cleanup.starts_with('('));
+        assert!(cleanup.contains(r#"reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v "holdem" /f"#));
+        assert!(cleanup.contains(r#"del "C:\Users\A\AppData\Local\holdem\uninstall.exe""#));
+        assert!(cleanup.ends_with(r#"rmdir "C:\Users\A\AppData\Local\holdem""#), "only an empty folder");
+        assert!(!line.to_lowercase().contains("/s /q"), "never a recursive delete");
+    }
+
+    #[test]
+    fn errors_have_codes_the_page_translates() {
+        assert_eq!(SwitchError::NoUninstaller(PathBuf::new()).code(), "cantRemove");
+        assert_eq!(SwitchError::Start(std::io::Error::other("x")).code(), "cantStart");
     }
 
     #[test]

@@ -442,6 +442,7 @@
     "remove": "Poista tämä kopio ja siirry",
     "keep": "Siirry, mutta säilytä tämä kopio",
     "stay": "Jatka tämän kopion käyttöä",
-    "failed": "Holdem ei voinut siirtyä: {{error}}"
+    "cantRemove": "Tämä kopio ei voi poistaa itseään. Valitse ”Siirry, mutta säilytä tämä kopio” ja poista se sitten kohdassa Windowsin asetukset > Sovellukset.",
+    "cantStart": "Holdem ei voinut käynnistää Store-versiota. Käynnistä Holdem Käynnistä-valikosta."
   }
 }

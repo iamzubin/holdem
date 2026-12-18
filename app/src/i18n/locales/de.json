@@ -442,6 +442,7 @@
     "remove": "Diese Kopie entfernen und wechseln",
     "keep": "Wechseln, aber diese Kopie behalten",
     "stay": "Diese Kopie weiter verwenden",
-    "failed": "Holdem konnte nicht wechseln: {{error}}"
+    "cantRemove": "Diese Kopie kann sich nicht selbst entfernen. Wählen Sie „Wechseln, aber diese Kopie behalten“ und deinstallieren Sie sie dann unter Windows-Einstellungen > Apps.",
+    "cantStart": "Holdem konnte die Store-Version nicht starten. Starten Sie Holdem stattdessen über das Startmenü."
   }
 }

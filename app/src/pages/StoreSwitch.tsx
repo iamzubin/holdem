@@ -41,7 +41,8 @@ export default function StoreSwitch() {
     invoke('switch_to_store_build', { remove }).catch((error) => {
       console.error(error);
       setBusy(false);
-      setFailure(t('storeSwitch.failed', { error: String(error) }));
+      // The backend sends a code (store_switch.rs `SwitchError::code`).
+      setFailure(t(error === 'cantRemove' ? 'storeSwitch.cantRemove' : 'storeSwitch.cantStart'));
     });
   };
 

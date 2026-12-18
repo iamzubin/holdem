@@ -442,6 +442,7 @@
     "remove": "Quitar esta copia y cambiar",
     "keep": "Cambiar, pero conservar esta copia",
     "stay": "Seguir usando esta copia",
-    "failed": "Holdem no ha podido cambiar: {{error}}"
+    "cantRemove": "Esta copia no puede quitarse sola. Elige «Cambiar, pero conservar esta copia» y luego desinstálala en Configuración de Windows > Aplicaciones.",
+    "cantStart": "Holdem no ha podido iniciar la versión de la Store. Inicia Holdem desde el menú Inicio."
   }
 }

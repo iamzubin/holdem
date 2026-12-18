@@ -442,6 +442,7 @@
     "remove": "Bu kopyayı kaldır ve geç",
     "keep": "Geç, ama bu kopyayı tut",
     "stay": "Bu kopyayı kullanmaya devam et",
-    "failed": "Holdem geçiş yapamadı: {{error}}"
+    "cantRemove": "Bu kopya kendini kaldıramıyor. \"Geç, ama bu kopyayı tut\" seçeneğini seçin, ardından Windows Ayarları > Uygulamalar'dan kaldırın.",
+    "cantStart": "Holdem, Store sürümünü başlatamadı. Holdem'i Başlat menüsünden başlatın."
   }
 }

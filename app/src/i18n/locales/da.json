@@ -442,6 +442,7 @@
     "remove": "Fjern denne kopi og skift",
     "keep": "Skift, men behold denne kopi",
     "stay": "Bliv ved med at bruge denne kopi",
-    "failed": "Holdem kunne ikke skifte: {{error}}"
+    "cantRemove": "Denne kopi kan ikke fjerne sig selv. Vælg \"Skift, men behold denne kopi\", og afinstaller den derefter under Windows-indstillinger > Apps.",
+    "cantStart": "Holdem kunne ikke starte Store-versionen. Start Holdem fra menuen Start i stedet."
   }
 }

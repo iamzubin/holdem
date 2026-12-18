@@ -184,11 +184,16 @@ fn build_app() -> tauri::Builder<tauri::Wry> {
             let fresh_install = config::AppConfig::get_config_path(app.handle())
                 .map(|path| !path.exists())
                 .unwrap_or(false);
-            let config = config::AppConfig::load(app.handle());
+            let mut config = config::AppConfig::load(app.handle());
             let launch_args: Vec<String> = std::env::args().collect();
             let is_autostart = launch_args.iter().any(|arg| arg == "--autostart");
-            // Before anything can save the shelf (see `used_3_2`).
-            let shelf_saved_before = shelf_store::exists(app.handle());
+            // Before anything can save the shelf or the config (see
+            // `settle_whats_new_tour`).
+            if !package::is_packaged() && config.settle_whats_new_tour(shelf_store::exists(app.handle())) {
+                if let Err(e) = config.save(app.handle()) {
+                    warn!("Couldn't save the what's new choice: {}", e);
+                }
+            }
             // The shelf from the previous run, saved again on every change.
             let loaded = shelf_store::load(app.handle());
             if loaded.failed {
@@ -266,9 +271,10 @@ fn build_app() -> tauri::Builder<tauri::Wry> {
             {
                 info!("The Store build is installed; offering to switch to it");
                 commands::window_ops::open_store_switch_window(app.handle());
-            } else if config.needs_whats_new() {
+            } else if !package::is_packaged() && config.needs_whats_new() {
+                // The Store build has its own release notes.
                 let seen = config.last_seen_version.as_deref().unwrap_or("3.2.0 or earlier");
-                let since_3_1 = !config.used_3_2(shelf_saved_before);
+                let since_3_1 = config.whats_new_tour.unwrap_or(false);
                 info!("Updated from {}; showing what's new (3.2 tour: {})", seen, since_3_1);
                 commands::window_ops::open_whats_new_window(app.handle(), since_3_1);
             }

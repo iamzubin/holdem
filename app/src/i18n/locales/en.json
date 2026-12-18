@@ -442,6 +442,7 @@
     "remove": "Remove this copy and switch",
     "keep": "Switch, but keep this copy",
     "stay": "Keep using this copy",
-    "failed": "Holdem couldn't switch: {{error}}"
+    "cantRemove": "This copy can't remove itself. Choose \"Switch, but keep this copy\", then uninstall it in Windows Settings > Apps.",
+    "cantStart": "Holdem couldn't start the Store version. Start Holdem from the Start menu instead."
   }
 }

@@ -442,6 +442,7 @@
     "remove": "Fjern denne kopien og bytt",
     "keep": "Bytt, men behold denne kopien",
     "stay": "Fortsett med denne kopien",
-    "failed": "Holdem kunne ikke bytte: {{error}}"
+    "cantRemove": "Denne kopien kan ikke fjerne seg selv. Velg «Bytt, men behold denne kopien», og avinstaller den deretter i Windows-innstillinger > Apper.",
+    "cantStart": "Holdem kunne ikke starte Store-versjonen. Start Holdem fra Start-menyen i stedet."
   }
 }
