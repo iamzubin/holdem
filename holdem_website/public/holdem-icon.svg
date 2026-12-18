@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <!-- A file with a folded top-right corner, 112 x 144. The stack fans out -10 degrees per file around (156 240), like the shelf, and steps 10 units left per file so each back file shows a usable edge. -->
+    <path id="file" d="M100 42A16 16 0 0 1 116 26H170Q174 26 177 29L209 61Q212 64 212 68V154A16 16 0 0 1 196 170H116A16 16 0 0 1 100 154Z"/>
+    <path id="fold" d="M174 30V56A10 10 0 0 0 184 66H208Z"/>
+    <!-- The Windows pointer that drags the stack. Its outline is painted under the fill, so the white keeps its full size. -->
+    <path id="cursor" transform="translate(154 108) scale(.8)" d="M0 0V106L25 83L42 120L66 110L49 75H82Z"/>
+
+    <linearGradient id="gFront" x1="0" y1="0" x2=".6" y2="1">
+      <stop offset="0" stop-color="#aab2ff"/>
+      <stop offset="1" stop-color="#7c87f0"/>
+    </linearGradient>
+    <linearGradient id="gMid" x1="0" y1="0" x2=".6" y2="1">
+      <stop offset="0" stop-color="#7480ee"/>
+      <stop offset="1" stop-color="#5a66d6"/>
+    </linearGradient>
+    <linearGradient id="gBack" x1="0" y1="0" x2=".6" y2="1">
+      <stop offset="0" stop-color="#5763d4"/>
+      <stop offset="1" stop-color="#4450bf"/>
+    </linearGradient>
+
+    <!-- Gaps: each layer is cut by the layers in front of it, grown by 12 units (about 7 for the pointer, past its 12-unit outline). -->
+    <mask id="mFront" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect width="256" height="256" fill="#fff"/>
+      <use xlink:href="#cursor" fill="#000" stroke="#000" stroke-width="48" stroke-linejoin="round"/>
+    </mask>
+    <mask id="mMid" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect width="256" height="256" fill="#fff"/>
+      <use xlink:href="#cursor" fill="#000" stroke="#000" stroke-width="48" stroke-linejoin="round"/>
+      <use xlink:href="#file" fill="#000" stroke="#000" stroke-width="24" stroke-linejoin="round"/>
+    </mask>
+    <mask id="mBack" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect width="256" height="256" fill="#fff"/>
+      <use xlink:href="#cursor" fill="#000" stroke="#000" stroke-width="48" stroke-linejoin="round"/>
+      <use xlink:href="#file" fill="#000" stroke="#000" stroke-width="24" stroke-linejoin="round"/>
+      <use xlink:href="#file" transform="translate(-10 2) rotate(-10 156 240)" fill="#000" stroke="#000" stroke-width="24" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+
+  <g transform="translate(-2 10)">
+    <g mask="url(#mBack)"><use xlink:href="#file" transform="translate(-20 4) rotate(-20 156 240)" fill="url(#gBack)"/></g>
+    <g mask="url(#mMid)"><use xlink:href="#file" transform="translate(-10 2) rotate(-10 156 240)" fill="url(#gMid)"/></g>
+    <g mask="url(#mFront)">
+      <use xlink:href="#file" fill="url(#gFront)"/>
+      <use xlink:href="#fold" fill="#e3e6ff"/>
+    </g>
+    <use xlink:href="#cursor" fill="#ffffff" stroke="#283881" stroke-width="30" stroke-linejoin="round" paint-order="stroke"/>
+  </g>
+</svg>

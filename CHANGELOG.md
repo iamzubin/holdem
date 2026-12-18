@@ -6,6 +6,46 @@ current version lives in `holdem_website/`; the updater manifest
 (`holdem_website/public/update.json`) is synced manually after each
 release — do not hand-edit it.
 
+## [Unreleased]
+
+### Added
+
+- Website: new pages for search. "A drag and drop shelf for Windows"
+  (`/drag-and-drop-shelf-windows`), Holdem vs Tokri (`/vs/tokri`), and three
+  guides under `/guides`: moving files between windows, collecting files from
+  several folders, and dragging Outlook emails and attachments. Each has FAQ
+  structured data, and the guides also have HowTo structured data.
+- Website: answer-engine support. `robots.txt` names the AI search crawlers
+  (GPTBot, ClaudeBot, PerplexityBot and others) as allowed, the site-wide
+  structured data lists Holdem's features, version, prices and publisher, the
+  new pages carry Article and breadcrumb data with an update date, and the
+  home FAQ starts with "What is Holdem?".
+
+### Changed
+
+- Website: redesigned to send visitors to the Microsoft Store version. Every
+  page leads with the official Store badge, and the open-source version is a
+  quieter link labeled as getting bug fixes only. The home page has a light
+  theme, a pill-shaped nav, the hero video, a row of the things you can drop,
+  stacked feature cards and a Store vs open-source comparison. The download
+  page has a table of what each version has.
+- Website: pricing, download and comparison pages say the Store version is a
+  $4.99 one-time purchase with no trial, with a note that a free open-source
+  version with fewer features is available. They list the Store-only features
+  (edge peek and the new app icon), compare competitors with the Store
+  version only, no longer call the Store version open source, and no longer
+  say both versions have the same features.
+- Website: the comparison tables list links, text, Outlook and archive drops,
+  named shelves, reopening closed shelves, edge peek, shake suppression and 25
+  languages. The Dropshelf FAQ no longer says Dropshelf holds things Holdem
+  can't.
+- Website: the changelog page lists the Store 1.0.0 release.
+
+### Fixed
+
+- Website: pages now use the Inter font. They had fallen back to the system
+  font because the font variable was set on `<body>` instead of `<html>`.
+
 ## [3.2.0] - 2026-11-16
 
 ### Added

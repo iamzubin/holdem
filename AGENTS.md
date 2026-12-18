@@ -44,4 +44,5 @@ holdem_website/{app,components,hooks}
 
 - Do not push unless explicitly asked to.
 - Desktop app is Windows-only (Tauri 2.x).
-- Both projects use Tailwind 4.x with CSS-based config (no `tailwind.config.js`): `app/` via `@tailwindcss/vite` with theme tokens in `src/global.css` and animations from `tw-animate-css`; `holdem_website/` via PostCSS.
+- Website is Store-first: the Microsoft Store version ($4.99 one-time, private `holdem-pro` repo) gets new features; this repo's open-source version gets bug fixes only. In site and doc copy, call it "the open-source version" and don't name its version number. Use `GetHoldem` (`app/components/get-holdem.tsx`) for calls to action, keep prices and versions in `lib/constants.ts`, and never call the Store version open source. Feature claims come from `holdem-store-launch/content/facts.md`; prices and versions from `holdem-store-launch/STATUS.md`.
+- Both projects use Tailwind 4.x with CSS-based config (no `tailwind.config.js`): `app/` via `@tailwindcss/vite` with theme tokens in `src/global.css` and animations from `tw-animate-css`; `holdem_website/` via PostCSS, light theme tokens in `app/globals.css`.

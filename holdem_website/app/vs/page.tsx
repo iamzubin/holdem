@@ -4,7 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Compare Holdem vs Dropover, Yoink, Dropshelf & DropPoint',
   description:
-    'See how Holdem — the free, open-source drag-and-drop shelf for Windows — stacks up against Dropover, Yoink, Dropshelf, and DropPoint.',
+    'See how Holdem, a drag-and-drop shelf for Windows on the Microsoft Store, compares with Dropover, Yoink, Dropshelf and DropPoint.',
   alternates: {
     canonical: 'https://holdem.iamzub.in/vs',
   },
@@ -15,25 +15,31 @@ const COMPARISONS = [
     href: '/vs/dropover',
     title: 'Holdem vs Dropover',
     blurb:
-      'Dropover is Mac-only ($6.99 Pro). Holdem is the free Windows equivalent — full comparison.',
+      'Dropover is Mac-only ($6.99 Pro). Holdem gives you the same shelf on Windows.',
   },
   {
     href: '/vs/yoink',
     title: 'Holdem vs Yoink',
     blurb:
-      'Yoink is Mac-only ($8.99). Holdem brings the shelf workflow to Windows, free & open-source.',
+      'Yoink is Mac-only ($8.99). Holdem gives you the same shelf on Windows.',
   },
   {
     href: '/vs/dropshelf',
     title: 'Holdem vs Dropshelf',
     blurb:
-      'The best free Dropshelf alternative — no 3-second wait, 100% open source.',
+      'Dropshelf makes free users wait 3 seconds. Holdem has no wait timer, plus edge peek and Outlook drops.',
   },
   {
     href: '/vs/droppoint',
     title: 'Holdem vs DropPoint',
     blurb:
-      'Tauri/Rust vs Electron — clean, minimal vs dated & clunky. Modern upgrade.',
+      'Tauri and Rust vs Electron, shake vs Shift+CapsLock, and new features vs no release since 2022.',
+  },
+  {
+    href: '/vs/tokri',
+    title: 'Holdem vs Tokri',
+    blurb:
+      'Tokri is free and cross-platform. Holdem adds edge peek, a hotkey, several shelves and Outlook drops.',
   },
 ]
 
@@ -45,7 +51,7 @@ export default function VsIndex() {
       </Link>
       <h1 className="mt-6 text-2xl font-bold">Compare Holdem</h1>
       <p className="text-ink-muted mt-2">
-        See how Holdem stacks up against popular alternatives.
+        See how Holdem compares with other drag-and-drop shelves.
       </p>
       <div className="mt-6 grid gap-3">
         {COMPARISONS.map((c) => (

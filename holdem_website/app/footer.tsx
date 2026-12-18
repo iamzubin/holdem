@@ -1,55 +1,58 @@
-'use client'
-import { TextLoop } from '@/components/ui/text-loop'
 import Link from 'next/link'
-import { STORE_URL } from '@/lib/constants'
+import { GITHUB_REPO, STORE_URL } from '@/lib/constants'
 
-const FOOTER_LINKS = [
+const LINKS = [
   { href: '/download', label: 'Download' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/changelog', label: 'Changelog' },
   { href: '/docs', label: 'Docs' },
+  { href: '/guides', label: 'Guides' },
   { href: '/privacy', label: 'Privacy' },
-  { href: '/vs/dropshelf', label: 'Holdem vs Dropshelf' },
-  { href: '/vs/droppoint', label: 'Holdem vs DropPoint' },
-  { href: '/vs/dropover', label: 'Holdem vs Dropover' },
-  { href: '/vs/yoink', label: 'Holdem vs Yoink' },
+  { href: '/vs', label: 'Comparisons' },
 ]
 
 export function Footer() {
   const year = new Date().getFullYear()
   return (
-    <footer className="border-hairline mt-24 border-t px-0 py-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <a
-          href="https://github.com/iamzubin/holdem"
-          target="_blank"
-          className="inline-flex w-[170px] shrink-0 justify-start"
-        >
-          <TextLoop className="text-ink-subtle text-xs">
-            <span>© {year} Holdem.</span>
-            <span>Built with Tauri.</span>
-          </TextLoop>
+    <footer className="border-hairline mt-32 flex flex-col items-center gap-5 border-t py-10 text-center text-xs sm:flex-row sm:justify-between sm:text-left">
+      <p className="text-ink-subtle flex items-center gap-2">
+        <img src="/holdem-icon.svg" alt="" width={16} height={16} />© {year}{' '}
+        Holdem. Made by{' '}
+        <a href="https://iamzub.in" className="hover:text-ink underline">
+          Zubin
         </a>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-          <a
-            href={STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-ink-subtle hover:text-ink hover:underline"
+        .
+      </p>
+      <nav
+        aria-label="Footer"
+        className="flex flex-wrap justify-center gap-x-4 gap-y-2"
+      >
+        <a
+          href={STORE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-ink-muted hover:text-ink"
+        >
+          Microsoft Store
+        </a>
+        {LINKS.map((l) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            className="text-ink-subtle hover:text-ink"
           >
-            Microsoft Store
-          </a>
-          {FOOTER_LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="text-ink-subtle hover:text-ink hover:underline"
-            >
-              {l.label}
-            </Link>
-          ))}
-        </div>
-      </div>
+            {l.label}
+          </Link>
+        ))}
+        <a
+          href={GITHUB_REPO}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-ink-subtle hover:text-ink"
+        >
+          GitHub
+        </a>
+      </nav>
     </footer>
   )
 }

@@ -1,11 +1,15 @@
 export const WEBSITE_URL = 'https://holdem.iamzub.in'
-export const DOWNLOAD_URL_FALLBACK =
-  'https://github.com/iamzubin/holdem/releases/download/3.2.0/holdem_3.2.0_x64-setup.exe'
 export const GITHUB_REPO = 'https://github.com/iamzubin/holdem'
 
 // Microsoft Store listing. `cid` tags installs that came from the website in
 // Partner Center's acquisition reports.
 export const STORE_PRODUCT_ID = '9NPKBTJ0SZ05'
 export const STORE_URL = `https://apps.microsoft.com/detail/${STORE_PRODUCT_ID}?cid=website`
+// One-time purchase. The price varies by region, so show it in USD only.
 export const STORE_PRICE = '$4.99'
-export const STORE_TRIAL_DAYS = 7
+
+// The open-source build on GitHub. It stays on the 3.2.0 feature set and only
+// gets bug fixes; new features ship in the Store version.
+export const OSS_VERSION = '3.2.0'
+export const DOWNLOAD_URL_FALLBACK = `${GITHUB_REPO}/releases/download/${OSS_VERSION}/holdem_${OSS_VERSION}_x64-setup.exe`
+export const OSS_SECTION_PATH = '/download#open-source'

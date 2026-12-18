@@ -1,16 +1,16 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { DOWNLOAD_URL_FALLBACK, STORE_URL } from '@/lib/constants'
+import { OSS_SECTION_PATH, STORE_URL } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: 'Docs — How to Use Holdem on Windows',
+  title: 'Docs: how to use Holdem on Windows',
   description:
-    'Holdem docs: install the free file shelf for Windows, summon it with a mouse shake or hotkey, stash files, and drop them anywhere. FAQ included.',
+    'Holdem docs: install the file shelf for Windows, open it with edge peek, a mouse shake or the hotkey, stash files, and drop them anywhere.',
   alternates: {
     canonical: 'https://holdem.iamzub.in/docs',
   },
   openGraph: {
-    title: 'Docs — How to Use Holdem on Windows',
+    title: 'Docs: how to use Holdem on Windows',
     description: 'Install, summon, stash, drop. The Holdem quick-start guide.',
     url: 'https://holdem.iamzub.in/docs',
     images: [
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
         url: '/og.png',
         width: 1280,
         height: 640,
-        alt: 'Holdem docs — how to use the file shelf',
+        alt: 'Holdem docs: how to use the file shelf',
       },
     ],
     type: 'website',
@@ -36,9 +36,8 @@ export default function DocsPage() {
       </p>
       <h1 className="mb-3 text-3xl font-bold md:text-4xl">How to use Holdem</h1>
       <p className="text-ink-muted">
-        Holdem is a floating shelf for Windows: stash files mid-drag, let go of
-        the mouse, navigate anywhere, then drag them out. Here is the whole
-        workflow.
+        Holdem is a floating shelf for Windows. Stash files mid-drag, let go of
+        the mouse, go anywhere, then drag them out. Here is the whole workflow.
       </p>
 
       <h2 className="mt-10 mb-4 text-2xl font-bold">1. Install</h2>
@@ -52,20 +51,33 @@ export default function DocsPage() {
         >
           Microsoft Store
         </a>{' '}
-        ($4.99, 7-day free trial) or{' '}
-        <a href={DOWNLOAD_URL_FALLBACK} download className="underline">
-          download the free installer
-        </a>{' '}
-        (Windows 10/11, 64-bit). Holdem starts running quietly in your system
-        tray. Enable auto-launch so it is ready when you log in.
+        (Windows 10 version 1809 or later, or Windows 11, 64-bit). It starts in
+        the system tray and starts with Windows; you can turn that off in
+        Settings. The{' '}
+        <Link href={OSS_SECTION_PATH} className="underline">
+          open-source version
+        </Link>{' '}
+        works the same way with fewer features. It has no edge peek, for
+        example.
       </p>
 
-      <h2 className="mt-10 mb-4 text-2xl font-bold">2. Summon the shelf</h2>
-      <p className="text-ink-muted">
-        Start dragging files, then <strong>shake your mouse</strong> — the
-        floating shelf appears right at your cursor. Prefer keys? Use the{' '}
-        <strong>global hotkey</strong> (customizable) to summon it any time.
-      </p>
+      <h2 className="mt-10 mb-4 text-2xl font-bold">2. Open the shelf</h2>
+      <ul className="text-ink-muted list-disc space-y-2 pl-6">
+        <li>
+          <strong>Edge peek</strong> (Store version): start dragging a file and
+          the shelf leans in, half hidden, from the nearest screen edge. Drag
+          onto it to bring it out. Drag elsewhere and it slides away; return to
+          its spot to call it back. Turn it off in Settings &gt; Edge peek.
+        </li>
+        <li>
+          <strong>Shake</strong> the mouse while dragging to open the shelf at
+          the pointer. Shaking is off by default in drawing, 3D and CAD apps.
+        </li>
+        <li>
+          Press <strong>Win+Shift+H</strong>. You can change the hotkey in
+          Settings.
+        </li>
+      </ul>
 
       <h2 className="mt-10 mb-4 text-2xl font-bold">
         3. Stash, navigate, drop
@@ -77,8 +89,8 @@ export default function DocsPage() {
           desktops freely.
         </li>
         <li>
-          Drag the items out of the shelf to their destination — it auto-hides
-          when empty.
+          Drag one item or the whole selection out of the shelf to where it
+          goes.
         </li>
       </ol>
 
@@ -95,13 +107,7 @@ export default function DocsPage() {
         </li>
         <li>Images from chat apps</li>
         <li>Files from ZIP folders, 7-Zip or WinRAR</li>
-        <li>
-          Anything on your clipboard, with Ctrl+V — see the{' '}
-          <Link href="/changelog" className="underline">
-            changelog
-          </Link>{' '}
-          for what is new
-        </li>
+        <li>Anything on your clipboard, with Ctrl+V</li>
       </ul>
 
       <h2 className="mt-10 mb-4 text-2xl font-bold">Tips</h2>
