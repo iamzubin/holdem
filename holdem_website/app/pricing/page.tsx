@@ -4,15 +4,14 @@ import { GetHoldem } from '../components/get-holdem'
 import { OSS_SECTION_PATH, STORE_PRICE, STORE_URL } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: 'Pricing | Holdem',
-  description:
-    'Holdem is a $4.99 one-time purchase on the Microsoft Store. A free, open-source version with fewer features is also available. Compare it with Dropover Pro ($6.99), Yoink ($8.99), Dropshelf Pro, and DropPoint.',
+  title: 'Pricing',
+  description: `Holdem is a ${STORE_PRICE} one-time purchase on the Microsoft Store. A free, open-source version with fewer features is also available. Compare it with Dropover Pro ($6.99), Yoink ($8.99), Dropshelf Pro, and DropPoint.`,
   alternates: {
     canonical: 'https://holdem.iamzub.in/pricing',
   },
   openGraph: {
     title: 'Pricing | Holdem',
-    description: '$4.99 one-time on the Microsoft Store. See how it compares.',
+    description: `${STORE_PRICE} one-time on the Microsoft Store. See how it compares.`,
     url: 'https://holdem.iamzub.in/pricing',
     images: [
       {
@@ -35,7 +34,7 @@ const faqSchema = {
       name: 'How much does Holdem cost?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The Microsoft Store version is a one-time purchase of $4.99 in the US. Prices in other regions are set by the Store. There is no subscription. A free, open-source version with fewer features is also available.',
+        text: `The Microsoft Store version is a one-time purchase of ${STORE_PRICE} in the US. Prices in other regions are set by the Store. There is no subscription. A free, open-source version with fewer features is also available.`,
       },
     },
     {

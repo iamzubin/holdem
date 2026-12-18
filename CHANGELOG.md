@@ -6,6 +6,25 @@ current version lives in `holdem_website/`; the updater manifest
 (`holdem_website/public/update.json`) is synced manually after each
 release — do not hand-edit it.
 
+## [Unreleased]
+
+### Fixed
+
+- Website: the site-wide structured data no longer puts the open-source
+  version's $0 offer on the Store app's entry; the open-source version has its
+  own entry.
+- Website: small grey text (captions, footer links, labels, dates) is darker
+  and meets the WCAG AA contrast ratio of 4.5:1.
+- Website: the Store card no longer says it has everything in the open-source
+  version; the Store version dropped the hold-at-screen-edge trigger.
+- Website: the Dropshelf FAQ says Dropshelf Pro names and colors shelves and
+  watches folders, matching its Store listing and release notes.
+- Website: the pricing and privacy page titles no longer end in
+  "| Holdem | Holdem".
+- Website: the Store price comes from `lib/constants.ts` instead of being
+  written out on each page, `llms.txt` Store links carry `?cid=website`, and
+  the nav's "Get" button has an accessible name.
+
 ## [3.3.0] - 2026-12-18
 
 ### Added
@@ -52,8 +71,7 @@ release — do not hand-edit it.
   theme, a pill-shaped nav, the hero video, a row of the things you can drop,
   stacked feature cards and a Store vs open-source comparison. The download
   page has a table of what each version has.
-- Website: pricing, download and comparison pages say the Store version is a
-  $4.99 one-time purchase with no trial, with a note that a free open-source
+- Website: pricing, download and comparison pages say the Store version is a $4.99 one-time purchase, drop the free-trial wording, and add a note that a free open-source
   version with fewer features is available. They list the Store-only features
   (edge peek and the new app icon), compare competitors with the Store
   version only, no longer call the Store version open source, and no longer
