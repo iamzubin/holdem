@@ -25,6 +25,7 @@ mod package;
 mod mouse_monitor;
 mod presence;
 mod shelf_store;
+mod shelf_watch;
 mod shelves;
 mod preview;
 mod image_tools;
@@ -162,6 +163,7 @@ fn build_app() -> tauri::Builder<tauri::Wry> {
             save_config,
             open_settings_window,
             open_store_listing,
+            shelf_watch::shelf_notice_shown,
             is_store_build,
             set_autostart,
             register_hotkey,
@@ -176,6 +178,8 @@ fn build_app() -> tauri::Builder<tauri::Wry> {
             // Start-on-login is registered with Windows only once the user
             // answers the first-run window (see persist_analytics_consent).
             let config = config::AppConfig::load(app.handle());
+            // Before anything can save the shelf (see `used_3_2`).
+            let shelf_saved_before = shelf_store::exists(app.handle());
             // The shelf from the previous run, saved again on every change.
             let loaded = shelf_store::load(app.handle());
             if loaded.failed {
@@ -245,8 +249,9 @@ fn build_app() -> tauri::Builder<tauri::Wry> {
             // get the consent window instead (App.tsx), never this one.
             if config.needs_whats_new() {
                 let seen = config.last_seen_version.as_deref().unwrap_or("3.2.0 or earlier");
-                info!("Updated from {}; showing what's new", seen);
-                commands::window_ops::open_whats_new_window(app.handle());
+                let since_3_1 = !config.used_3_2(shelf_saved_before);
+                info!("Updated from {}; showing what's new (3.2 tour: {})", seen, since_3_1);
+                commands::window_ops::open_whats_new_window(app.handle(), since_3_1);
             }
 
             // Check for updates on startup
@@ -288,6 +293,7 @@ fn build_app() -> tauri::Builder<tauri::Wry> {
                 tray::create_tray(handle)?;
             }
 
+            shelf_watch::start(app.handle().clone());
             mouse_monitor::start_mouse_monitor(
                 config.mouse_monitor.clone(),
                 app.handle().clone(),
@@ -298,8 +304,10 @@ fn build_app() -> tauri::Builder<tauri::Wry> {
             add_launch_paths(app.handle(), &launch_args);
             let is_autostart = launch_args.iter().any(|arg| arg == "--autostart");
             if let Some(window) = app.get_webview_window("main") {
-                if is_autostart {
-                    let _ = window.hide();
+                // The shelf starts hidden (tauri.conf.json), so starting with
+                // Windows never flashes it. Any other start shows it.
+                if !is_autostart {
+                    let _ = window.show();
                 }
 
                 #[cfg(target_os = "windows")]

@@ -92,13 +92,26 @@
       "dragToCopy": "Dra filer ut for å kopiere dem",
       "shiftToMove": "Hold Shift mens du dropper for å flytte filer"
     },
+    "shelf": {
+      "title": "Hylle",
+      "description": "Når den skjules, og hva det gjør å dra elementer ut",
+      "hideWhenIdle": "Skjul hyllen når den ikke er i bruk",
+      "hideWhenIdleDesc": "Uansett hvordan den ble åpnet, også med elementer på. Elementene er der fortsatt neste gang. Når dette er av, skjules bare en tom hylle som ble åpnet ved å riste.",
+      "dragOut": "Når elementer dras ut",
+      "copy": "Kopier",
+      "move": "Flytt",
+      "explorer": "Som Filutforsker",
+      "copyHint": "Originalen blir der den er. Hold Shift mens du slipper for å flytte den.",
+      "moveHint": "Originalen flyttes og forsvinner fra hyllen. Hold Ctrl mens du slipper for å kopiere den.",
+      "explorerHint": "Flytter innenfor samme stasjon og kopierer til en annen stasjon, slik Filutforsker gjør. Shift flytter, Ctrl kopierer.",
+      "closeDelay": "Skjul ubrukt hylle etter (sekunder)"
+    },
     "mouse": {
       "title": "Rist for å åpne",
       "description": "Slik gjenkjennes risting mens du drar",
       "requiredShakes": "Nødvendige ristinger",
       "shakeThreshold": "Risteavstand (px)",
       "timeLimit": "Rist innen (sekunder)",
-      "closeDelay": "Skjul ubrukt hylle etter (sekunder)",
       "addPlaceholder": "Legg til prosessnavn...",
       "add": "Legg til",
       "removeApp": "Fjern {{app}}",
@@ -167,6 +180,22 @@
   "whatsNew": {
     "title": "Nytt i Holdem {{version}}",
     "description": "Her er hva som er endret, og hvor du finner det.",
+    "newTitle": "Nytt i denne versjonen",
+    "hideName": "Skjul hyllen når du ikke bruker den.",
+    "hideText": "Slå på {{path}}, så skjules hyllen når du ikke har brukt den på den tiden du har valgt, uansett hvordan den ble åpnet og også med elementer på. Elementene er der fortsatt neste gang.",
+    "dragOutName": "Kopier eller flytt når du drar ut.",
+    "dragOutText": "Velg Kopier, Flytt eller Som Filutforsker under {{path}}. Shift flytter fortsatt, og Ctrl kopierer fortsatt.",
+    "quietName": "En stille start.",
+    "quietText": "Når Holdem starter med Windows, blinker ikke lenger et tomt vindu på skjermen.",
+    "missingName": "Slettede filer forsvinner fra hyllen tidligere.",
+    "missingText": "Elementer der filen er slettet eller flyttet, forsvinner fra hyllen hver gang den åpnes, ikke bare når Holdem starter.",
+    "storeTitle": "Holdem i Microsoft Store",
+    "storeName": "Nye funksjoner kommer i Store-versjonen.",
+    "storeText": "Denne versjonen får fortsatt feilrettinger. Nye funksjoner kommer nå til Holdem i Microsoft Store, et engangskjøp som finansierer utviklingen.",
+    "earlierTitle": "Også nytt siden Holdem 3.1",
+    "openShelfSettings": "Åpne innstillinger for hyllen",
+    "screenEdgeName": "Alternativet for skjermkanten er fjernet.",
+    "screenEdgeText": "Holdem 3.2.0 kunne åpne hyllen når du holdt et element du dro, mot en skjermkant. Det alternativet er fjernet, så rist mens du drar, eller trykk på hurtigtasten din i stedet.",
     "changesTitle": "Dette fungerer annerledes",
     "changes": [
       {
@@ -180,10 +209,6 @@
       {
         "name": "Mislykkede slipp viser årsaken.",
         "text": "Når noe ikke kan legges til, viser hyllen årsaken. Klikk på Detaljer i meldingen for mer informasjon."
-      },
-      {
-        "name": "Alternativet for skjermkanten er fjernet.",
-        "text": "Holdem 3.2.0 kunne åpne hyllen når du holdt et element du dro, mot en skjermkant. Det alternativet er fjernet, så rist mens du drar, eller trykk på hurtigtasten din i stedet."
       }
     ],
     "shakeName": "Risting fungerer i flere apper.",

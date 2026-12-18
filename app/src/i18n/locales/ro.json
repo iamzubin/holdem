@@ -101,13 +101,26 @@
       "dragToCopy": "Trageți fișierele în afară pentru a le copia",
       "shiftToMove": "Țineți apăsat Shift în timp ce plasați pentru a muta fișiere"
     },
+    "shelf": {
+      "title": "Raft",
+      "description": "Când se ascunde și ce face tragerea elementelor în afară",
+      "hideWhenIdle": "Ascunde raftul când nu este folosit",
+      "hideWhenIdleDesc": "Indiferent cum a fost deschis, chiar și cu elemente pe el. Elementele rămân acolo data viitoare. Când este dezactivat, se ascunde doar un raft gol deschis prin scuturare.",
+      "dragOut": "La tragerea elementelor în afară",
+      "copy": "Copiază",
+      "move": "Mută",
+      "explorer": "Ca Explorer",
+      "copyHint": "Originalul rămâne unde este. Țineți apăsat Shift când plasați pentru a-l muta.",
+      "moveHint": "Originalul este mutat și dispare de pe raft. Țineți apăsat Ctrl când plasați pentru a-l copia.",
+      "explorerHint": "Mută pe aceeași unitate și copiază pe altă unitate, ca Explorer. Shift mută, Ctrl copiază.",
+      "closeDelay": "Ascunde raftul nefolosit după (secunde)"
+    },
     "mouse": {
       "title": "Scuturați pentru a deschide",
       "description": "Cum este recunoscută o scuturare în timpul tragerii",
       "requiredShakes": "Scuturări necesare",
       "shakeThreshold": "Distanța de scuturare (px)",
       "timeLimit": "Scuturare în maximum (secunde)",
-      "closeDelay": "Ascunde raftul nefolosit după (secunde)",
       "addPlaceholder": "Adaugă numele procesului...",
       "add": "Adăugare",
       "removeApp": "Elimină {{app}}",
@@ -176,6 +189,22 @@
   "whatsNew": {
     "title": "Noutăți în Holdem {{version}}",
     "description": "Iată ce s-a schimbat și unde găsiți noutățile.",
+    "newTitle": "Noutăți în această versiune",
+    "hideName": "Ascunde raftul când nu îl folosiți.",
+    "hideText": "Activați {{path}} și raftul se ascunde când nu l-ați folosit timpul setat, indiferent cum a fost deschis și chiar cu elemente pe el. Elementele rămân acolo data viitoare.",
+    "dragOutName": "Copiere sau mutare la tragerea în afară.",
+    "dragOutText": "Alegeți Copiază, Mută sau Ca Explorer în {{path}}. Shift mută în continuare, iar Ctrl copiază în continuare.",
+    "quietName": "O pornire discretă.",
+    "quietText": "Când Holdem pornește odată cu Windows, nu mai clipește o fereastră goală pe ecran.",
+    "missingName": "Fișierele șterse părăsesc raftul mai repede.",
+    "missingText": "Elementele al căror fișier a fost șters sau mutat părăsesc raftul de fiecare dată când se deschide, nu doar la pornirea Holdem.",
+    "storeTitle": "Holdem în Microsoft Store",
+    "storeName": "Funcțiile noi ajung în versiunea din Store.",
+    "storeText": "Această versiune primește în continuare remedieri de erori. Funcțiile noi vin acum în Holdem din Microsoft Store, o achiziție unică ce finanțează dezvoltarea.",
+    "earlierTitle": "Tot nou de la Holdem 3.1",
+    "openShelfSettings": "Deschide setările raftului",
+    "screenEdgeName": "Opțiunea pentru marginea ecranului a fost eliminată.",
+    "screenEdgeText": "Holdem 3.2.0 putea deschide raftul când țineați un element tras lângă marginea ecranului. Opțiunea a fost eliminată, așa că scuturați în timp ce trageți sau apăsați tasta rapidă.",
     "changesTitle": "Ce funcționează diferit",
     "changes": [
       {
@@ -189,10 +218,6 @@
       {
         "name": "Plasările eșuate își arată motivul.",
         "text": "Când ceva nu poate fi adăugat, raftul afișează motivul. Faceți clic pe Detalii în mesaj pentru mai multe informații."
-      },
-      {
-        "name": "Opțiunea pentru marginea ecranului a fost eliminată.",
-        "text": "Holdem 3.2.0 putea deschide raftul când țineați un element tras lângă marginea ecranului. Opțiunea a fost eliminată, așa că scuturați în timp ce trageți sau apăsați tasta rapidă."
       }
     ],
     "shakeName": "Scuturarea funcționează în mai multe aplicații.",

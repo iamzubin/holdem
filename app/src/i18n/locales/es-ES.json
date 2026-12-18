@@ -92,13 +92,26 @@
       "dragToCopy": "Arrastra archivos fuera para copiarlos",
       "shiftToMove": "Mantenga pulsado Shift mientras se suelta para mover archivos"
     },
+    "shelf": {
+      "title": "Estante",
+      "description": "Cuándo se oculta y qué hace arrastrar elementos fuera",
+      "hideWhenIdle": "Ocultar el estante cuando no se usa",
+      "hideWhenIdleDesc": "Se haya abierto como se haya abierto, aunque tenga elementos. Los elementos siguen ahí la próxima vez. Si está desactivado, solo se oculta un estante vacío abierto al agitar.",
+      "dragOut": "Al arrastrar elementos fuera",
+      "copy": "Copiar",
+      "move": "Mover",
+      "explorer": "Como el Explorador",
+      "copyHint": "El original se queda donde está. Mantén pulsado Shift al soltar para moverlo.",
+      "moveHint": "El original se mueve y sale del estante. Mantén pulsado Ctrl al soltar para copiarlo.",
+      "explorerHint": "Mueve dentro de una misma unidad y copia a otra unidad, como el Explorador de archivos. Shift mueve, Ctrl copia.",
+      "closeDelay": "Ocultar el estante sin usar tras (segundos)"
+    },
     "mouse": {
       "title": "Agitar para abrir",
       "description": "Cómo se detecta una sacudida al arrastrar",
       "requiredShakes": "Sacudidas necesarias",
       "shakeThreshold": "Distancia de sacudida (px)",
       "timeLimit": "Agitar en menos de (segundos)",
-      "closeDelay": "Ocultar el estante sin usar tras (segundos)",
       "addPlaceholder": "Añadir nombre de proceso...",
       "add": "Añadir",
       "removeApp": "Eliminar {{app}}",
@@ -167,6 +180,22 @@
   "whatsNew": {
     "title": "Novedades de Holdem {{version}}",
     "description": "Esto es lo que ha cambiado y dónde encontrarlo.",
+    "newTitle": "Novedades de esta versión",
+    "hideName": "Oculta el estante cuando no lo usas.",
+    "hideText": "Activa {{path}} y el estante se oculta cuando no lo has usado durante el tiempo que elijas, se haya abierto como se haya abierto y aunque tenga elementos. Los elementos siguen ahí la próxima vez.",
+    "dragOutName": "Copiar o mover al arrastrar fuera.",
+    "dragOutText": "Elige Copiar, Mover o Como el Explorador en {{path}}. Shift sigue moviendo y Ctrl sigue copiando.",
+    "quietName": "Un inicio discreto.",
+    "quietText": "Cuando Holdem se inicia con Windows, ya no aparece un instante una ventana vacía en la pantalla.",
+    "missingName": "Los archivos eliminados salen antes del estante.",
+    "missingText": "Los elementos cuyo archivo se eliminó o se movió salen del estante cada vez que se abre, no solo al iniciar Holdem.",
+    "storeTitle": "Holdem en Microsoft Store",
+    "storeName": "Las novedades van a la versión de la Store.",
+    "storeText": "Esta versión sigue recibiendo correcciones de errores. Las nuevas funciones llegan ahora a Holdem en Microsoft Store, una compra única que financia su desarrollo.",
+    "earlierTitle": "También es nuevo desde Holdem 3.1",
+    "openShelfSettings": "Abrir ajustes del estante",
+    "screenEdgeName": "La opción del borde de la pantalla ya no existe.",
+    "screenEdgeText": "Holdem 3.2.0 podía abrir el estante si mantenías un arrastre contra un borde de la pantalla. Esa opción se ha eliminado, así que agita el ratón mientras arrastras o pulsa tu atajo de teclado.",
     "changesTitle": "Lo que funciona de otra forma",
     "changes": [
       {
@@ -180,10 +209,6 @@
       {
         "name": "Si algo no se puede soltar, se indica el motivo.",
         "text": "Cuando algo no se puede añadir, el estante muestra el motivo. Haz clic en Detalles en el mensaje para ver más."
-      },
-      {
-        "name": "La opción del borde de la pantalla ya no existe.",
-        "text": "Holdem 3.2.0 podía abrir el estante si mantenías un arrastre contra un borde de la pantalla. Esa opción se ha eliminado, así que agita el ratón mientras arrastras o pulsa tu atajo de teclado."
       }
     ],
     "shakeName": "Agitar funciona en más aplicaciones.",

@@ -85,13 +85,26 @@
       "dragToCopy": "파일을 밖으로 드래그하여 복사",
       "shiftToMove": "놓을 때 Shift를 누른 채로 있으면 파일을 이동합니다"
     },
+    "shelf": {
+      "title": "선반",
+      "description": "선반이 숨겨지는 시점과 항목을 밖으로 드래그할 때의 동작",
+      "hideWhenIdle": "사용하지 않을 때 선반 숨기기",
+      "hideWhenIdleDesc": "어떻게 열었든, 항목이 있어도 숨깁니다. 항목은 다음에도 그대로 있습니다. 끄면 흔들어서 연 빈 선반만 숨겨집니다.",
+      "dragOut": "항목을 밖으로 드래그할 때",
+      "copy": "복사",
+      "move": "이동",
+      "explorer": "파일 탐색기처럼",
+      "copyHint": "원본은 그대로 남습니다. 이동하려면 놓을 때 Shift를 누르고 있으세요.",
+      "moveHint": "원본이 이동되고 선반에서 사라집니다. 복사하려면 놓을 때 Ctrl을 누르고 있으세요.",
+      "explorerHint": "파일 탐색기처럼 같은 드라이브 안에서는 이동하고 다른 드라이브로는 복사합니다. Shift는 이동, Ctrl은 복사입니다.",
+      "closeDelay": "사용하지 않는 선반 숨김 시간(초)"
+    },
     "mouse": {
       "title": "흔들어서 열기",
       "description": "드래그 중 흔들기를 인식하는 방법",
       "requiredShakes": "필요한 흔들기 횟수",
       "shakeThreshold": "흔들기 거리(픽셀)",
       "timeLimit": "흔들기 제한 시간(초)",
-      "closeDelay": "사용하지 않는 선반 숨김 시간(초)",
       "addPlaceholder": "프로세스 이름 추가...",
       "add": "추가",
       "removeApp": "{{app}} 제거",
@@ -160,6 +173,22 @@
   "whatsNew": {
     "title": "Holdem {{version}}의 새로운 기능",
     "description": "변경된 내용과 그 위치를 안내합니다.",
+    "newTitle": "이번 버전의 새로운 기능",
+    "hideName": "사용하지 않을 때 선반 숨기기.",
+    "hideText": "{{path}}을(를) 켜면 설정한 시간 동안 선반을 사용하지 않았을 때 선반이 숨겨집니다. 어떻게 열었든, 항목이 있어도 숨겨집니다. 항목은 다음에도 그대로 있습니다.",
+    "dragOutName": "밖으로 드래그할 때 복사 또는 이동.",
+    "dragOutText": "{{path}}에서 복사, 이동, 파일 탐색기처럼 중에서 고르세요. Shift는 여전히 이동, Ctrl은 여전히 복사입니다.",
+    "quietName": "조용한 시작.",
+    "quietText": "Holdem이 Windows와 함께 시작될 때 더 이상 빈 창이 화면에 깜박이지 않습니다.",
+    "missingName": "삭제된 파일이 선반에서 더 빨리 사라집니다.",
+    "missingText": "파일이 삭제되거나 이동된 항목은 Holdem을 시작할 때뿐 아니라 선반을 열 때마다 선반에서 사라집니다.",
+    "storeTitle": "Microsoft Store의 Holdem",
+    "storeName": "새 기능은 Store 버전에 추가됩니다.",
+    "storeText": "이 버전은 계속 버그 수정을 받습니다. 새 기능은 이제 Microsoft Store의 Holdem에 추가되며, 한 번 구매로 개발을 지원합니다.",
+    "earlierTitle": "Holdem 3.1 이후 새로 추가된 기능",
+    "openShelfSettings": "선반 설정 열기",
+    "screenEdgeName": "화면 가장자리 옵션이 없어졌습니다.",
+    "screenEdgeText": "Holdem 3.2.0에서는 드래그한 채로 화면 가장자리에 대고 있으면 선반을 열 수 있었습니다. 이 옵션은 제거되었으므로, 대신 드래그하는 동안 마우스를 흔들거나 단축키를 누르세요.",
     "changesTitle": "달라진 동작",
     "changes": [
       {
@@ -173,10 +202,6 @@
       {
         "name": "놓기에 실패하면 이유를 알려 줍니다.",
         "text": "무언가를 추가할 수 없으면 선반에 그 이유가 표시됩니다. 자세한 내용은 메시지에서 ‘자세히’를 클릭하세요."
-      },
-      {
-        "name": "화면 가장자리 옵션이 없어졌습니다.",
-        "text": "Holdem 3.2.0에서는 드래그한 채로 화면 가장자리에 대고 있으면 선반을 열 수 있었습니다. 이 옵션은 제거되었으므로, 대신 드래그하는 동안 마우스를 흔들거나 단축키를 누르세요."
       }
     ],
     "shakeName": "더 많은 앱에서 흔들기가 작동합니다.",

@@ -92,13 +92,26 @@
       "dragToCopy": "Arraste arquivos para fora para copiá-los",
       "shiftToMove": "Segure Shift enquanto solta para mover arquivos"
     },
+    "shelf": {
+      "title": "Prateleira",
+      "description": "Quando ela some e o que acontece ao arrastar itens para fora",
+      "hideWhenIdle": "Ocultar a prateleira quando não estiver em uso",
+      "hideWhenIdleDesc": "Seja qual for o jeito como foi aberta, mesmo com itens nela. Os itens continuam lá na próxima vez. Desativado, só uma prateleira vazia aberta ao agitar é ocultada.",
+      "dragOut": "Ao arrastar itens para fora",
+      "copy": "Copiar",
+      "move": "Mover",
+      "explorer": "Como o Explorador",
+      "copyHint": "O original fica onde está. Segure Shift ao soltar para movê-lo.",
+      "moveHint": "O original é movido e sai da prateleira. Segure Ctrl ao soltar para copiá-lo.",
+      "explorerHint": "Move dentro da mesma unidade e copia para outra unidade, como o Explorador de Arquivos. Shift move, Ctrl copia.",
+      "closeDelay": "Ocultar prateleira sem uso após (segundos)"
+    },
     "mouse": {
       "title": "Agitar para abrir",
       "description": "Como é reconhecida uma agitação ao arrastar",
       "requiredShakes": "Agitações necessárias",
       "shakeThreshold": "Distância da agitação (px)",
       "timeLimit": "Agitar em até (segundos)",
-      "closeDelay": "Ocultar prateleira sem uso após (segundos)",
       "addPlaceholder": "Adicionar nome do processo...",
       "add": "Adicionar",
       "removeApp": "Remover {{app}}",
@@ -167,6 +180,22 @@
   "whatsNew": {
     "title": "Novidades do Holdem {{version}}",
     "description": "Veja o que mudou e onde encontrar.",
+    "newTitle": "Novidades nesta versão",
+    "hideName": "Ocultar a prateleira quando você não estiver usando.",
+    "hideText": "Ative {{path}} e a prateleira some quando você não a usar pelo tempo definido, seja qual for o jeito como foi aberta e mesmo com itens nela. Os itens continuam lá na próxima vez.",
+    "dragOutName": "Copiar ou mover ao arrastar para fora.",
+    "dragOutText": "Escolha Copiar, Mover ou Como o Explorador em {{path}}. Shift continua movendo e Ctrl continua copiando.",
+    "quietName": "Uma inicialização discreta.",
+    "quietText": "Quando o Holdem inicia com o Windows, nenhuma janela vazia pisca mais na tela.",
+    "missingName": "Arquivos excluídos saem da prateleira mais cedo.",
+    "missingText": "Itens cujo arquivo foi excluído ou movido saem da prateleira sempre que ela abre, não só quando o Holdem inicia.",
+    "storeTitle": "Holdem na Microsoft Store",
+    "storeName": "Novos recursos vão para a versão da Store.",
+    "storeText": "Esta versão continua recebendo correções de bugs. Os novos recursos agora chegam ao Holdem na Microsoft Store, uma compra única que financia o desenvolvimento.",
+    "earlierTitle": "Também novo desde o Holdem 3.1",
+    "openShelfSettings": "Abrir configurações da prateleira",
+    "screenEdgeName": "A opção da borda da tela foi removida.",
+    "screenEdgeText": "O Holdem 3.2.0 podia abrir a prateleira quando você segurava um item arrastado contra uma borda da tela. Essa opção foi removida, então agite o mouse enquanto arrasta ou pressione sua tecla de atalho.",
     "changesTitle": "O que funciona de forma diferente",
     "changes": [
       {
@@ -180,10 +209,6 @@
       {
         "name": "Falhas ao soltar mostram o motivo.",
         "text": "Quando algo não pode ser adicionado, a prateleira mostra o motivo. Clique em Detalhes na mensagem para saber mais."
-      },
-      {
-        "name": "A opção da borda da tela foi removida.",
-        "text": "O Holdem 3.2.0 podia abrir a prateleira quando você segurava um item arrastado contra uma borda da tela. Essa opção foi removida, então agite o mouse enquanto arrasta ou pressione sua tecla de atalho."
       }
     ],
     "shakeName": "Agitar funciona em mais aplicativos.",

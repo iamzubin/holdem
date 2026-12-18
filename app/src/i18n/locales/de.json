@@ -92,13 +92,26 @@
       "dragToCopy": "Dateien zum Kopieren herausziehen",
       "shiftToMove": "Shift während des Ablegens halten um Dateien zu verschieben"
     },
+    "shelf": {
+      "title": "Ablage",
+      "description": "Wann sie ausgeblendet wird und was das Herausziehen von Elementen bewirkt",
+      "hideWhenIdle": "Ablage ausblenden, wenn sie nicht benutzt wird",
+      "hideWhenIdleDesc": "Egal wie sie geöffnet wurde, auch wenn Elemente darauf liegen. Die Elemente sind beim nächsten Mal noch da. Ist dies aus, wird nur eine leere, durch Schütteln geöffnete Ablage ausgeblendet.",
+      "dragOut": "Beim Herausziehen von Elementen",
+      "copy": "Kopieren",
+      "move": "Verschieben",
+      "explorer": "Wie im Explorer",
+      "copyHint": "Das Original bleibt, wo es ist. Halten Sie beim Ablegen Shift gedrückt, um es zu verschieben.",
+      "moveHint": "Das Original wird verschoben und verlässt die Ablage. Halten Sie beim Ablegen Strg gedrückt, um es zu kopieren.",
+      "explorerHint": "Verschiebt innerhalb eines Laufwerks und kopiert auf ein anderes Laufwerk, wie der Datei-Explorer. Shift verschiebt, Strg kopiert.",
+      "closeDelay": "Unbenutzte Ablage ausblenden nach (Sekunden)"
+    },
     "mouse": {
       "title": "Schütteln zum Öffnen",
       "description": "Wie ein Schütteln beim Ziehen erkannt wird",
       "requiredShakes": "Erforderliche Schüttelbewegungen",
       "shakeThreshold": "Schüttelweite (px)",
       "timeLimit": "Schütteln innerhalb von (Sekunden)",
-      "closeDelay": "Unbenutzte Ablage ausblenden nach (Sekunden)",
       "addPlaceholder": "Prozessname hinzufügen...",
       "add": "Hinzufügen",
       "removeApp": "{{app}} entfernen",
@@ -167,6 +180,22 @@
   "whatsNew": {
     "title": "Neu in Holdem {{version}}",
     "description": "Das hat sich geändert, und hier finden Sie es.",
+    "newTitle": "Neu in dieser Version",
+    "hideName": "Ablage ausblenden, wenn Sie sie nicht benutzen.",
+    "hideText": "Schalten Sie {{path}} ein, und die Ablage wird ausgeblendet, sobald Sie sie für die eingestellte Zeit nicht benutzt haben, egal wie sie geöffnet wurde und auch mit Elementen darauf. Die Elemente sind beim nächsten Mal noch da.",
+    "dragOutName": "Kopieren oder Verschieben beim Herausziehen.",
+    "dragOutText": "Wählen Sie unter {{path}} Kopieren, Verschieben oder Wie im Explorer. Shift verschiebt weiterhin, Strg kopiert weiterhin.",
+    "quietName": "Ein ruhiger Start.",
+    "quietText": "Wenn Holdem mit Windows startet, blitzt kein leeres Fenster mehr auf.",
+    "missingName": "Gelöschte Dateien verlassen die Ablage früher.",
+    "missingText": "Elemente, deren Datei gelöscht oder verschoben wurde, verlassen die Ablage bei jedem Öffnen, nicht nur beim Start von Holdem.",
+    "storeTitle": "Holdem im Microsoft Store",
+    "storeName": "Neue Funktionen gibt es in der Store-Version.",
+    "storeText": "Diese Version erhält weiterhin Fehlerbehebungen. Neue Funktionen kommen jetzt in Holdem aus dem Microsoft Store, einem einmaligen Kauf, der die Entwicklung finanziert.",
+    "earlierTitle": "Ebenfalls neu seit Holdem 3.1",
+    "openShelfSettings": "Ablage-Einstellungen öffnen",
+    "screenEdgeName": "Die Option für den Bildschirmrand gibt es nicht mehr.",
+    "screenEdgeText": "Holdem 3.2.0 konnte die Ablage öffnen, wenn Sie beim Ziehen an einem Bildschirmrand verharrten. Diese Option wurde entfernt. Schütteln Sie stattdessen beim Ziehen oder drücken Sie Ihren Hotkey.",
     "changesTitle": "Was jetzt anders funktioniert",
     "changes": [
       {
@@ -180,10 +209,6 @@
       {
         "name": "Fehlgeschlagenes Ablegen nennt den Grund.",
         "text": "Wenn sich etwas nicht hinzufügen lässt, zeigt die Ablage den Grund an. Klicken Sie in der Meldung auf Details, um mehr zu erfahren."
-      },
-      {
-        "name": "Die Option für den Bildschirmrand gibt es nicht mehr.",
-        "text": "Holdem 3.2.0 konnte die Ablage öffnen, wenn Sie beim Ziehen an einem Bildschirmrand verharrten. Diese Option wurde entfernt. Schütteln Sie stattdessen beim Ziehen oder drücken Sie Ihren Hotkey."
       }
     ],
     "shakeName": "Schütteln funktioniert in mehr Apps.",

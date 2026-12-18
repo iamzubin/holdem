@@ -92,13 +92,26 @@
       "dragToCopy": "Kopyalamak için dosyaları dışarı sürükleyin",
       "shiftToMove": "Dosyaları taşımak için bırakırken Shift tuşunu basılı tutun"
     },
+    "shelf": {
+      "title": "Raf",
+      "description": "Ne zaman gizlendiği ve öğeleri dışarı sürüklemenin ne yaptığı",
+      "hideWhenIdle": "Kullanılmadığında rafı gizle",
+      "hideWhenIdleDesc": "Nasıl açılmış olursa olsun, üzerinde öğe olsa bile. Öğeler bir dahaki sefere de orada olur. Kapalıyken yalnızca sallanarak açılmış boş bir raf gizlenir.",
+      "dragOut": "Öğeleri dışarı sürüklerken",
+      "copy": "Kopyala",
+      "move": "Taşı",
+      "explorer": "Dosya Gezgini gibi",
+      "copyHint": "Orijinal yerinde kalır. Taşımak için bırakırken Shift tuşunu basılı tutun.",
+      "moveHint": "Orijinal taşınır ve raftan çıkar. Kopyalamak için bırakırken Ctrl tuşunu basılı tutun.",
+      "explorerHint": "Dosya Gezgini gibi aynı sürücüde taşır, başka bir sürücüye kopyalar. Shift taşır, Ctrl kopyalar.",
+      "closeDelay": "Kullanılmayan rafı gizleme süresi (saniye)"
+    },
     "mouse": {
       "title": "Açmak için salla",
       "description": "Sürükleme sırasında sallamanın nasıl algılandığı",
       "requiredShakes": "Gerekli sallama sayısı",
       "shakeThreshold": "Sallama mesafesi (px)",
       "timeLimit": "Sallama süresi (saniye)",
-      "closeDelay": "Kullanılmayan rafı gizleme süresi (saniye)",
       "addPlaceholder": "İşlem adı ekleyin...",
       "add": "Ekle",
       "removeApp": "Kaldır: {{app}}",
@@ -167,6 +180,22 @@
   "whatsNew": {
     "title": "Holdem {{version}} sürümündeki yenilikler",
     "description": "Nelerin değiştiği ve bunları nerede bulacağınız aşağıda.",
+    "newTitle": "Bu sürümde yeni",
+    "hideName": "Kullanmadığınızda rafı gizleyin.",
+    "hideText": "{{path}} seçeneğini açın; raf, belirlediğiniz süre boyunca kullanılmadığında, nasıl açılmış olursa olsun ve üzerinde öğe olsa bile gizlenir. Öğeler bir dahaki sefere de orada olur.",
+    "dragOutName": "Dışarı sürüklerken kopyalama veya taşıma.",
+    "dragOutText": "{{path}} bölümünde Kopyala, Taşı veya Dosya Gezgini gibi seçeneğini belirleyin. Shift yine taşır, Ctrl yine kopyalar.",
+    "quietName": "Sessiz bir başlangıç.",
+    "quietText": "Holdem Windows ile başladığında ekranda artık boş bir pencere yanıp sönmez.",
+    "missingName": "Silinen dosyalar raftan daha erken çıkar.",
+    "missingText": "Dosyası silinen veya taşınan öğeler, yalnızca Holdem başladığında değil, raf her açıldığında raftan çıkar.",
+    "storeTitle": "Microsoft Store'da Holdem",
+    "storeName": "Yeni özellikler Store sürümüne geliyor.",
+    "storeText": "Bu sürüm hata düzeltmeleri almaya devam ediyor. Yeni özellikler artık Microsoft Store'daki Holdem'e geliyor; geliştirmeyi destekleyen tek seferlik bir satın alma.",
+    "earlierTitle": "Holdem 3.1'den bu yana yeni olanlar",
+    "openShelfSettings": "Raf ayarlarını aç",
+    "screenEdgeName": "Ekran kenarı seçeneği kaldırıldı.",
+    "screenEdgeText": "Holdem 3.2.0, sürüklerken işaretçiyi ekran kenarında tuttuğunuzda rafı açabiliyordu. Bu seçenek kaldırıldı; bunun yerine sürüklerken sallayın veya kısayol tuşunuza basın.",
     "changesTitle": "Farklı çalışanlar",
     "changes": [
       {
@@ -180,10 +209,6 @@
       {
         "name": "Başarısız bırakmalar nedenini gösterir.",
         "text": "Bir şey eklenemediğinde raf nedenini gösterir. Daha fazla bilgi için iletideki “Ayrıntılar” düğmesine tıklayın."
-      },
-      {
-        "name": "Ekran kenarı seçeneği kaldırıldı.",
-        "text": "Holdem 3.2.0, sürüklerken işaretçiyi ekran kenarında tuttuğunuzda rafı açabiliyordu. Bu seçenek kaldırıldı; bunun yerine sürüklerken sallayın veya kısayol tuşunuza basın."
       }
     ],
     "shakeName": "Sallama daha fazla uygulamada çalışır.",

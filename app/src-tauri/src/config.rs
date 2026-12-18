@@ -19,6 +19,13 @@ pub struct AppConfig {
     pub analytics_uuid: String,
     /// Windows 11 Mica backdrop behind Holdem's windows.
     pub mica: bool,
+    /// Hide the shelf once it has gone unused for
+    /// `mouse_monitor.window_close_delay`, however it was opened and even
+    /// with items on it (see `shelf_watch`). Off: only a shelf opened by
+    /// shaking, and still empty, hides by itself.
+    pub hide_when_idle: bool,
+    /// What dragging items out of the shelf does when no key is held.
+    pub drag_out: DragOut,
     /// The app version that was running when the user last closed the
     /// "what's new" window. Configs from 3.2.0 and earlier don't have it,
     /// which is how an upgrade is told apart from a fresh install: a missing
@@ -29,6 +36,24 @@ pub struct AppConfig {
     /// `Default`'s current version and no upgrader would see the window.
     #[serde(default)]
     pub last_seen_version: Option<String>,
+    /// True when the file had a `mica` field, which only 3.2.0 and later
+    /// write. Not saved. See [`AppConfig::used_3_2`].
+    #[serde(skip)]
+    pub written_since_3_2: bool,
+}
+
+/// What a drag out of the shelf does when no key is held. The other action
+/// is a key away, as in Explorer: Shift moves, Ctrl copies.
+#[derive(Debug, Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum DragOut {
+    /// The original stays where it is.
+    #[default]
+    Copy,
+    /// The original moves to where it is dropped, and leaves the shelf.
+    Move,
+    /// As Explorer does it: a move within a drive, a copy to another drive.
+    Explorer,
 }
 
 /// The running version, from Cargo.toml.
@@ -37,7 +62,7 @@ pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
 /// The release the "what's new" window describes. Users whose
 /// `last_seen_version` is older (or missing) see the window once. Raise it
 /// together with the window's text when a later release needs one.
-pub const WHATS_NEW_RELEASE: &str = "3.2.0";
+pub const WHATS_NEW_RELEASE: &str = "3.3.0";
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 #[serde(default)]
@@ -51,6 +76,10 @@ pub struct MouseMonitorConfig {
     /// Apps where shaking never opens the shelf.
     pub blocklist: Vec<String>,
 }
+
+/// Longest "hide unused shelf" delay: ten minutes. It was 30 seconds while
+/// the delay only applied to an empty shelf opened by shaking.
+pub const MAX_HIDE_DELAY_MS: u64 = 600_000;
 
 pub const DEFAULT_HOTKEY: &str = "Win+Shift+H";
 
@@ -119,9 +148,12 @@ impl Default for AppConfig {
             analytics_enabled: false,
             analytics_uuid: Uuid::new_v4().to_string(),
             mica: true,
+            hide_when_idle: false,
+            drag_out: DragOut::Copy,
             // A fresh install, or a config that failed to load, has nothing
             // to compare with, so it counts as already seen.
             last_seen_version: Some(APP_VERSION.to_string()),
+            written_since_3_2: false,
         }
     }
 }
@@ -146,7 +178,7 @@ impl AppConfig {
         m.required_shakes = m.required_shakes.clamp(1, 20);
         m.shake_threshold = m.shake_threshold.clamp(20, 1000);
         m.shake_time_limit = m.shake_time_limit.clamp(300, 10_000);
-        m.window_close_delay = m.window_close_delay.clamp(500, 30_000);
+        m.window_close_delay = m.window_close_delay.clamp(500, MAX_HIDE_DELAY_MS);
         self
     }
 
@@ -161,16 +193,35 @@ impl AppConfig {
     /// True when the user updated from a version older than
     /// [`WHATS_NEW_RELEASE`] and hasn't closed the "what's new" window since.
     pub fn needs_whats_new(&self) -> bool {
+        self.needs_whats_new_in(APP_VERSION)
+    }
+
+    /// [`Self::needs_whats_new`] for a build of version `running`. A build
+    /// older than the release the window describes never shows it.
+    fn needs_whats_new_in(&self, running: &str) -> bool {
+        if version_key(running) < version_key(WHATS_NEW_RELEASE) {
+            return false;
+        }
         match &self.last_seen_version {
             None => true,
             Some(seen) => version_key(seen) < version_key(WHATS_NEW_RELEASE),
         }
     }
 
+    /// Whether this user ran Holdem 3.2.0 or later before, as far as their
+    /// files tell: 3.2.0 writes a `mica` field whenever it saves the config,
+    /// and `shelf.json` once the shelf changes. Someone with neither updated
+    /// from 3.1 or earlier, or never used 3.2.0, and gets the 3.2 tour too.
+    pub fn used_3_2(&self, shelf_saved: bool) -> bool {
+        self.written_since_3_2 || shelf_saved
+    }
+
     /// Parses config.json contents. Missing fields take their defaults; an
     /// empty analytics id (written by very old builds) gets a fresh one.
     fn from_json(contents: &str) -> Result<Self, serde_json::Error> {
         let mut config = serde_json::from_str::<AppConfig>(contents)?.clamped();
+        config.written_since_3_2 = serde_json::from_str::<serde_json::Value>(contents)
+            .is_ok_and(|value| value.get("mica").is_some());
         // An allowlist that is still exactly an old default was never chosen
         // by the user: switch it to "any app except the exclusion list".
         let allow = &config.mouse_monitor.whitelist;
@@ -372,13 +423,32 @@ mod whats_new_tests {
         // A 3.1.x config: the field doesn't exist yet.
         let config = AppConfig::from_json(r#"{"hotkey": "Win+Shift+H", "autostart": true}"#).unwrap();
         assert_eq!(config.last_seen_version, None);
-        assert!(config.needs_whats_new());
+        assert!(config.needs_whats_new_in(WHATS_NEW_RELEASE));
     }
 
     #[test]
     fn fresh_install_and_failed_load_skip_it() {
         // `load` falls back to `Default` for a missing or unreadable file.
         assert!(!AppConfig::default().needs_whats_new());
+        let fresh = AppConfig { last_seen_version: Some(WHATS_NEW_RELEASE.into()), ..Default::default() };
+        assert!(!fresh.needs_whats_new_in(WHATS_NEW_RELEASE));
+    }
+
+    #[test]
+    fn builds_older_than_the_release_never_show_it() {
+        let upgrade = AppConfig { last_seen_version: None, ..Default::default() };
+        assert!(!upgrade.needs_whats_new_in("3.2.9"));
+        assert!(upgrade.needs_whats_new_in(WHATS_NEW_RELEASE));
+    }
+
+    #[test]
+    fn configs_written_by_3_1_and_3_2_are_told_apart() {
+        let from_3_1 = AppConfig::from_json(r#"{"hotkey": "Win+Shift+H", "autostart": true}"#).unwrap();
+        assert!(!from_3_1.used_3_2(false));
+        assert!(from_3_1.used_3_2(true), "a saved shelf means 3.2.0 ran");
+        let from_3_2 = AppConfig::from_json(r#"{"hotkey": "Win+Shift+H", "mica": false}"#).unwrap();
+        assert!(from_3_2.used_3_2(false));
+        assert!(from_3_2.needs_whats_new_in(WHATS_NEW_RELEASE));
     }
 
     #[test]
@@ -387,11 +457,13 @@ mod whats_new_tests {
             last_seen_version: Some(v.to_string()),
             ..Default::default()
         };
-        assert!(seen("3.1.1").needs_whats_new());
-        assert!(seen("2.9.10").needs_whats_new());
-        assert!(!seen(WHATS_NEW_RELEASE).needs_whats_new());
-        assert!(!seen("3.2.1").needs_whats_new());
-        assert!(!seen("3.10.0").needs_whats_new());
+        let shows = |v: &str| seen(v).needs_whats_new_in(WHATS_NEW_RELEASE);
+        assert!(shows("3.2.0"));
+        assert!(shows("3.1.1"));
+        assert!(shows("2.9.10"));
+        assert!(!shows(WHATS_NEW_RELEASE));
+        assert!(!shows("3.3.1"));
+        assert!(!shows("3.10.0"));
     }
 
     #[test]
@@ -423,7 +495,7 @@ mod whats_new_tests {
     #[test]
     fn null_seen_version_is_an_upgrade() {
         let config = AppConfig::from_json(r#"{"last_seen_version": null}"#).unwrap();
-        assert!(config.needs_whats_new());
+        assert!(config.needs_whats_new_in(WHATS_NEW_RELEASE));
     }
 
     #[test]
@@ -447,6 +519,34 @@ mod whats_new_tests {
 }
 
 #[cfg(test)]
+mod shelf_option_tests {
+    use super::*;
+
+    #[test]
+    fn older_configs_keep_the_old_behaviour() {
+        let config = AppConfig::from_json(r#"{"hotkey": "Alt+Q"}"#).unwrap();
+        assert!(!config.hide_when_idle);
+        assert_eq!(config.drag_out, DragOut::Copy);
+    }
+
+    #[test]
+    fn options_round_trip_as_the_settings_page_sends_them() {
+        let config = AppConfig::from_json(r#"{"hide_when_idle": true, "drag_out": "move"}"#).unwrap();
+        assert!(config.hide_when_idle);
+        assert_eq!(config.drag_out, DragOut::Move);
+        let json = serde_json::to_value(&config).unwrap();
+        assert_eq!(json["drag_out"], "move");
+        let explorer = AppConfig::from_json(r#"{"drag_out": "explorer"}"#).unwrap();
+        assert_eq!(explorer.drag_out, DragOut::Explorer);
+    }
+
+    #[test]
+    fn unknown_drag_out_value_is_an_error() {
+        assert!(AppConfig::from_json(r#"{"drag_out": "link"}"#).is_err());
+    }
+}
+
+#[cfg(test)]
 mod clamp_tests {
     use super::*;
 
@@ -458,5 +558,7 @@ mod clamp_tests {
         .unwrap();
         let m = config.mouse_monitor;
         assert_eq!((m.required_shakes, m.shake_threshold, m.shake_time_limit, m.window_close_delay), (1, 20, 300, 500));
+        let long = AppConfig::from_json(r#"{"mouse_monitor": {"window_close_delay": 3600000}}"#).unwrap();
+        assert_eq!(long.mouse_monitor.window_close_delay, MAX_HIDE_DELAY_MS);
     }
 }

@@ -103,6 +103,12 @@ function App() {
 
   useEffect(() => () => window.clearTimeout(noticeTimer.current), []);
 
+  // While a message shows, the shelf doesn't hide itself for lack of use.
+  const noticeShown = notice !== null;
+  useEffect(() => {
+    invoke('shelf_notice_shown', { shown: noticeShown }).catch(() => {});
+  }, [noticeShown]);
+
   const paste = () => {
     invoke('paste_clipboard').catch((error) => console.error('Paste failed:', error));
   };

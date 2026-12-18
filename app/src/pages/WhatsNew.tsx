@@ -12,15 +12,25 @@ interface Item {
   text: string;
 }
 
+interface Section {
+  id: string;
+  title: string;
+  items: Item[];
+  /** A button under the list. */
+  action?: { label: string; run: () => void };
+}
+
 /** Pages the footer links to; the backend maps each to its URL. */
 type ProjectLink = 'donate' | 'featureRequest' | 'reportProblem' | 'changelog';
 const LINKS: ProjectLink[] = ['donate', 'featureRequest', 'reportProblem', 'changelog'];
 
-/** "3.2.0" from the backend's `?release=` reads as "3.2" in the title. */
-const releaseName = (): string => {
-  const release = new URLSearchParams(window.location.search).get('release') ?? '';
-  return release.split('.').slice(0, 2).join('.');
-};
+const params = new URLSearchParams(window.location.search);
+
+/** "3.3.0" from the backend's `?release=` reads as "3.3" in the title. */
+const releaseName = (): string => (params.get('release') ?? '').split('.').slice(0, 2).join('.');
+
+/** Updated from 3.1 or earlier: 3.2's changes are news too (`?since=3.1`). */
+const SINCE_3_1 = params.get('since') === '3.1';
 
 /**
  * True once Mica has been applied to this window (`<html data-mica>`, set by
@@ -38,10 +48,36 @@ function useMicaApplied(): boolean {
   return applied;
 }
 
+function SectionList({ sections, level }: { sections: Section[]; level: 'h2' | 'h3' }) {
+  const Heading = level;
+  return sections.map((section) => (
+    <section key={section.id} aria-labelledby={`whats-new-${section.id}`}>
+      <Heading id={`whats-new-${section.id}`} className="mb-1.5 text-sm font-medium">
+        {section.title}
+      </Heading>
+      <ul className="space-y-1.5 rounded-md bg-muted p-3">
+        {section.items.map((item) => (
+          <li key={item.name}>
+            <strong className="font-medium">{item.name}</strong>
+            {/* Full foreground: muted text on the muted panel is too faint. */}
+            <span> {item.text}</span>
+          </li>
+        ))}
+      </ul>
+      {section.action && (
+        <Button variant="outline" size="sm" className="mt-2" onClick={section.action.run}>
+          {section.action.label}
+        </Button>
+      )}
+    </section>
+  ));
+}
+
 /**
  * Shown once, on the first start after updating from an older version. The
  * backend decides when (`needs_whats_new`) and records the version as seen
- * when this window closes.
+ * when this window closes. It leads with this release; people coming from
+ * 3.1 or earlier also get the tour of 3.2.
  */
 export default function WhatsNew() {
   const { t } = useTranslation();
@@ -74,11 +110,18 @@ export default function WhatsNew() {
   const items = (key: string) => t(key, { returnObjects: true }) as Item[];
   const settingPath = (...keys: string[]) => [t('settings.title'), ...keys.map((key) => t(key))].join(' › ');
 
-  const openMicaSetting = () => {
+  const openSetting = (field: string) => {
     setFailure(null);
-    invoke('open_settings_window', { theme, field: 'mica' }).catch((error) => {
+    invoke('open_settings_window', { theme, field }).catch((error) => {
       console.error(error);
       setFailure(t('whatsNew.settingFailed'));
+    });
+  };
+  const openStore = () => {
+    setFailure(null);
+    invoke('open_store_listing').catch((error) => {
+      console.error(error);
+      setFailure(t('storeBanner.openFailed'));
     });
   };
   const openLink = (link: ProjectLink) => {
@@ -89,7 +132,35 @@ export default function WhatsNew() {
     });
   };
 
-  const sections: { id: string; title: string; items: Item[] }[] = [
+  const shelfPath = (key: string) => settingPath('settings.shelf.title', key);
+  const current: Section[] = [
+    {
+      id: 'new',
+      title: t('whatsNew.newTitle'),
+      items: [
+        {
+          name: t('whatsNew.hideName'),
+          text: t('whatsNew.hideText', { path: shelfPath('settings.shelf.hideWhenIdle') }),
+        },
+        {
+          name: t('whatsNew.dragOutName'),
+          text: t('whatsNew.dragOutText', { path: shelfPath('settings.shelf.dragOut') }),
+        },
+        { name: t('whatsNew.quietName'), text: t('whatsNew.quietText') },
+        { name: t('whatsNew.missingName'), text: t('whatsNew.missingText') },
+        { name: t('whatsNew.screenEdgeName'), text: t('whatsNew.screenEdgeText') },
+      ],
+      action: { label: t('whatsNew.openShelfSettings'), run: () => openSetting('hide_when_idle') },
+    },
+    {
+      id: 'store',
+      title: t('whatsNew.storeTitle'),
+      items: [{ name: t('whatsNew.storeName'), text: t('whatsNew.storeText') }],
+      action: { label: t('storeBanner.open'), run: openStore },
+    },
+  ];
+
+  const earlier: Section[] = [
     {
       id: 'changes',
       title: t('whatsNew.changesTitle'),
@@ -108,7 +179,7 @@ export default function WhatsNew() {
     { id: 'fixes', title: t('whatsNew.fixesTitle'), items: items('whatsNew.fixes') },
   ];
   if (micaApplied) {
-    sections.unshift({
+    earlier.unshift({
       id: 'setting',
       title: t('whatsNew.settingTitle'),
       items: [
@@ -119,6 +190,7 @@ export default function WhatsNew() {
           }),
         },
       ],
+      action: { label: t('whatsNew.openSetting'), run: () => openSetting('mica') },
     });
   }
 
@@ -140,27 +212,15 @@ export default function WhatsNew() {
         aria-labelledby="whats-new-title"
         className="flex-1 space-y-4 overflow-y-auto px-6 pb-3 text-[13px] outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring/50"
       >
-        {sections.map((section) => (
-          <section key={section.id} aria-labelledby={`whats-new-${section.id}`}>
-            <h2 id={`whats-new-${section.id}`} className="mb-1.5 text-sm font-medium">
-              {section.title}
+        <SectionList sections={current} level="h2" />
+        {SINCE_3_1 && (
+          <section aria-labelledby="whats-new-earlier" className="space-y-4 border-t border-border/60 pt-4">
+            <h2 id="whats-new-earlier" className="text-sm font-semibold">
+              {t('whatsNew.earlierTitle')}
             </h2>
-            <ul className="space-y-1.5 rounded-md bg-muted p-3">
-              {section.items.map((item) => (
-                <li key={item.name}>
-                  <strong className="font-medium">{item.name}</strong>
-                  {/* Full foreground: muted text on the muted panel is too faint. */}
-                  <span> {item.text}</span>
-                </li>
-              ))}
-            </ul>
-            {section.id === 'setting' && (
-              <Button variant="outline" size="sm" className="mt-2" onClick={openMicaSetting}>
-                {t('whatsNew.openSetting')}
-              </Button>
-            )}
+            <SectionList sections={earlier} level="h3" />
           </section>
-        ))}
+        )}
       </main>
       <footer className="space-y-2 border-t border-border/60 bg-muted px-6 pt-3 pb-2">
         {/* The default 1px ring is close to the button's own colour. */}

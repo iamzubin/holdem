@@ -155,10 +155,26 @@ unsafe impl objc::Encode for DragMode {
     }
 }
 
+/// With [`DragMode::CopyOrMove`], what a file drop does when no key is held.
+///
+/// - **Windows**: Sets the preferred drop effect that Explorer and other
+///   shell drop targets follow. Shift still forces a move and Ctrl a copy.
+///   Apps that only accept copies still copy.
+/// - **macOS / Linux**: Unsupported.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum Preferred {
+    #[default]
+    Copy,
+    Move,
+    /// No preference: Explorer moves within a drive and copies across drives.
+    Target,
+}
+
 #[derive(Default)]
 pub struct Options {
     pub skip_animatation_on_cancel_or_failure: bool,
     pub mode: DragMode,
+    pub preferred: Preferred,
 }
 
 /// An image definition.

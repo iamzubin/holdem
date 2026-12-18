@@ -92,13 +92,26 @@
       "dragToCopy": "Trascina i file fuori per copiarli",
       "shiftToMove": "Tieni premuto Maiusc mentre rilascia per spostare i file"
     },
+    "shelf": {
+      "title": "Mensola",
+      "description": "Quando si nasconde e cosa succede trascinando fuori gli elementi",
+      "hideWhenIdle": "Nascondi la mensola quando non è in uso",
+      "hideWhenIdleDesc": "Comunque sia stata aperta, anche con elementi sopra. Gli elementi restano lì per la prossima volta. Se disattivato, si nasconde solo una mensola vuota aperta scuotendo.",
+      "dragOut": "Quando trascini fuori gli elementi",
+      "copy": "Copia",
+      "move": "Sposta",
+      "explorer": "Come Esplora file",
+      "copyHint": "L'originale resta dov'è. Tieni premuto Maiusc mentre rilasci per spostarlo.",
+      "moveHint": "L'originale viene spostato e lascia la mensola. Tieni premuto Ctrl mentre rilasci per copiarlo.",
+      "explorerHint": "Sposta all'interno della stessa unità e copia su un'altra unità, come fa Esplora file. Maiusc sposta, Ctrl copia.",
+      "closeDelay": "Nascondi la mensola inutilizzata dopo (secondi)"
+    },
     "mouse": {
       "title": "Scuoti per aprire",
       "description": "Come viene riconosciuto uno scuotimento durante il trascinamento",
       "requiredShakes": "Scuotimenti richiesti",
       "shakeThreshold": "Distanza di scuotimento (px)",
       "timeLimit": "Scuoti entro (secondi)",
-      "closeDelay": "Nascondi la mensola inutilizzata dopo (secondi)",
       "addPlaceholder": "Aggiungi nome processo...",
       "add": "Aggiungi",
       "removeApp": "Rimuovi {{app}}",
@@ -167,6 +180,22 @@
   "whatsNew": {
     "title": "Novità di Holdem {{version}}",
     "description": "Ecco cosa è cambiato e dove trovarlo.",
+    "newTitle": "Novità di questa versione",
+    "hideName": "Nascondi la mensola quando non la usi.",
+    "hideText": "Attiva {{path}} e la mensola si nasconde quando non la usi per il tempo impostato, comunque sia stata aperta e anche con elementi sopra. Gli elementi restano lì per la prossima volta.",
+    "dragOutName": "Copia o sposta quando trascini fuori.",
+    "dragOutText": "Scegli Copia, Sposta o Come Esplora file in {{path}}. Maiusc sposta e Ctrl copia come prima.",
+    "quietName": "Un avvio silenzioso.",
+    "quietText": "Quando Holdem si avvia con Windows, non lampeggia più una finestra vuota sullo schermo.",
+    "missingName": "I file eliminati lasciano prima la mensola.",
+    "missingText": "Gli elementi il cui file è stato eliminato o spostato lasciano la mensola ogni volta che si apre, non solo all'avvio di Holdem.",
+    "storeTitle": "Holdem su Microsoft Store",
+    "storeName": "Le novità vanno alla versione dello Store.",
+    "storeText": "Questa versione continua a ricevere correzioni di bug. Le nuove funzioni arrivano ora in Holdem su Microsoft Store, un acquisto una tantum che ne finanzia lo sviluppo.",
+    "earlierTitle": "Novità anche da Holdem 3.1",
+    "openShelfSettings": "Apri impostazioni della mensola",
+    "screenEdgeName": "L'opzione del bordo dello schermo non c'è più.",
+    "screenEdgeText": "Holdem 3.2.0 poteva aprire la mensola quando tenevi un trascinamento contro un bordo dello schermo. Questa opzione è stata rimossa, quindi scuoti il mouse durante il trascinamento o premi invece la tua scorciatoia.",
     "changesTitle": "Cosa funziona in modo diverso",
     "changes": [
       {
@@ -180,10 +209,6 @@
       {
         "name": "I rilasci non riusciti spiegano il motivo.",
         "text": "Quando qualcosa non può essere aggiunto, la mensola ne mostra il motivo. Fai clic su Dettagli nel messaggio per saperne di più."
-      },
-      {
-        "name": "L'opzione del bordo dello schermo non c'è più.",
-        "text": "Holdem 3.2.0 poteva aprire la mensola quando tenevi un trascinamento contro un bordo dello schermo. Questa opzione è stata rimossa, quindi scuoti il mouse durante il trascinamento o premi invece la tua scorciatoia."
       }
     ],
     "shakeName": "Lo scuotimento funziona in più app.",

@@ -11,7 +11,7 @@ import { WINDOW_STYLE_EVENT } from '@/hooks/useWindowStyle';
 import { useTauriEvent } from '@/hooks/useTauriEvent';
 import { invoke } from '@tauri-apps/api/core';
 import { emit } from '@tauri-apps/api/event';
-import { Keyboard, Languages, Monitor, Moon, Mouse, Settings, Sun, X } from 'lucide-react';
+import { Keyboard, Languages, Monitor, Moon, Mouse, PanelTop, Settings, Sun, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -26,6 +26,14 @@ interface MouseMonitorConfig {
   blocklist: string[];
 }
 
+/** What a drag out of the shelf does when no key is held. */
+type DragOut = 'copy' | 'move' | 'explorer';
+
+const DRAG_OUT_OPTIONS: DragOut[] = ['copy', 'move', 'explorer'];
+
+/** Longest "hide unused shelf" delay, as the backend clamps it (config.rs). */
+const MAX_HIDE_DELAY_MS = 600_000;
+
 interface AppConfig {
   mouse_monitor: MouseMonitorConfig;
   autostart: boolean;
@@ -34,6 +42,9 @@ interface AppConfig {
   analytics_uuid: string;
   /** Windows 11 Mica backdrop. */
   mica: boolean;
+  /** Hide the shelf after `window_close_delay` without use, in every case. */
+  hide_when_idle: boolean;
+  drag_out: DragOut;
 }
 
 /** Edits are saved this long after the last change (typing in a number field). */
@@ -432,6 +443,60 @@ export default function SettingsPage() {
 
           <section className="space-y-3">
             <SectionTitle
+              icon={<PanelTop />}
+              title={t('settings.shelf.title')}
+              description={t('settings.shelf.description')}
+            />
+            <div className="divide-y rounded-lg border bg-card">
+              <SettingRow
+                label={t('settings.shelf.hideWhenIdle')}
+                description={t('settings.shelf.hideWhenIdleDesc')}
+              >
+                <Switch
+                  id="hide_when_idle"
+                  label={t('settings.shelf.hideWhenIdle')}
+                  checked={config.hide_when_idle}
+                  onChange={() => setConfig({ ...config, hide_when_idle: !config.hide_when_idle })}
+                />
+              </SettingRow>
+              <div className="p-4">
+                <NumberField
+                  id="window_close_delay"
+                  label={t('settings.shelf.closeDelay')}
+                  value={config.mouse_monitor.window_close_delay}
+                  min={500}
+                  max={MAX_HIDE_DELAY_MS}
+                  scale={1000}
+                  onChange={(value) => updateMouse('window_close_delay', value)}
+                />
+              </div>
+              <div className="space-y-2 p-4">
+                <p id="drag-out-label" className="text-sm font-medium">
+                  {t('settings.shelf.dragOut')}
+                </p>
+                <div role="group" aria-labelledby="drag-out-label" className="flex gap-2">
+                  {DRAG_OUT_OPTIONS.map((option) => (
+                    <Button
+                      key={option}
+                      size="sm"
+                      variant={config.drag_out === option ? 'default' : 'outline'}
+                      aria-pressed={config.drag_out === option}
+                      className="flex-1"
+                      onClick={() => setConfig({ ...config, drag_out: option })}
+                    >
+                      {t(`settings.shelf.${option}`)}
+                    </Button>
+                  ))}
+                </div>
+                <p aria-live="polite" className="text-xs text-muted-foreground">
+                  {t(`settings.shelf.${config.drag_out}Hint`)}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section className="space-y-3">
+            <SectionTitle
               icon={<Mouse />}
               title={t('settings.mouse.title')}
               description={t('settings.mouse.description')}
@@ -462,15 +527,6 @@ export default function SettingsPage() {
                   max={10000}
                   scale={1000}
                   onChange={(value) => updateMouse('shake_time_limit', value)}
-                />
-                <NumberField
-                  id="window_close_delay"
-                  label={t('settings.mouse.closeDelay')}
-                  value={config.mouse_monitor.window_close_delay}
-                  min={500}
-                  max={30000}
-                  scale={1000}
-                  onChange={(value) => updateMouse('window_close_delay', value)}
                 />
               </div>
               <div className="mt-5 space-y-2 border-t pt-4">
@@ -556,9 +612,6 @@ export default function SettingsPage() {
             </div>
             </div>
           </section>
-          <p className="text-center text-xs text-muted-foreground">
-            {t('settings.dragDrop.dragToCopy')} · {t('settings.dragDrop.shiftToMove')}
-          </p>
         </div>
       </main>
       <footer className="border-t bg-background/95 px-4 py-2.5">

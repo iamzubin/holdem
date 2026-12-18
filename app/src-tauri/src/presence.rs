@@ -19,6 +19,17 @@ pub enum Presence {
     Unreachable,
 }
 
+/// What a file check found. Only "not found" means the file is gone: any
+/// other error (a share dropping mid-check, a permission problem) leaves
+/// the item on the shelf as offline instead of removing it.
+fn presence_of(found: std::io::Result<bool>) -> Presence {
+    match found {
+        Ok(true) => Presence::Present,
+        Ok(false) => Presence::Gone,
+        Err(_) => Presence::Unreachable,
+    }
+}
+
 /// The volume a path lives on: `C:\`, or `\\server\share\` for UNC paths.
 fn volume_root(path: &Path) -> PathBuf {
     path.components()
@@ -48,10 +59,7 @@ pub fn check(paths: &[PathBuf], timeout: Duration) -> Vec<Presence> {
             let answer = if root.as_os_str().is_empty() || root.metadata().is_ok() {
                 group
                     .into_iter()
-                    .map(|(i, path)| {
-                        let found = if path.exists() { Presence::Present } else { Presence::Gone };
-                        (i, found)
-                    })
+                    .map(|(i, path)| (i, presence_of(path.try_exists())))
                     .collect()
             } else {
                 group.into_iter().map(|(i, _)| (i, Presence::Unreachable)).collect()
@@ -79,6 +87,15 @@ pub fn check(paths: &[PathBuf], timeout: Duration) -> Vec<Presence> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_not_found_counts_as_gone() {
+        use std::io::{Error, ErrorKind};
+        assert_eq!(presence_of(Ok(true)), Presence::Present);
+        assert_eq!(presence_of(Ok(false)), Presence::Gone);
+        assert_eq!(presence_of(Err(Error::from(ErrorKind::PermissionDenied))), Presence::Unreachable);
+        assert_eq!(presence_of(Err(Error::other("network name is no longer available"))), Presence::Unreachable);
+    }
 
     #[test]
     fn volume_roots() {

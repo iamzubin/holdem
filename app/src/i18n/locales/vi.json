@@ -85,13 +85,26 @@
       "dragToCopy": "Kéo tệp ra ngoài để sao chép",
       "shiftToMove": "Giữ Shift khi thả để di chuyển tệp"
     },
+    "shelf": {
+      "title": "Kệ",
+      "description": "Khi nào kệ ẩn đi và kéo mục ra ngoài sẽ làm gì",
+      "hideWhenIdle": "Ẩn kệ khi không dùng",
+      "hideWhenIdleDesc": "Dù kệ được mở bằng cách nào, kể cả khi có mục trên kệ. Các mục vẫn còn ở đó lần sau. Khi tắt, chỉ kệ trống được mở bằng cách lắc mới ẩn đi.",
+      "dragOut": "Khi kéo mục ra ngoài",
+      "copy": "Sao chép",
+      "move": "Di chuyển",
+      "explorer": "Giống File Explorer",
+      "copyHint": "Bản gốc vẫn ở nguyên chỗ cũ. Giữ Shift khi thả để di chuyển nó.",
+      "moveHint": "Bản gốc được di chuyển và rời khỏi kệ. Giữ Ctrl khi thả để sao chép nó.",
+      "explorerHint": "Di chuyển trong cùng một ổ đĩa và sao chép sang ổ đĩa khác, giống File Explorer. Shift để di chuyển, Ctrl để sao chép.",
+      "closeDelay": "Ẩn kệ không dùng sau (giây)"
+    },
     "mouse": {
       "title": "Lắc để mở",
       "description": "Cách nhận biết thao tác lắc khi kéo",
       "requiredShakes": "Số lần lắc cần thiết",
       "shakeThreshold": "Khoảng cách lắc (px)",
       "timeLimit": "Lắc trong vòng (giây)",
-      "closeDelay": "Ẩn kệ không dùng sau (giây)",
       "addPlaceholder": "Thêm tên tiến trình...",
       "add": "Thêm",
       "removeApp": "Xóa {{app}}",
@@ -160,6 +173,22 @@
   "whatsNew": {
     "title": "Có gì mới trong Holdem {{version}}",
     "description": "Dưới đây là những thay đổi và nơi tìm thấy chúng.",
+    "newTitle": "Có gì mới trong phiên bản này",
+    "hideName": "Ẩn kệ khi bạn không dùng.",
+    "hideText": "Bật {{path}} và kệ sẽ ẩn khi bạn không dùng nó trong khoảng thời gian đã đặt, dù kệ được mở bằng cách nào và kể cả khi có mục trên kệ. Các mục vẫn còn ở đó lần sau.",
+    "dragOutName": "Sao chép hoặc di chuyển khi kéo ra ngoài.",
+    "dragOutText": "Chọn Sao chép, Di chuyển hoặc Giống File Explorer trong {{path}}. Shift vẫn để di chuyển và Ctrl vẫn để sao chép.",
+    "quietName": "Khởi động êm.",
+    "quietText": "Khi Holdem khởi động cùng Windows, không còn cửa sổ trống nháy lên trên màn hình.",
+    "missingName": "Tệp đã xóa rời kệ sớm hơn.",
+    "missingText": "Các mục có tệp đã bị xóa hoặc di chuyển sẽ rời kệ mỗi khi kệ mở ra, không chỉ khi Holdem khởi động.",
+    "storeTitle": "Holdem trên Microsoft Store",
+    "storeName": "Tính năng mới dành cho phiên bản Store.",
+    "storeText": "Phiên bản này vẫn tiếp tục được sửa lỗi. Tính năng mới giờ có trong Holdem trên Microsoft Store, mua một lần để hỗ trợ phát triển.",
+    "earlierTitle": "Cũng mới kể từ Holdem 3.1",
+    "openShelfSettings": "Mở cài đặt kệ",
+    "screenEdgeName": "Tùy chọn cạnh màn hình đã bị gỡ bỏ.",
+    "screenEdgeText": "Holdem 3.2.0 có thể mở kệ khi bạn giữ thao tác kéo sát cạnh màn hình. Tùy chọn đó đã bị gỡ bỏ, vì vậy hãy lắc trong khi kéo hoặc nhấn phím tắt của bạn.",
     "changesTitle": "Những gì hoạt động khác đi",
     "changes": [
       {
@@ -173,10 +202,6 @@
       {
         "name": "Thả không thành công sẽ cho biết lý do.",
         "text": "Khi không thể thêm một thứ gì đó, kệ sẽ hiện lý do. Nhấp vào “Chi tiết” trên thông báo để xem thêm."
-      },
-      {
-        "name": "Tùy chọn cạnh màn hình đã bị gỡ bỏ.",
-        "text": "Holdem 3.2.0 có thể mở kệ khi bạn giữ thao tác kéo sát cạnh màn hình. Tùy chọn đó đã bị gỡ bỏ, vì vậy hãy lắc trong khi kéo hoặc nhấn phím tắt của bạn."
       }
     ],
     "shakeName": "Lắc hoạt động trong nhiều ứng dụng hơn.",

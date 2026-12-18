@@ -4,7 +4,7 @@
 
 use raw_window_handle::{HasWindowHandle, RawWindowHandle};
 
-use crate::{CursorPosition, DragItem, DragMode, DragResult, Image, Options};
+use crate::{CursorPosition, DragItem, DragMode, DragResult, Image, Options, Preferred};
 
 use std::{
     ffi::c_void,
@@ -92,27 +92,7 @@ pub fn start_drag<W: HasWindowHandle, F: Fn(DragResult, CursorPosition) + Send +
 
     let (data_object, allowed_effects, is_files) = match item {
         DragItem::Files(files) => {
-            if files.is_empty() {
-                return Err(crate::Error::FailedToStartDrag);
-            }
-            let mut paths = Vec::with_capacity(files.len());
-            for f in files {
-                // Fails (instead of panicking later) when the file no longer exists.
-                paths.push(dunce::canonicalize(f)?);
-            }
-            let effects = match options.mode {
-                DragMode::Copy => DROPEFFECT_COPY,
-                DragMode::Move => DROPEFFECT_MOVE,
-                DragMode::CopyOrMove => DROPEFFECT_COPY | DROPEFFECT_MOVE,
-            };
-            let data_object = get_file_data_object(&paths)?;
-            if matches!(options.mode, DragMode::CopyOrMove) {
-                // Without this, Explorer moves files dropped on the same
-                // drive. Copy stays the default; holding Shift still moves.
-                if let Err(e) = set_preferred_drop_effect(&data_object, DROPEFFECT_COPY) {
-                    log::warn!("Failed to set preferred drop effect: {e:?}");
-                }
-            }
+            let (data_object, effects) = get_files_drag_data(files, &options)?;
             (data_object, effects, true)
         }
         DragItem::Data { provider, types } => {
@@ -151,6 +131,40 @@ pub fn start_drag<W: HasWindowHandle, F: Fn(DragResult, CursorPosition) + Send +
     on_drop_callback(result, CursorPosition { x: pt.x, y: pt.y });
 
     Ok(())
+}
+
+/// The data object for a file drag and the drop effects it allows.
+fn get_files_drag_data(
+    files: Vec<PathBuf>,
+    options: &Options,
+) -> crate::Result<(IDataObject, DROPEFFECT)> {
+    if files.is_empty() {
+        return Err(crate::Error::FailedToStartDrag);
+    }
+    let mut paths = Vec::with_capacity(files.len());
+    for f in files {
+        // Fails (instead of panicking later) when the file no longer exists.
+        paths.push(dunce::canonicalize(f)?);
+    }
+    let effects = match options.mode {
+        DragMode::Copy => DROPEFFECT_COPY,
+        DragMode::Move => DROPEFFECT_MOVE,
+        DragMode::CopyOrMove => DROPEFFECT_COPY | DROPEFFECT_MOVE,
+    };
+    let data_object = get_file_data_object(&paths)?;
+    let preferred = match (options.mode, options.preferred) {
+        (DragMode::CopyOrMove, Preferred::Copy) => Some(DROPEFFECT_COPY),
+        (DragMode::CopyOrMove, Preferred::Move) => Some(DROPEFFECT_MOVE),
+        // Without a preference, Explorer moves files dropped on the same
+        // drive and copies them across drives.
+        _ => None,
+    };
+    if let Some(effect) = preferred {
+        if let Err(e) = set_preferred_drop_effect(&data_object, effect) {
+            log::warn!("Failed to set preferred drop effect: {e:?}");
+        }
+    }
+    Ok((data_object, effects))
 }
 
 /// Pulls a UTF-8 text payload out of the data provider.
@@ -446,5 +460,81 @@ fn get_file_item_id(path: &Path) -> Option<Pidl> {
         None
     } else {
         Some(Pidl(pidl))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::time::{Duration, Instant};
+    use windows::Win32::{
+        Foundation::POINTL,
+        System::{
+            Ole::IDropTarget,
+            SystemServices::{MK_CONTROL, MK_SHIFT},
+        },
+        UI::Shell::{BHID_SFUIObject, IShellItem, SHCreateItemFromParsingName},
+    };
+
+    /// Drops one new file on an Explorer folder, through the folder's own
+    /// shell drop target, and reports whether the original is still there
+    /// (a copy) or not (a move). Explorer may finish the file operation on a
+    /// thread of its own, so this waits for the file to arrive.
+    fn drop_on_folder(preferred: Preferred, keys: MODIFIERKEYS_FLAGS) -> bool {
+        ensure_ole().unwrap();
+        let dir = std::env::temp_dir().join(format!(
+            "drag-preferred-{}-{:?}-{}",
+            std::process::id(),
+            preferred,
+            keys.0
+        ));
+        let _ = std::fs::remove_dir_all(&dir);
+        let (from, to) = (dir.join("from"), dir.join("to"));
+        std::fs::create_dir_all(&from).unwrap();
+        std::fs::create_dir_all(&to).unwrap();
+        let file = from.join("item.txt");
+        std::fs::write(&file, "x").unwrap();
+
+        let options = Options { mode: DragMode::CopyOrMove, preferred, ..Default::default() };
+        let (data, allowed) = get_files_drag_data(vec![file.clone()], &options).unwrap();
+        let wide: Vec<u16> = to.as_os_str().encode_wide().chain(once(0)).collect();
+        unsafe {
+            let folder: IShellItem =
+                SHCreateItemFromParsingName(PCWSTR::from_raw(wide.as_ptr()), None).unwrap();
+            let target: IDropTarget = folder.BindToHandler(None, &BHID_SFUIObject).unwrap();
+            let keys = keys | MK_LBUTTON;
+            let at = POINTL { x: 0, y: 0 };
+            let mut effect = allowed;
+            target.DragEnter(&data, keys, at, &mut effect).unwrap();
+            effect = allowed;
+            target.DragOver(keys, at, &mut effect).unwrap();
+            effect = allowed;
+            target.Drop(&data, keys, at, &mut effect).unwrap();
+        }
+        let arrived = to.join("item.txt");
+        let deadline = Instant::now() + Duration::from_secs(10);
+        while !arrived.exists() {
+            assert!(Instant::now() < deadline, "the file never arrived");
+            std::thread::sleep(Duration::from_millis(50));
+        }
+        // A move on one drive is a rename, so by now the original is gone.
+        std::thread::sleep(Duration::from_millis(300));
+        let kept = file.exists();
+        let _ = std::fs::remove_dir_all(&dir);
+        kept
+    }
+
+    /// Talks to Explorer's drop target, so it runs only when asked:
+    /// `cargo test -p drag -- --ignored`.
+    #[test]
+    #[ignore]
+    fn explorer_follows_the_preferred_effect_and_the_modifier_keys() {
+        let none = MODIFIERKEYS_FLAGS(0);
+        assert!(drop_on_folder(Preferred::Copy, none), "Copy: no key copies");
+        assert!(!drop_on_folder(Preferred::Copy, MK_SHIFT), "Copy: Shift moves");
+        assert!(!drop_on_folder(Preferred::Move, none), "Move: no key moves");
+        assert!(drop_on_folder(Preferred::Move, MK_CONTROL), "Move: Ctrl copies");
+        assert!(!drop_on_folder(Preferred::Target, none), "Explorer: same drive moves");
+        assert!(drop_on_folder(Preferred::Target, MK_CONTROL), "Explorer: Ctrl copies");
     }
 }

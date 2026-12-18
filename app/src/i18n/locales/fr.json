@@ -92,13 +92,26 @@
       "dragToCopy": "Faites glisser les fichiers vers l'extérieur pour les copier",
       "shiftToMove": "Maintenez la touche Maj enfoncée pour déplacer les fichiers"
     },
+    "shelf": {
+      "title": "Étagère",
+      "description": "Quand elle se masque et ce que fait le glisser d'éléments vers l'extérieur",
+      "hideWhenIdle": "Masquer l'étagère quand elle ne sert pas",
+      "hideWhenIdleDesc": "Quelle que soit la façon dont elle a été ouverte, même avec des éléments dessus. Les éléments y seront encore la prochaine fois. Désactivé, seule une étagère vide ouverte en secouant se masque.",
+      "dragOut": "En faisant glisser des éléments vers l'extérieur",
+      "copy": "Copier",
+      "move": "Déplacer",
+      "explorer": "Comme l'Explorateur",
+      "copyHint": "L'original reste à sa place. Maintenez Maj en déposant pour le déplacer.",
+      "moveHint": "L'original est déplacé et quitte l'étagère. Maintenez Ctrl en déposant pour le copier.",
+      "explorerHint": "Déplace sur un même lecteur et copie vers un autre lecteur, comme l'Explorateur de fichiers. Maj déplace, Ctrl copie.",
+      "closeDelay": "Masquer l'étagère inutilisée après (secondes)"
+    },
     "mouse": {
       "title": "Secouer pour ouvrir",
       "description": "Comment une secousse pendant un glissement est détectée",
       "requiredShakes": "Secousses requises",
       "shakeThreshold": "Distance de secousse (px)",
       "timeLimit": "Secouer en moins de (secondes)",
-      "closeDelay": "Masquer l'étagère inutilisée après (secondes)",
       "addPlaceholder": "Ajouter un nom de processus...",
       "add": "Ajouter",
       "removeApp": "Supprimer {{app}}",
@@ -167,6 +180,22 @@
   "whatsNew": {
     "title": "Nouveautés de Holdem {{version}}",
     "description": "Voici ce qui a changé et où le trouver.",
+    "newTitle": "Nouveautés de cette version",
+    "hideName": "Masquer l'étagère quand vous ne l'utilisez pas.",
+    "hideText": "Activez {{path}} et l'étagère se masque dès que vous ne l'avez pas utilisée pendant la durée choisie, quelle que soit la façon dont elle a été ouverte et même avec des éléments dessus. Les éléments y seront encore la prochaine fois.",
+    "dragOutName": "Copier ou déplacer en faisant glisser vers l'extérieur.",
+    "dragOutText": "Choisissez Copier, Déplacer ou Comme l'Explorateur dans {{path}}. Maj déplace toujours et Ctrl copie toujours.",
+    "quietName": "Un démarrage discret.",
+    "quietText": "Quand Holdem démarre avec Windows, aucune fenêtre vide ne clignote plus à l'écran.",
+    "missingName": "Les fichiers supprimés quittent l'étagère plus tôt.",
+    "missingText": "Les éléments dont le fichier a été supprimé ou déplacé quittent l'étagère à chaque ouverture, pas seulement au démarrage de Holdem.",
+    "storeTitle": "Holdem sur le Microsoft Store",
+    "storeName": "Les nouveautés vont à la version du Store.",
+    "storeText": "Cette version continue de recevoir des corrections de bugs. Les nouvelles fonctionnalités arrivent désormais dans Holdem sur le Microsoft Store, un achat unique qui finance son développement.",
+    "earlierTitle": "Également nouveau depuis Holdem 3.1",
+    "openShelfSettings": "Ouvrir les réglages de l'étagère",
+    "screenEdgeName": "L'option du bord de l'écran a disparu.",
+    "screenEdgeText": "Holdem 3.2.0 pouvait ouvrir l'étagère quand vous mainteniez un glissement contre un bord de l'écran. Cette option a été supprimée. Secouez plutôt la souris pendant le glissement ou appuyez sur votre raccourci clavier.",
     "changesTitle": "Ce qui fonctionne différemment",
     "changes": [
       {
@@ -180,10 +209,6 @@
       {
         "name": "Un dépôt qui échoue indique pourquoi.",
         "text": "Quand un élément ne peut pas être ajouté, l'étagère en affiche la raison. Cliquez sur Détails dans le message pour en savoir plus."
-      },
-      {
-        "name": "L'option du bord de l'écran a disparu.",
-        "text": "Holdem 3.2.0 pouvait ouvrir l'étagère quand vous mainteniez un glissement contre un bord de l'écran. Cette option a été supprimée. Secouez plutôt la souris pendant le glissement ou appuyez sur votre raccourci clavier."
       }
     ],
     "shakeName": "Secouer la souris fonctionne dans plus d'applications.",
