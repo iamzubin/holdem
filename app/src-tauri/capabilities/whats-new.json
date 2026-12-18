@@ -1,9 +1,10 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "whats-new",
-  "description": "Title the what's new window in the user's language",
+  "description": "Title the what's new and store switch windows in the user's language",
   "windows": [
-    "whats-new"
+    "whats-new",
+    "store-switch"
   ],
   "permissions": [
     "core:window:allow-set-title"

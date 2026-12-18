@@ -557,6 +557,11 @@ const STORE_URL: &str = "https://apps.microsoft.com/detail/9NPKBTJ0SZ05?cid=app"
 /// thread.
 #[tauri::command]
 pub async fn open_store_listing() -> Result<(), String> {
+    show_store_listing()
+}
+
+/// [`open_store_listing`], for Rust callers such as the tray.
+pub(crate) fn show_store_listing() -> Result<(), String> {
     crate::utils::shell_open(&windows::core::HSTRING::from(STORE_URL))
         .map_err(|code| format!("Windows couldn't open the Microsoft Store (code {})", code))
 }
@@ -566,6 +571,35 @@ pub async fn open_store_listing() -> Result<(), String> {
 #[tauri::command]
 pub fn is_store_build() -> bool {
     crate::package::is_packaged()
+}
+
+/// Opens the window offering to switch to the Store build (see
+/// `store_switch`), or brings it to the front.
+pub(crate) fn open_store_switch_window(app: &AppHandle) {
+    if let Some(open) = app.get_webview_window("store-switch") {
+        let _ = open.show();
+        let _ = open.set_focus();
+        return;
+    }
+    let app = app.clone();
+    tauri::async_runtime::spawn(async move {
+        let built = WebviewWindowBuilder::new(&app, "store-switch", WebviewUrl::App("/store-switch".into()))
+            .title("Switch to the Microsoft Store version")
+            .decorations(false)
+            .transparent(true)
+            .shadow(true)
+            .inner_size(440.0, 360.0)
+            .center()
+            .focused(true)
+            // The user just started Holdem and expects a window; don't let it
+            // open behind the one they came from.
+            .always_on_top(true)
+            .resizable(false)
+            .build();
+        if let Err(e) = built {
+            error!("Failed to open the store switch window: {}", e);
+        }
+    });
 }
 
 #[tauri::command]

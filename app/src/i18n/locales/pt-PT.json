@@ -303,6 +303,7 @@
     "show": "Mostrar prateleira",
     "paste": "Adicionar área de transferência à prateleira",
     "settings": "Definições",
+    "getStore": "Obter o Holdem na Microsoft Store",
     "checkUpdates": "Procurar atualizações",
     "quit": "Sair do Holdem"
   },
@@ -434,5 +435,13 @@
     "open": "Abrir na Microsoft Store",
     "openFailed": "O Windows não conseguiu abrir a Microsoft Store.",
     "dismiss": "Ocultar este aviso"
+  },
+  "storeSwitch": {
+    "title": "Mudar para a versão da Microsoft Store",
+    "text": "O Holdem da Microsoft Store está instalado neste PC. Só pode estar aberta uma cópia de cada vez, por isso esta fecha e a versão da Store arranca. As suas prateleiras e definições são mantidas.",
+    "remove": "Remover esta cópia e mudar",
+    "keep": "Mudar, mas manter esta cópia",
+    "stay": "Continuar a utilizar esta cópia",
+    "failed": "O Holdem não conseguiu mudar: {{error}}"
   }
 }

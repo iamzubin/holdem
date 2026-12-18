@@ -303,6 +303,7 @@
     "show": "Afficher l'étagère",
     "paste": "Ajouter le Presse-papiers à l'étagère",
     "settings": "Réglages",
+    "getStore": "Obtenir Holdem sur le Microsoft Store",
     "checkUpdates": "Rechercher des mises à jour",
     "quit": "Quitter Holdem"
   },
@@ -434,5 +435,13 @@
     "open": "Ouvrir dans le Microsoft Store",
     "openFailed": "Windows n'a pas pu ouvrir le Microsoft Store.",
     "dismiss": "Masquer cet avis"
+  },
+  "storeSwitch": {
+    "title": "Passer à la version du Microsoft Store",
+    "text": "Holdem du Microsoft Store est installé sur ce PC. Une seule copie peut fonctionner à la fois : celle-ci se ferme et la version du Store démarre. Vos étagères et réglages sont conservés.",
+    "remove": "Supprimer cette copie et changer",
+    "keep": "Changer, mais garder cette copie",
+    "stay": "Continuer avec cette copie",
+    "failed": "Holdem n'a pas pu changer : {{error}}"
   }
 }

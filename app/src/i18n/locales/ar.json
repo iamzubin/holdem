@@ -339,6 +339,7 @@
     "show": "إظهار الرف",
     "paste": "إضافة الحافظة إلى الرف",
     "settings": "الإعدادات",
+    "getStore": "احصل على Holdem من Microsoft Store",
     "checkUpdates": "التحقق من وجود تحديثات",
     "quit": "إنهاء Holdem"
   },
@@ -554,5 +555,13 @@
     "open": "فتح في Microsoft Store",
     "openFailed": "تعذّر على Windows فتح Microsoft Store.",
     "dismiss": "إخفاء هذا الإشعار"
+  },
+  "storeSwitch": {
+    "title": "التبديل إلى إصدار Microsoft Store",
+    "text": "Holdem من Microsoft Store مثبّت على هذا الكمبيوتر. تعمل نسخة واحدة فقط في كل مرة، لذا ستُغلق هذه النسخة ويبدأ إصدار المتجر. تنتقل رفوفك وإعداداتك معك.",
+    "remove": "إزالة هذه النسخة والتبديل",
+    "keep": "التبديل مع الاحتفاظ بهذه النسخة",
+    "stay": "متابعة استخدام هذه النسخة",
+    "failed": "تعذّر على Holdem التبديل: {{error}}"
   }
 }

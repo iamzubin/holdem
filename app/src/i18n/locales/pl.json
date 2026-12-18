@@ -321,6 +321,7 @@
     "show": "Pokaż półkę",
     "paste": "Dodaj zawartość schowka do półki",
     "settings": "Ustawienia",
+    "getStore": "Pobierz Holdem z Microsoft Store",
     "checkUpdates": "Sprawdź aktualizacje",
     "quit": "Zakończ Holdem"
   },
@@ -494,5 +495,13 @@
     "open": "Otwórz w Microsoft Store",
     "openFailed": "System Windows nie mógł otworzyć Microsoft Store.",
     "dismiss": "Ukryj to powiadomienie"
+  },
+  "storeSwitch": {
+    "title": "Przejdź na wersję z Microsoft Store",
+    "text": "Na tym komputerze jest zainstalowany Holdem z Microsoft Store. Naraz może działać tylko jedna kopia, więc ta się zamknie, a uruchomi się wersja ze Sklepu. Twoje półki i ustawienia zostaną przeniesione.",
+    "remove": "Usuń tę kopię i przejdź",
+    "keep": "Przejdź, ale zachowaj tę kopię",
+    "stay": "Używaj dalej tej kopii",
+    "failed": "Holdem nie mógł przejść: {{error}}"
   }
 }

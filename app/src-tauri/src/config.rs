@@ -40,6 +40,9 @@ pub struct AppConfig {
     /// write. Not saved. See [`AppConfig::used_3_2`].
     #[serde(skip)]
     pub written_since_3_2: bool,
+    /// The user chose "Keep using this copy" when offered the Microsoft
+    /// Store build (see `store_switch`), so starting Holdem doesn't ask again.
+    pub store_switch_declined: bool,
 }
 
 /// What a drag out of the shelf does when no key is held. The other action
@@ -154,6 +157,7 @@ impl Default for AppConfig {
             // to compare with, so it counts as already seen.
             last_seen_version: Some(APP_VERSION.to_string()),
             written_since_3_2: false,
+            store_switch_declined: false,
         }
     }
 }
@@ -187,6 +191,7 @@ impl AppConfig {
     /// that copy can't undo them.
     pub fn keeping_app_state(mut self, current: &AppConfig) -> Self {
         self.last_seen_version = current.last_seen_version.clone();
+        self.store_switch_declined = current.store_switch_declined;
         self
     }
 

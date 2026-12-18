@@ -303,6 +303,7 @@
     "show": "Näytä hylly",
     "paste": "Lisää leikepöytä hyllyyn",
     "settings": "Asetukset",
+    "getStore": "Hanki Holdem Microsoft Storesta",
     "checkUpdates": "Tarkista päivitykset",
     "quit": "Lopeta Holdem"
   },
@@ -434,5 +435,13 @@
     "open": "Avaa Microsoft Storessa",
     "openFailed": "Windows ei voinut avata Microsoft Storea.",
     "dismiss": "Piilota tämä ilmoitus"
+  },
+  "storeSwitch": {
+    "title": "Siirry Microsoft Storen versioon",
+    "text": "Microsoft Storen Holdem on asennettu tähän tietokoneeseen. Vain yksi kopio voi olla käynnissä kerrallaan, joten tämä sulkeutuu ja Store-versio käynnistyy. Hyllysi ja asetuksesi siirtyvät mukana.",
+    "remove": "Poista tämä kopio ja siirry",
+    "keep": "Siirry, mutta säilytä tämä kopio",
+    "stay": "Jatka tämän kopion käyttöä",
+    "failed": "Holdem ei voinut siirtyä: {{error}}"
   }
 }

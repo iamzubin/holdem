@@ -296,6 +296,7 @@
     "show": "シェルフを表示",
     "paste": "クリップボードをシェルフに追加",
     "settings": "設定",
+    "getStore": "Microsoft Store で Holdem を入手",
     "checkUpdates": "アップデートを確認",
     "quit": "Holdem を終了"
   },
@@ -406,5 +407,13 @@
     "open": "Microsoft Store で開く",
     "openFailed": "Windows が Microsoft Store を開けませんでした。",
     "dismiss": "このお知らせを非表示"
+  },
+  "storeSwitch": {
+    "title": "Microsoft Store 版に切り替える",
+    "text": "この PC には Microsoft Store 版の Holdem がインストールされています。同時に実行できるのは 1 つだけなので、こちらを閉じて Store 版を起動します。シェルフと設定は引き継がれます。",
+    "remove": "このコピーを削除して切り替える",
+    "keep": "このコピーを残して切り替える",
+    "stay": "このコピーを使い続ける",
+    "failed": "Holdem を切り替えられませんでした: {{error}}"
   }
 }

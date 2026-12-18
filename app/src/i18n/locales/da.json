@@ -303,6 +303,7 @@
     "show": "Vis hylden",
     "paste": "Føj udklipsholderen til hylden",
     "settings": "Indstillinger",
+    "getStore": "Hent Holdem fra Microsoft Store",
     "checkUpdates": "Søg efter opdateringer",
     "quit": "Afslut Holdem"
   },
@@ -434,5 +435,13 @@
     "open": "Åbn i Microsoft Store",
     "openFailed": "Windows kunne ikke åbne Microsoft Store.",
     "dismiss": "Skjul denne besked"
+  },
+  "storeSwitch": {
+    "title": "Skift til Microsoft Store-versionen",
+    "text": "Holdem fra Microsoft Store er installeret på denne pc. Der kan kun køre én kopi ad gangen, så denne lukker, og Store-versionen starter. Dine hylder og indstillinger følger med.",
+    "remove": "Fjern denne kopi og skift",
+    "keep": "Skift, men behold denne kopi",
+    "stay": "Bliv ved med at bruge denne kopi",
+    "failed": "Holdem kunne ikke skifte: {{error}}"
   }
 }

@@ -321,6 +321,7 @@
     "show": "Zobrazit poličku",
     "paste": "Přidat obsah schránky do poličky",
     "settings": "Nastavení",
+    "getStore": "Získat Holdem z Microsoft Storu",
     "checkUpdates": "Zkontrolovat aktualizace",
     "quit": "Ukončit Holdem"
   },
@@ -494,5 +495,13 @@
     "open": "Otevřít v Microsoft Storu",
     "openFailed": "Windows nedokázal otevřít Microsoft Store.",
     "dismiss": "Skrýt toto upozornění"
+  },
+  "storeSwitch": {
+    "title": "Přejít na verzi z Microsoft Storu",
+    "text": "Holdem z Microsoft Storu je v tomto počítači nainstalovaný. Najednou může běžet jen jedna kopie, takže se tato zavře a spustí se verze ze Storu. Vaše poličky a nastavení se přenesou.",
+    "remove": "Odebrat tuto kopii a přejít",
+    "keep": "Přejít, ale ponechat tuto kopii",
+    "stay": "Dál používat tuto kopii",
+    "failed": "Holdem nemohl přejít: {{error}}"
   }
 }

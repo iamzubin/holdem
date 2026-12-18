@@ -296,6 +296,7 @@
     "show": "선반 표시",
     "paste": "클립보드를 선반에 추가",
     "settings": "설정",
+    "getStore": "Microsoft Store에서 Holdem 받기",
     "checkUpdates": "업데이트 확인",
     "quit": "Holdem 종료"
   },
@@ -406,5 +407,13 @@
     "open": "Microsoft Store에서 열기",
     "openFailed": "Windows에서 Microsoft Store를 열 수 없습니다.",
     "dismiss": "이 알림 숨기기"
+  },
+  "storeSwitch": {
+    "title": "Microsoft Store 버전으로 전환",
+    "text": "이 PC에 Microsoft Store 버전의 Holdem이 설치되어 있습니다. 한 번에 하나만 실행할 수 있으므로 이 복사본이 닫히고 Store 버전이 시작됩니다. 선반과 설정은 그대로 이어집니다.",
+    "remove": "이 복사본을 제거하고 전환",
+    "keep": "전환하되 이 복사본 유지",
+    "stay": "이 복사본 계속 사용",
+    "failed": "Holdem을 전환하지 못했습니다: {{error}}"
   }
 }

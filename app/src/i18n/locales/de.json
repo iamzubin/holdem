@@ -303,6 +303,7 @@
     "show": "Ablage anzeigen",
     "paste": "Zwischenablage zur Ablage hinzufügen",
     "settings": "Einstellungen",
+    "getStore": "Holdem aus dem Microsoft Store holen",
     "checkUpdates": "Nach Updates suchen",
     "quit": "Holdem beenden"
   },
@@ -434,5 +435,13 @@
     "open": "Im Microsoft Store öffnen",
     "openFailed": "Windows konnte den Microsoft Store nicht öffnen.",
     "dismiss": "Hinweis ausblenden"
+  },
+  "storeSwitch": {
+    "title": "Zur Version aus dem Microsoft Store wechseln",
+    "text": "Holdem aus dem Microsoft Store ist auf diesem PC installiert. Es läuft immer nur eine Kopie, deshalb wird diese geschlossen und die Store-Version gestartet. Ihre Ablagen und Einstellungen werden übernommen.",
+    "remove": "Diese Kopie entfernen und wechseln",
+    "keep": "Wechseln, aber diese Kopie behalten",
+    "stay": "Diese Kopie weiter verwenden",
+    "failed": "Holdem konnte nicht wechseln: {{error}}"
   }
 }
