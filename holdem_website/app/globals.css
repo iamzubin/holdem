@@ -2,43 +2,102 @@
 @plugin '@tailwindcss/typography';
 
 /*
-  Linear marketing canvas — dark-only system.
-  Canvas #010102 carries the page; hierarchy comes from the four-step
-  surface ladder + hairline borders, never shadows or gradients.
-  The single chromatic accent is lavender-blue, reserved for the brand
-  mark, primary CTA, focus rings, and link emphasis.
+  Light, soft-grey canvas with white surfaces. Hierarchy comes from the grey
+  ladder and hairline borders. The dark "night" ladder is for the stacked
+  feature cards. The accent is the lavender-indigo of the app icon, kept for
+  links, focus rings and small highlights.
 */
 @theme {
-  --color-canvas: #010102;
-  --color-surface-1: #0d0e13;
-  --color-surface-2: #14161d;
-  --color-surface-3: #1b1e27;
+  --color-canvas: #ededef;
+  --color-surface-1: #f8f8f9;
+  --color-surface-2: #e5e5e8;
+  --color-surface-3: #dadade;
 
-  --color-hairline: #23252a;
+  --color-hairline: #d6d6db;
 
-  --color-ink: #f7f8f8;
-  --color-ink-muted: #d0d6e0;
-  --color-ink-subtle: #8a8f98;
+  --color-ink: #0f0f12;
+  --color-ink-muted: #4a4a52;
+  --color-ink-subtle: #7d7d87;
+
+  --color-night: #0f1014;
+  --color-night-2: #1a1b21;
+  --color-night-3: #272830;
+  --color-night-ink: #f5f5f7;
+  --color-night-muted: #8b8c96;
 
   --color-primary: #5e6ad2;
-  --color-primary-hover: #828fff;
+  --color-primary-hover: #4c58c4;
   --color-primary-focus: #5e69d1;
+  --color-lavender: #e3e6ff;
 
-  --color-success: #27a644;
+  --color-success: #1f8a3b;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
     @apply bg-canvas text-ink font-sans antialiased;
+    /* A soft white glow behind the top of every page. */
+    background-image: radial-gradient(
+      ellipse 70% 40rem at 50% -8rem,
+      #ffffff 0%,
+      rgb(255 255 255 / 0) 100%
+    );
+    background-repeat: no-repeat;
   }
 
   ::selection {
-    background: rgb(94 106 210 / 0.35);
+    background: rgb(94 106 210 / 0.25);
+  }
+}
+
+/*
+  Dock: hovering an icon lifts it and its neighbors, smaller the farther
+  they are. Only on devices with a real hover.
+*/
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dock-item {
+    transition:
+      transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      margin 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform-origin: 50% 100%;
+  }
+  .dock-item:hover {
+    transform: scale(1.35) translateY(-6px);
+    margin-inline: 0.5rem;
+  }
+  .dock-item:hover + .dock-item,
+  .dock-item:has(+ .dock-item:hover) {
+    transform: scale(1.15) translateY(-3px);
+    margin-inline: 0.2rem;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--tilt, 0deg));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .float {
+    animation: float 6s ease-in-out infinite;
   }
 }

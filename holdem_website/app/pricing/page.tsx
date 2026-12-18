@@ -1,26 +1,18 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Download } from 'lucide-react'
-import { ButtonLink } from '../components/ui/button'
-import { StoreBadge } from '../components/store-badge'
-import {
-  DOWNLOAD_URL_FALLBACK,
-  STORE_PRICE,
-  STORE_TRIAL_DAYS,
-  STORE_URL,
-} from '@/lib/constants'
+import { GetHoldem } from '../components/get-holdem'
+import { OSS_SECTION_PATH, STORE_PRICE, STORE_URL } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: 'Pricing | Holdem',
   description:
-    'Holdem is free and open source on GitHub, or $4.99 on the Microsoft Store with a 7-day free trial. Compare it with Dropover Pro ($6.99), Yoink ($8.99), Dropshelf Pro, and DropPoint.',
+    'Holdem is a $4.99 one-time purchase on the Microsoft Store. A free, open-source version with fewer features is also available. Compare it with Dropover Pro ($6.99), Yoink ($8.99), Dropshelf Pro, and DropPoint.',
   alternates: {
     canonical: 'https://holdem.iamzub.in/pricing',
   },
   openGraph: {
     title: 'Pricing | Holdem',
-    description:
-      'Free on GitHub, or $4.99 on the Microsoft Store. See how it compares.',
+    description: '$4.99 one-time on the Microsoft Store. See how it compares.',
     url: 'https://holdem.iamzub.in/pricing',
     images: [
       {
@@ -40,18 +32,18 @@ const faqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'Is Holdem really free?',
+      name: 'How much does Holdem cost?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. The GitHub installer is MIT-licensed open-source software, free to download and use, with no wait timers. Holdem is also on the Microsoft Store for $4.99 with a 7-day free trial; it is the same app, and buying it supports development.',
+        text: 'The Microsoft Store version is a one-time purchase of $4.99 in the US. Prices in other regions are set by the Store. There is no subscription. A free, open-source version with fewer features is also available.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Why pay for Holdem on the Microsoft Store?',
+      name: 'What do I get in the Store version?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The Store version installs and updates through the Microsoft Store, works on every PC signed in to your Microsoft account, and pays for continued development. Features are identical to the free GitHub build.',
+        text: 'Every new feature, starting with edge peek and a new app icon, and updates through the Microsoft Store. The open-source version keeps the features it has today and only gets bug fixes.',
       },
     },
     {
@@ -59,7 +51,7 @@ const faqSchema = {
       name: 'How much do Dropover and Yoink cost?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Per their Mac App Store listings, Dropover Pro is a $6.99 one-time in-app purchase and Yoink is a $8.99 one-time purchase. Both are Mac-only. Prices may change — check the listings.',
+        text: 'Per their Mac App Store listings, Dropover Pro is a $6.99 one-time in-app purchase and Yoink is a $8.99 one-time purchase. Both are Mac-only. Prices may change, so check the listings.',
       },
     },
   ],
@@ -79,11 +71,10 @@ export default function PricingPage() {
         Pricing
       </p>
       <h1 className="mb-3 text-3xl font-bold md:text-4xl">
-        Free, or {STORE_PRICE} if you want to chip in.
+        {STORE_PRICE} once. No subscription.
       </h1>
       <p className="text-ink-muted">
-        Holdem is MIT-licensed open source. The installer on GitHub is free,
-        with nothing locked and no wait timers. The same app is on the{' '}
+        Holdem is a one-time purchase on the{' '}
         <a
           href={STORE_URL}
           target="_blank"
@@ -91,14 +82,21 @@ export default function PricingPage() {
           className="underline"
         >
           Microsoft Store
-        </a>{' '}
-        for {STORE_PRICE} with a {STORE_TRIAL_DAYS}-day free trial: it updates
-        through the Store, installs on every PC signed in to your Microsoft
-        account, and pays for continued development.
+        </a>
+        . The price shown is in US dollars; the Store sets the price in other
+        regions. The Store version gets every new feature and updates through
+        the Store.
       </p>
       <p className="text-ink-muted mt-4">
-        If you are comparing shelves, here is what the alternatives cost —
-        checked September 2026, always confirm on the official listing before
+        A free{' '}
+        <Link href={OSS_SECTION_PATH} className="underline">
+          open-source version
+        </Link>{' '}
+        with fewer features is also available on GitHub.
+      </p>
+      <p className="text-ink-muted mt-4">
+        If you are comparing shelves, here is what the alternatives cost. We
+        checked in September 2026, so confirm on the official listing before
         buying.
       </p>
 
@@ -115,8 +113,8 @@ export default function PricingPage() {
             <tr>
               <td className="px-4 py-3 font-medium">Holdem</td>
               <td className="px-4 py-3">
-                Free from GitHub (MIT, no paywall), or {STORE_PRICE} one-time on
-                the Microsoft Store with a {STORE_TRIAL_DAYS}-day trial
+                {STORE_PRICE} one-time on the Microsoft Store. A free,
+                open-source version with fewer features is also available.
               </td>
               <td className="px-4 py-3">Windows 10/11</td>
             </tr>
@@ -164,8 +162,8 @@ export default function PricingPage() {
                 >
                   Dropshelf Pro
                 </a>{' '}
-                is a one-time in-app purchase — check the Microsoft Store
-                listing for the current price
+                is a one-time in-app purchase. Check the Microsoft Store listing
+                for the current price
               </td>
               <td className="px-4 py-3">Windows</td>
             </tr>
@@ -189,17 +187,7 @@ export default function PricingPage() {
         </table>
       </div>
 
-      <div className="border-hairline bg-surface-1 mt-8 flex flex-col items-center justify-center gap-4 rounded-2xl border p-6 sm:flex-row">
-        <StoreBadge />
-        <ButtonLink
-          variant="secondary"
-          size="lg"
-          href={DOWNLOAD_URL_FALLBACK}
-          download
-        >
-          <Download className="h-5 w-5" /> Download free from GitHub
-        </ButtonLink>
-      </div>
+      <GetHoldem className="mt-12" />
 
       <hr className="my-10" />
       <p className="text-ink-subtle text-sm">

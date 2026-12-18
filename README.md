@@ -16,12 +16,12 @@
 
 <p align="center">
   <a href="https://apps.microsoft.com/detail/9NPKBTJ0SZ05?cid=github"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" width="200" /></a><br />
-  <sub>$4.99 on the Microsoft Store · 7-day free trial · supports development</sub>
+  <sub>$4.99 one-time on the Microsoft Store · gets every new feature</sub>
 </p>
 
 <p align="center">
-  <a href="https://github.com/iamzubin/holdem/releases/download/3.2.0/holdem_3.2.0_x64-setup.exe"><strong>⬇ Or download free from GitHub</strong></a><br />
-  <sub>Windows 10/11 x64 · v3.2.0 · Same app, free & open-source (MIT) · <a href="https://holdem.iamzub.in">Website</a> · <a href="https://github.com/iamzubin/holdem/releases">All releases</a></sub>
+  <a href="https://github.com/iamzubin/holdem/releases/download/3.2.0/holdem_3.2.0_x64-setup.exe">Or download the free open-source version</a><br />
+  <sub>Windows 10/11 x64 · MIT · fewer features than the Store version · <a href="https://holdem.iamzub.in">Website</a> · <a href="https://github.com/iamzubin/holdem/releases">All releases</a></sub>
 </p>
 
 <p align="center">
@@ -66,25 +66,21 @@ Built with [Tauri](https://tauri.app) + Rust for low memory use. Runs quietly in
 - Images from chat apps, files from ZIP folders, 7-Zip or WinRAR
 - Anything on the clipboard, with Ctrl+V
 
-**On the roadmap:**
-- Custom opacity controls
-
-See [Changelog](https://holdem.iamzub.in/changelog) for what's new in v3.2.0.
+See the [changelog](https://holdem.iamzub.in/changelog) for release notes.
 
 ## 📥 Download
 
-Two ways to get the same app:
+New features ship in the Microsoft Store version. This repo is the open-source version: it keeps the features it has today and gets bug fixes only.
 
-| | Microsoft Store | GitHub |
+| | Microsoft Store | Open source (this repo) |
 |---|---|---|
-| Price | $4.99 one-time, 7-day free trial | Free |
-| Updates | Through the Microsoft Store | Built-in updater |
-| Install | Any PC signed in to your Microsoft account | .exe installer |
-| Features | All | All |
+| Price | $4.99 one-time | Free |
+| Features | Everything in the open-source version, plus edge peek, the new app icon and every new feature | Today's features |
+| Updates | Through the Microsoft Store | Through the built-in updater |
 
-👉 **[Get it from the Microsoft Store](https://apps.microsoft.com/detail/9NPKBTJ0SZ05?cid=github)**: buying it there pays for continued development.
+👉 **[Get it from the Microsoft Store](https://apps.microsoft.com/detail/9NPKBTJ0SZ05?cid=github)**
 
-👉 **[Download holdem_3.2.0_x64-setup.exe](https://github.com/iamzubin/holdem/releases/download/3.2.0/holdem_3.2.0_x64-setup.exe)**, or browse [all releases](https://github.com/iamzubin/holdem/releases) for notes and older versions.
+Or [download the open-source installer](https://github.com/iamzubin/holdem/releases/download/3.2.0/holdem_3.2.0_x64-setup.exe), or browse [all releases](https://github.com/iamzubin/holdem/releases).
 
 ## 🚀 Quick start
 
@@ -92,7 +88,7 @@ Two ways to get the same app:
 2. Start dragging files in Explorer
 3. Shake your mouse — drop files onto the shelf
 4. Switch folders / apps / desktops freely
-5. Drag items out of the shelf to finish — it auto-hides when empty
+5. Drag items out of the shelf to finish
 
 > Tip: right-click the tray icon for settings, hotkey, and auto-launch. Collect files from several folders, then drop them all at once.
 
@@ -134,8 +130,8 @@ Project layout:
 
 ## ❓ FAQ
 
-**Is Holdem really free?**
-Yes. The GitHub build is MIT open source with no pro unlocks and no wait timers. The Microsoft Store version ($4.99) is the same app; buying it supports development.
+**Is Holdem free?**
+The Microsoft Store version is a $4.99 one-time purchase and gets every new feature. A free, open-source version with fewer features (this repo) is also available.
 
 **Windows versions?**
 Windows 10 version 1809 or later and Windows 11 (x64).

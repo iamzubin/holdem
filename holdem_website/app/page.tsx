@@ -1,53 +1,48 @@
-'use client'
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, MotionConfig } from 'motion/react'
 import Link from 'next/link'
-import { Coffee, Download, Share2, X } from 'lucide-react'
-import { HoldemDemo } from './components/holdem-demo'
-import { Button, ButtonLink } from './components/ui/button'
-import { cn } from '@/lib/utils'
+import { Check, ChevronDown } from 'lucide-react'
+import { DropDock } from './components/drop-dock'
+import { FeatureCards } from './components/feature-cards'
+import { GetHoldem } from './components/get-holdem'
+import { HeroMedia } from './components/hero-media'
 import { StoreBadge } from './components/store-badge'
-import {
-  DOWNLOAD_URL_FALLBACK,
-  STORE_PRICE,
-  STORE_TRIAL_DAYS,
-} from '@/lib/constants'
-
-// Below-fold sections animate on scroll into view — hero stays plain HTML
-// so crawlers and LCP never wait on opacity:0/blur JS.
-const VARIANTS_SECTION = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-}
-
-const TRANSITION_SECTION = {
-  duration: 0.3,
-}
+import { OSS_SECTION_PATH, STORE_PRICE } from '@/lib/constants'
 
 const FAQS = [
   {
-    q: 'Is Holdem really free?',
-    a: 'Yes. The installer on GitHub is free and open source (MIT), with no wait timers and nothing locked. Holdem is also on the Microsoft Store for $4.99 with a 7-day free trial. It is the same app; buying it there supports development and gets you updates through the Store.',
+    q: 'What is Holdem?',
+    a: 'Holdem is a floating drag-and-drop shelf for Windows 10 and 11. You drop files, images, links or text on it, go to another folder, email or chat, then drag them out. You open it by starting a file drag (edge peek), shaking the mouse while dragging, or pressing Win+Shift+H.',
   },
   {
-    q: 'What is the difference between the free download and the Microsoft Store version?',
-    a: 'Features are identical. The Store version installs and updates through the Microsoft Store, works on every PC signed in to your Microsoft account, and pays for continued development. The free .exe from GitHub updates itself.',
+    q: 'What is the difference between the Store version and the open-source version?',
+    a: `The Microsoft Store version gets every new feature, starting with edge peek and a new app icon, and the Store keeps it updated. The open-source version on GitHub keeps the features it has today and only gets bug fixes.`,
+  },
+  {
+    q: 'How much does Holdem cost?',
+    a: `The Microsoft Store version is a one-time purchase of ${STORE_PRICE} in the US. Prices in other regions are set by the Store. There is no subscription. A free, open-source version with fewer features is also available.`,
   },
   {
     q: 'Which Windows versions are supported?',
-    a: 'Windows 10 version 1809 or later and Windows 11, 64-bit (x64). Get it from the Microsoft Store, or download the .exe installer from the download page or GitHub Releases.',
+    a: 'Windows 10 version 1809 or later and Windows 11, 64-bit (x64).',
   },
   {
-    q: 'How do I summon the shelf?',
-    a: 'Shake your mouse while dragging files, or press the global hotkey (Win+Shift+H by default). You can also turn on opening the shelf by holding a drag against a screen edge. Drop files in, go anywhere, then drag them out.',
+    q: 'How do I open the shelf?',
+    a: 'Shake the mouse while dragging, or press Win+Shift+H. In the Store version, the shelf also peeks in from the nearest screen edge when you start dragging a file. The tray icon menu opens it too.',
   },
   {
     q: 'What can I drop on the shelf?',
-    a: 'Files and folders, images and links from the browser, text snippets, email attachments, emails from classic Outlook, images from chat apps, and files from ZIP folders, 7-Zip or WinRAR. You can also paste onto the shelf with Ctrl+V.',
+    a: 'Files and folders, images and links from a browser, text snippets, email attachments, emails from classic Outlook, images from chat apps, and files from ZIP folders, 7-Zip or WinRAR. You can also paste onto the shelf with Ctrl+V.',
+  },
+  {
+    q: 'Do my files leave my PC?',
+    a: 'No. Holdem needs no account and never uploads your files. Usage data is off unless you agree to it on first start, and you can change that in Settings.',
+  },
+  {
+    q: 'I use the GitHub version. How do I switch?',
+    a: 'Install the Store version. When it starts, it closes the GitHub copy, and the GitHub copy stops opening the shelf when Windows starts.',
   },
   {
     q: 'Is Holdem a Dropover alternative for Windows?',
-    a: 'Yes. Dropover is Mac-only. Holdem brings the same temporary-shelf workflow to Windows, free and open-source, built with Tauri/Rust for low memory use.',
+    a: 'Yes. Dropover is Mac-only. Holdem brings the same shelf to Windows, built with Tauri and Rust.',
   },
 ]
 
@@ -61,494 +56,231 @@ const faqSchema = {
   })),
 }
 
-const Feature = ({
+const STORE_POINTS = [
+  'Everything in the open-source version: shake, hotkey, shelves, preview, image tools',
+  'Edge peek',
+  'The new app icon',
+  'Every new feature from here on',
+  'Updates through the Microsoft Store',
+]
+
+const OSS_POINTS = [
+  'Shake, hotkey, shelves, preview and image tools',
+  'Checks GitHub for updates and asks before installing',
+  'MIT-licensed source on GitHub',
+]
+
+function SectionHeading({
+  id,
   title,
-  description,
+  muted,
 }: {
+  id?: string
   title: string
-  description: string
-}) => (
-  <div>
-    <p className="font-medium">{title}</p>
-    <p className="text-ink-muted mt-1 text-sm">{description}</p>
-  </div>
-)
-
-function DemoSwitcher() {
-  // PC (fine pointer): interactive demo. Phone/tab (coarse pointer): video.
-  // Both stay in the DOM so crawlers always see the video element.
-  const [showVideo, setShowVideo] = useState(false)
-
-  useEffect(() => {
-    if (window.matchMedia('(pointer: coarse)').matches) {
-      setShowVideo(true)
-    }
-  }, [])
-
+  muted: string
+}) {
   return (
-    <div className="mx-auto mt-12 w-full max-w-full">
-      <div className={cn(!showVideo && 'block', showVideo && 'hidden')}>
-        <HoldemDemo />
-      </div>
-      <figure
-        className={cn(
-          'mx-auto max-w-3xl',
-          showVideo && 'block',
-          !showVideo && 'hidden',
-        )}
-      >
-        <video
-          controls
-          preload="none"
-          muted
-          playsInline
-          poster="/assets/hero-poster.jpg"
-          className="border-hairline bg-surface-1 w-full rounded-2xl border shadow-lg"
-          aria-label="Holdem demo video: the shelf peeks in from the screen edge during a drag, collects files from Explorer, Teams and Edge, and drags them all into an Outlook email"
-        >
-          <source src="/assets/herovideo.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-        <figcaption className="text-ink-subtle mt-2 text-sm">
-          Collect files from several places onto the shelf, then drag them all
-          out at once.
-        </figcaption>
-      </figure>
-      <div className="mt-1.5 text-center">
-        <button
-          onClick={() => setShowVideo((v) => !v)}
-          aria-pressed={showVideo}
-          className="text-ink-subtle hover:text-ink text-[11px] underline-offset-2 hover:underline"
-        >
-          {showVideo ? 'Try the interactive demo' : 'Watch the video'}
-        </button>
-      </div>
-    </div>
-  )
-}
-
-function ShareModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const [copied, setCopied] = useState(false)
-  const url = 'https://holdem.iamzub.in/'
-  const text = 'Holdem — Free drag-and-drop file shelf for Windows'
-  const encodedUrl = encodeURIComponent(url)
-  const encodedText = encodeURIComponent(text)
-
-  const links = [
-    {
-      label: 'X / Twitter',
-      href: `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`,
-      icon: 'X',
-    },
-    {
-      label: 'WhatsApp',
-      href: `https://wa.me/?text=${encodedText}%20${encodedUrl}`,
-      icon: 'WA',
-    },
-    {
-      label: 'LinkedIn',
-      href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
-      icon: 'in',
-    },
-    {
-      label: 'Facebook',
-      href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
-      icon: 'Fb',
-    },
-    {
-      label: 'Reddit',
-      href: `https://www.reddit.com/submit?url=${encodedUrl}&title=${encodedText}`,
-      icon: 'Rd',
-    },
-    {
-      label: 'Email',
-      href: `mailto:?subject=${encodedText}&body=${encodedText}%0A${encodedUrl}`,
-      icon: '@',
-    },
-  ]
-
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
-    document.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
-    }
-  }, [open, onClose])
-
-  if (!open) return null
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div
-        className="absolute inset-0 bg-black/40 backdrop-blur-sm"
-        onClick={onClose}
-      />
-      <motion.div
-        initial={{ opacity: 0, y: 10, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 10 }}
-        className="border-hairline bg-surface-1 relative w-full max-w-md rounded-2xl border p-6 shadow-xl"
-        role="dialog"
-        aria-modal="true"
-      >
-        <button
-          onClick={onClose}
-          aria-label="Close"
-          className="text-ink-subtle hover:bg-surface-2 absolute top-4 right-4 rounded-full p-1"
-        >
-          <X className="h-4 w-4" />
-        </button>
-        <h2 className="text-lg font-semibold">Share Holdem with friends</h2>
-        <p className="text-ink-muted mt-1 text-sm">
-          If you like Holdem, help others discover it.
-        </p>
-
-        <div className="mt-5 grid grid-cols-3 gap-2">
-          {links.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border-hairline bg-surface-2 hover:bg-surface-3 flex flex-col items-center justify-center gap-1 rounded-xl border px-2 py-3 text-sm font-medium"
-            >
-              <span className="text-base">{l.icon}</span>
-              {l.label}
-            </a>
-          ))}
-        </div>
-
-        <div className="mt-4 flex items-center gap-2">
-          <input
-            readOnly
-            value={url}
-            aria-label="Share URL"
-            className="border-hairline bg-surface-2 flex-1 rounded-md border px-3 py-2 text-sm"
-          />
-          <Button
-            variant="primary"
-            size="sm"
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(url)
-                setCopied(true)
-                setTimeout(() => setCopied(false), 1500)
-              } catch (error) {
-                console.error('Failed to copy Holdem share URL:', error)
-              }
-            }}
-          >
-            {copied ? 'Copied!' : 'Copy'}
-          </Button>
-        </div>
-
-        <div className="bg-hairline my-5 h-px" />
-
-        <a
-          href="https://www.buymeacoffee.com/iamzubin"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="border-hairline bg-surface-2 text-ink hover:bg-surface-3 flex w-full items-center justify-center gap-2 rounded-md border px-4 py-2.5 text-sm font-semibold"
-        >
-          <Coffee className="h-4 w-4" /> Buy me some fries
-        </a>
-        <p className="text-ink-subtle mt-2 text-center text-xs">
-          Support the solo dev behind Holdem
-        </p>
-      </motion.div>
-    </div>
+    <h2
+      id={id}
+      className="mx-auto max-w-3xl text-center text-4xl leading-[1.05] font-light tracking-[-0.035em] sm:text-5xl md:text-6xl"
+    >
+      {title}
+      <br />
+      <span className="text-ink-subtle">{muted}</span>
+    </h2>
   )
 }
 
 export default function Home() {
-  // Never empty: seed with the known-good GitHub release URL so the CTA
-  // works with JS disabled, before fetch resolves, or if update.json fails.
-  const [downloadUrl, setDownloadUrl] = useState<string>(DOWNLOAD_URL_FALLBACK)
-  const [downloads, setDownloads] = useState<number | null>(null)
-  const [shareOpen, setShareOpen] = useState(false)
-
-  useEffect(() => {
-    fetch('/update.json')
-      .then((res) => res.json())
-      .then((data) => {
-        const windowsUrl = data.platforms?.['windows-x86_64']?.url
-        if (typeof windowsUrl === 'string' && windowsUrl.startsWith('http')) {
-          setDownloadUrl(windowsUrl)
-        }
-      })
-      .catch(() => {
-        // keep DOWNLOAD_URL_FALLBACK
-      })
-
-    fetch('https://api.github.com/repos/iamzubin/holdem/releases')
-      .then((res) => res.json())
-      .then((data) => {
-        if (Array.isArray(data)) {
-          const totalDownloads = data.reduce((acc: number, release: any) => {
-            const assetDownloads =
-              release.assets?.reduce(
-                (a: number, asset: any) => a + (asset.download_count || 0),
-                0,
-              ) || 0
-            return acc + assetDownloads
-          }, 0)
-          setDownloads(totalDownloads)
-        }
-      })
-      .catch(() => setDownloads(null))
-  }, [])
-
   return (
-    <MotionConfig reducedMotion="user">
-      <main className="space-y-20">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+    <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+
+      {/* Hero: plain server HTML so crawlers and LCP never wait on JS. */}
+      <section className="flex flex-col items-center pt-10 text-center sm:pt-16">
+        <img
+          src="/holdem-icon.svg"
+          alt=""
+          width={88}
+          height={88}
+          className="size-[72px] drop-shadow-[0_12px_20px_rgb(68_80_191/0.25)] sm:size-[88px]"
         />
-        {/* Hero Section — plain SSR HTML, no opacity:0/blur gate for LCP & crawlers */}
-        <section className="py-12 text-center">
-          <p className="mb-4 text-4xl font-bold">Holdem</p>
-          <h1 className="text-ink mx-auto mb-6 max-w-3xl text-3xl font-bold tracking-[-0.02em] md:text-4xl">
-            Holdem — the free Dropover for Windows
-          </h1>
-          <p className="text-ink-muted mx-auto mb-8 max-w-2xl">
-            Holdem is a lightweight, open-source shelf for Windows that makes
-            moving files effortless. Shake your mouse while dragging to summon a
-            floating holding area, collect files, images, links and text from
-            anywhere, then drop them exactly where you need them. Built with
-            Tauri for speed and privacy, it runs quietly in your system tray and
-            never sends your files anywhere.
-          </p>
+        <p className="text-ink-muted mt-4 text-[15px]">Holdem for Windows</p>
+        <h1 className="mt-5 max-w-4xl text-[2.2rem] leading-[1.04] font-light tracking-[-0.045em] sm:text-6xl md:text-7xl">
+          A shelf for your files,
+          <br />
+          <span className="text-ink-subtle">right where you drag.</span>
+        </h1>
+        <p className="text-ink-muted mt-6 max-w-xl text-base leading-relaxed sm:text-lg">
+          Drop files on the shelf, go to another folder, email or chat, then
+          drag them out. You don&apos;t need two windows side by side.
+        </p>
+        <GetHoldem className="mt-9" />
+      </section>
 
-          <div className="flex flex-col items-center justify-center gap-3">
-            <StoreBadge />
-            <p className="text-ink-subtle text-xs">
-              {STORE_PRICE} on the Microsoft Store · {STORE_TRIAL_DAYS}-day free
-              trial · supports development
+      <section aria-label="Demo" className="mt-16 sm:mt-20">
+        <HeroMedia />
+      </section>
+
+      <section className="mt-28 text-center sm:mt-36">
+        <p className="text-ink-subtle mb-6 text-sm">
+          Drop almost anything on it
+        </p>
+        <DropDock />
+        <p className="text-ink-muted mx-auto mt-6 max-w-lg text-sm leading-relaxed">
+          Files and folders, images and links from a browser, text, email
+          attachments, Outlook emails, chat images, and files from ZIP, 7-Zip or
+          WinRAR. Or paste with Ctrl+V.
+        </p>
+      </section>
+
+      <section className="mt-28 sm:mt-40">
+        <SectionHeading
+          id="features"
+          title="Collect as you go."
+          muted="Drag it all out at once."
+        />
+        <div className="mt-14 sm:mt-20">
+          <FeatureCards />
+        </div>
+      </section>
+
+      <section className="mt-28 sm:mt-40">
+        <SectionHeading
+          id="compare"
+          title="New features ship"
+          muted="in the Store version."
+        />
+        <p className="text-ink-muted mx-auto mt-6 max-w-xl text-center leading-relaxed">
+          The Microsoft Store version is where Holdem grows. The free
+          open-source version has fewer features.
+        </p>
+
+        <div className="mx-auto mt-14 grid max-w-5xl gap-4 md:grid-cols-[1.25fr_1fr]">
+          <div className="bg-night text-night-ink relative flex flex-col overflow-hidden rounded-[28px] p-7 sm:p-10">
+            <img
+              src="/assets/objects/gift.png"
+              alt=""
+              width={256}
+              height={256}
+              loading="lazy"
+              className="absolute -top-2 right-4 size-24 rotate-12 drop-shadow-[0_20px_24px_rgb(0_0_0/0.45)] sm:right-8 sm:size-32"
+            />
+            <p className="bg-lavender text-ink self-start rounded-full px-3 py-1 text-xs font-medium">
+              Recommended
             </p>
-            <ButtonLink
-              variant="secondary"
-              size="md"
-              href={downloadUrl}
-              download
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Download className="h-4 w-4" /> Or download free from GitHub
-              {downloads !== null && (
-                <span className="ml-1 text-xs opacity-70">
-                  ({downloads.toLocaleString()} downloads)
-                </span>
-              )}
-            </ButtonLink>
-            <p className="text-ink-subtle text-xs">
-              Windows 10/11 x64 · v3.2.0 · Same app, free &amp; open-source
-              (MIT) ·{' '}
-              <a
-                href="https://github.com/iamzubin/holdem/releases"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-ink underline"
-              >
-                All releases
-              </a>
+            <h3 className="mt-5 text-3xl font-medium tracking-[-0.03em]">
+              Microsoft Store
+            </h3>
+            <p className="text-night-muted mt-1 text-sm">
+              {STORE_PRICE} one-time purchase
             </p>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => setShareOpen(true)}
+            <ul className="mt-7 mb-9 flex-1 space-y-3 text-[15px]">
+              {STORE_POINTS.map((p) => (
+                <li key={p} className="flex gap-3">
+                  <Check
+                    aria-hidden
+                    className="text-lavender mt-0.5 size-4 shrink-0"
+                    strokeWidth={2.5}
+                  />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <StoreBadge theme="light" height={48} />
+          </div>
+
+          <div
+            id="open-source"
+            className="border-hairline flex flex-col rounded-[28px] border p-7 sm:p-10"
+          >
+            <img
+              src="/assets/objects/bug.png"
+              alt=""
+              width={256}
+              height={256}
+              loading="lazy"
+              className="size-12 -rotate-12 opacity-90"
+            />
+            <h3 className="mt-5 text-2xl font-medium tracking-[-0.03em]">
+              Open-source version
+            </h3>
+            <p className="text-ink-subtle mt-1 text-sm">
+              Free on GitHub · MIT license
+            </p>
+            <ul className="text-ink-muted mt-7 mb-9 flex-1 space-y-3 text-sm">
+              {OSS_POINTS.map((p) => (
+                <li key={p} className="flex gap-3">
+                  <span
+                    aria-hidden
+                    className="bg-ink-subtle mt-2 size-1 shrink-0 rounded-full"
+                  />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <Link
+              href={OSS_SECTION_PATH}
+              className="text-ink-muted hover:text-ink self-start text-sm underline decoration-current/30 underline-offset-4"
             >
-              <Share2 className="h-4 w-4" /> Share with friends
-            </Button>
+              Download the open-source version
+            </Link>
           </div>
-          <AnimatePresence>
-            {shareOpen && (
-              <ShareModal
-                open={shareOpen}
-                onClose={() => setShareOpen(false)}
-              />
-            )}
-          </AnimatePresence>
+        </div>
+      </section>
 
-          <DemoSwitcher />
-        </section>
-
-        {/* How it works */}
-        <motion.section
-          variants={VARIANTS_SECTION}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
-          transition={TRANSITION_SECTION}
-        >
-          <h2 className="mb-6 text-2xl font-bold">How it works</h2>
-          <h3 className="mb-4 text-xl font-medium">Shake. Drop. Done.</h3>
-
-          <p className="text-ink-muted mb-8">
-            Holdem runs quietly in your system tray. When you need to move
-            files, simply shake your mouse while dragging — a floating shelf
-            appears, ready to hold your files temporarily. Drag them out when
-            you&apos;re ready. See the{' '}
-            <Link href="/docs" className="underline">
-              docs
-            </Link>{' '}
-            for hotkeys and tips.
-          </p>
-
-          <h3 className="mb-4 text-xl font-medium">
-            Floating Shelf for Your Files
-          </h3>
-
-          <p className="text-ink-muted mb-8">
-            Keep your files within reach while switching between folders, apps,
-            or desktops. Holdem helps you multitask without losing track of what
-            you&apos;re moving.
-          </p>
-        </motion.section>
-
-        {/* Features */}
-        <motion.section
-          variants={VARIANTS_SECTION}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
-          transition={TRANSITION_SECTION}
-        >
-          <h2 className="mb-6 text-2xl font-bold">Features</h2>
-
-          <div className="grid gap-6 md:grid-cols-2">
-            <Feature
-              title="Floating Holding Area"
-              description="Instantly accessible, draggable shelf to drop and hold files."
-            />
-            <Feature
-              title="Drag and Drop Support"
-              description="Drag files or folders in and out of the shelf with ease."
-            />
-            <Feature
-              title="Drop Almost Anything"
-              description="Browser images and links, text snippets, email attachments, Outlook emails, chat images, and files from ZIP, 7-Zip or WinRAR."
-            />
-            <Feature
-              title="Multiple Shelves"
-              description="Keep a shelf per task as tabs. Reopen a closed shelf with Ctrl+Shift+T for up to a week."
-            />
-            <Feature
-              title="Preview and Item Actions"
-              description="Preview with Space, copy as files with Ctrl+C, copy to a folder, zip, pin, and undo."
-            />
-            <Feature
-              title="Image Resize and Convert"
-              description="Resize or convert to PNG or JPEG. The original is never changed."
-            />
-            <Feature
-              title="System Tray Integration"
-              description="Access Holdem with a right-click from your tray."
-            />
-            <Feature
-              title="Global Hotkey"
-              description="Bring up the shelf with a custom key combo."
-            />
-            <Feature
-              title="Auto-launch on Startup"
-              description="Always ready when you log in. Your shelves survive restarts and updates."
-            />
-          </div>
-        </motion.section>
-
-        {/* Two ways to get it */}
-        <motion.section
-          variants={VARIANTS_SECTION}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
-          transition={TRANSITION_SECTION}
-          className="mb-12"
-        >
-          <h2 className="mb-6 text-2xl font-bold">Two ways to get Holdem</h2>
-
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="border-hairline bg-surface-1 flex flex-col rounded-2xl border p-5">
-              <p className="font-medium">Microsoft Store · {STORE_PRICE}</p>
-              <p className="text-ink-muted mt-1 mb-4 flex-1 text-sm">
-                Try it free for {STORE_TRIAL_DAYS} days. Installs and updates
-                through the Store, works on every PC signed in to your Microsoft
-                account, and pays for new features.
+      <section className="mx-auto mt-28 max-w-2xl sm:mt-40">
+        <h2 className="text-center text-3xl font-light tracking-[-0.03em] sm:text-4xl">
+          Questions
+        </h2>
+        <div className="divide-hairline border-hairline mt-10 divide-y border-y">
+          {FAQS.map((f) => (
+            <details key={f.q} className="group py-1">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[15px] font-medium [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <ChevronDown
+                  aria-hidden
+                  className="text-ink-subtle size-4 shrink-0 transition-transform group-open:rotate-180"
+                />
+              </summary>
+              <p className="text-ink-muted pb-5 text-[15px] leading-relaxed">
+                {f.a}
               </p>
-              <StoreBadge height={40} />
-            </div>
-            <div className="border-hairline bg-surface-1 flex flex-col rounded-2xl border p-5">
-              <p className="font-medium">GitHub · Free</p>
-              <p className="text-ink-muted mt-1 mb-4 flex-1 text-sm">
-                The same app, MIT-licensed. Download the installer and it
-                updates itself. Nothing is locked and there are no timers.
-              </p>
-              <ButtonLink
-                variant="secondary"
-                size="md"
-                href={downloadUrl}
-                download
-                className="self-start"
-              >
-                <Download className="h-4 w-4" /> Download .exe
-              </ButtonLink>
-            </div>
-          </div>
-        </motion.section>
+            </details>
+          ))}
+        </div>
+        <p className="text-ink-subtle mt-6 text-center text-sm">
+          More in the{' '}
+          <Link href="/docs" className="hover:text-ink underline">
+            docs
+          </Link>{' '}
+          and the{' '}
+          <Link href="/changelog" className="hover:text-ink underline">
+            changelog
+          </Link>
+          .
+        </p>
+      </section>
 
-        {/* FAQ — crawlable, keyword-rich, powers FAQ schema */}
-        <motion.section
-          variants={VARIANTS_SECTION}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
-          transition={TRANSITION_SECTION}
-        >
-          <h2 className="mb-6 text-2xl font-bold">
-            Frequently asked questions
-          </h2>
-          <div className="space-y-4">
-            {FAQS.map((f) => (
-              <div
-                key={f.q}
-                className="border-hairline bg-surface-1 rounded-xl border p-4"
-              >
-                <h3 className="font-medium">{f.q}</h3>
-                <p className="text-ink-muted mt-1 text-sm">{f.a}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-6 flex flex-wrap gap-3 text-sm">
-            <Link
-              href="/pricing"
-              className="text-ink-muted hover:text-ink underline"
-            >
-              Pricing
-            </Link>
-            <Link
-              href="/changelog"
-              className="text-ink-muted hover:text-ink underline"
-            >
-              Changelog
-            </Link>
-            <Link
-              href="/docs"
-              className="text-ink-muted hover:text-ink underline"
-            >
-              Docs
-            </Link>
-            <Link
-              href="/vs/dropover"
-              className="text-ink-muted hover:text-ink underline"
-            >
-              Holdem vs Dropover
-            </Link>
-          </div>
-        </motion.section>
-      </main>
-    </MotionConfig>
+      <section className="mt-28 flex flex-col items-center text-center sm:mt-40">
+        <img
+          src="/holdem-icon.svg"
+          alt=""
+          width={64}
+          height={64}
+          loading="lazy"
+          className="drop-shadow-[0_10px_16px_rgb(68_80_191/0.25)]"
+        />
+        <h2 className="mt-6 text-4xl leading-[1.05] font-light tracking-[-0.04em] sm:text-6xl">
+          Hold &apos;em here.
+          <br />
+          <span className="text-ink-subtle">Drop &apos;em anywhere.</span>
+        </h2>
+        <GetHoldem className="mt-9" />
+      </section>
+    </main>
   )
 }

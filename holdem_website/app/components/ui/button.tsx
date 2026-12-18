@@ -4,15 +4,15 @@ import { cn } from '@/lib/utils'
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
-// Linear button spec: 8px corners, 14px/500 labels, no shadows.
-// Primary is lavender; secondary is a charcoal hairline button.
+// Pill buttons, 14px/500 labels. Primary is lavender; secondary is a white
+// hairline button on the grey canvas.
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-focus/50 disabled:pointer-events-none disabled:opacity-50'
+  'inline-flex items-center justify-center gap-2 rounded-full font-medium transition duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-focus/50 disabled:pointer-events-none disabled:opacity-50'
 
 const variants: Record<ButtonVariant, string> = {
   primary: 'bg-primary text-white hover:bg-primary-hover',
-  secondary: 'border border-hairline bg-surface-1 text-ink hover:bg-surface-2',
-  ghost: 'text-ink hover:bg-surface-1',
+  secondary: 'border border-hairline bg-white text-ink hover:bg-surface-1',
+  ghost: 'text-ink hover:bg-surface-2',
 }
 
 const sizes: Record<ButtonSize, string> = {

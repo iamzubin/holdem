@@ -1,17 +1,17 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { GITHUB_REPO } from '@/lib/constants'
+import { GITHUB_REPO, STORE_URL } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: 'Changelog — Holdem Release Notes',
+  title: 'Changelog: Holdem release notes',
   description:
-    'Holdem changelog and release notes. Current release v3.2.0. Full version history on GitHub Releases.',
+    'Holdem release notes for the Microsoft Store version and the open-source version on GitHub.',
   alternates: {
     canonical: 'https://holdem.iamzub.in/changelog',
   },
   openGraph: {
-    title: 'Changelog — Holdem Release Notes',
-    description: 'Holdem release notes. Full history on GitHub Releases.',
+    title: 'Changelog: Holdem release notes',
+    description: 'Holdem release notes for the Store and open-source versions.',
     url: 'https://holdem.iamzub.in/changelog',
     images: [
       {
@@ -36,7 +36,16 @@ export default function ChangelogPage() {
       </p>
       <h1 className="mb-3 text-3xl font-bold md:text-4xl">Release notes</h1>
       <p className="text-ink-muted">
-        The source of truth for every Holdem release is{' '}
+        From 1.0.0, Holdem ships from the{' '}
+        <a
+          href={STORE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline"
+        >
+          Microsoft Store
+        </a>{' '}
+        and its version numbers start again at 1. Earlier releases came from{' '}
         <a
           href={`${GITHUB_REPO}/releases`}
           target="_blank"
@@ -45,15 +54,34 @@ export default function ChangelogPage() {
         >
           GitHub Releases
         </a>
-        , where each version ships with full notes and the Windows installer.
+        . The free open-source version on GitHub has fewer features.
       </p>
 
       <div className="mt-8 space-y-4">
         <div className="border-hairline bg-surface-1 rounded-xl border p-5">
           <div className="flex items-baseline justify-between gap-3">
+            <h2 className="text-xl font-bold">1.0.0</h2>
+            <span className="bg-lavender text-ink shrink-0 rounded-full px-3 py-1 text-xs font-medium">
+              Microsoft Store
+            </span>
+          </div>
+          <p className="text-ink-subtle mt-1 text-sm">17 November 2026</p>
+          <p className="text-ink-muted mt-2">
+            Edge peek: when you start dragging a file, the shelf leans in, half
+            hidden, from the screen edge nearest the pointer. Drag onto it to
+            bring it out and drop. Drag elsewhere and it slides away; return to
+            its spot to call it back. On by default; turn it off in Settings
+            &gt; Edge peek. Also a new app icon. If the GitHub copy is also
+            installed, the Store version closes it when it starts. Opening the
+            shelf by holding a drag against a screen edge is gone; use edge
+            peek, shake or the hotkey.
+          </p>
+        </div>
+        <div className="border-hairline bg-surface-1 rounded-xl border p-5">
+          <div className="flex items-baseline justify-between gap-3">
             <h2 className="text-xl font-bold">v3.2.0</h2>
             <span className="bg-success/15 text-success shrink-0 rounded-full px-3 py-1 text-xs font-medium">
-              Latest
+              Open source
             </span>
           </div>
           <p className="text-ink-subtle mt-1 text-sm">
@@ -65,8 +93,8 @@ export default function ChangelogPage() {
             and convert, copy to a folder or ZIP, and pasting with Ctrl+V. Drops
             that can&apos;t be added now say why. Dragging out starts when you
             move, as in Explorer, and the item list closes when you switch apps
-            instead of on a timer. Optional: open the shelf at a screen edge,
-            and translucent windows on Windows 11.
+            instead of on a timer. Also an optional screen-edge trigger and
+            translucent windows on Windows 11.
           </p>
           <a
             href={`${GITHUB_REPO}/releases/tag/3.2.0`}
@@ -147,11 +175,6 @@ export default function ChangelogPage() {
           </a>
         </div>
       </div>
-
-      <h2 className="mt-10 mb-4 text-2xl font-bold">On the roadmap</h2>
-      <ul className="text-ink-muted list-disc space-y-2 pl-6">
-        <li>Custom opacity controls</li>
-      </ul>
 
       <hr className="my-10" />
       <p className="text-ink-subtle text-sm">
