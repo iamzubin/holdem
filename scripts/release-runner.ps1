@@ -36,11 +36,13 @@ if ($Publish -and $Ref -ne 'master') { throw 'Only master can be published. Leav
 
 # The runner takes the first queued job with its labels. Only the release
 # workflow asks for them, but a pull request could add a workflow that does, so
-# start only when nothing else is waiting.
-$queued = Invoke-Gh run list -R $repo --status queued --json 'url,workflowName' | ConvertFrom-Json
-if ($queued) {
-  $queued | ForEach-Object { Write-Output "Queued: $($_.workflowName) $($_.url)" }
-  throw 'Other workflow runs are queued. Start the release once they have started or been cancelled.'
+# start only when no other job is waiting for this runner.
+$waiting = (Invoke-Gh run list -R $repo --status queued --json 'databaseId' | ConvertFrom-Json) | ForEach-Object {
+  Invoke-Gh api "repos/$repo/actions/runs/$($_.databaseId)/jobs" --jq '.jobs[] | select(.status == \"queued\" and (.labels | index(\"holdem-release\"))) | .html_url'
+}
+if ($waiting) {
+  $waiting | ForEach-Object { Write-Output "Waiting for a holdem-release runner: $_" }
+  throw 'Other jobs are waiting for this runner. Check them and cancel them before releasing.'
 }
 
 # Install or update the runner. GitHub stops giving jobs to old runner versions.
@@ -70,8 +72,9 @@ try {
   $run = $null
   for ($try = 0; -not $run -and $try -lt 15; $try++) {
     Start-Sleep 2
-    $run = Invoke-Gh run list -R $repo --workflow release.yml --event workflow_dispatch -L 5 --json 'databaseId,url,createdAt' |
-      ConvertFrom-Json | Where-Object { ([datetime]$_.createdAt).ToUniversalTime() -ge $started.AddSeconds(-5) } | Select-Object -First 1
+    # Parentheses make Windows PowerShell pass on the array's items, not the array.
+    $run = (Invoke-Gh run list -R $repo --workflow release.yml --event workflow_dispatch -L 5 --json 'databaseId,url,createdAt' |
+      ConvertFrom-Json) | Where-Object { ([datetime]$_.createdAt).ToUniversalTime() -ge $started.AddSeconds(-5) } | Select-Object -First 1
   }
   if (-not $run) { throw 'Started the workflow but could not find its run' }
   Write-Output "$(if ($Publish) { 'Release' } else { 'Dry run' }) of $Ref`: $($run.url)"
