@@ -1,0 +1,142 @@
+name: release
+
+# Builds, signs and publishes the Holdem release whose version is in
+# app/src-tauri/tauri.conf.json, from master. Start it with
+# scripts/release-runner.ps1 on Zubin's PC: the script starts a one-job runner
+# there and then starts this workflow. Without -Publish it is a dry run that
+# builds and checks the signature but publishes nothing. Nothing else runs on that runner, and it
+# unregisters itself after this job, so no runner waits on the PC between
+# releases. That matters because this repo is public: a workflow in a stranger's
+# pull request could otherwise target the runner.
+#
+# Repo secrets: TAURI_SIGNING_PRIVATE_KEY and TAURI_SIGNING_PRIVATE_KEY_PASSWORD
+# sign the updater files, and POSTHOG_KEY turns on analytics in the build (the
+# app reads it at compile time). The job checks the installer's signature
+# against the public key in tauri.conf.json before it publishes anything.
+#
+# Afterwards, copy the release's update.json to holdem_website/public/ in a pull
+# request. Installed copies check that file first, so they see the update once
+# it is merged and the site deploys.
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the release. Off builds and checks the signature only.
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # A dry run may build any branch; only master is published.
+    if: github.ref == 'refs/heads/master' || !inputs.publish
+    runs-on: [self-hosted, Windows, X64, holdem-release]
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: powershell
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Outside the checkout, so checkout's clean doesn't delete it and the next
+      # release builds incrementally.
+      - name: Keep Cargo's build folder between releases
+        run: |
+          "CARGO_TARGET_DIR=$(Join-Path (Split-Path $env:RUNNER_TEMP) 'holdem-target')" | Out-File $env:GITHUB_ENV -Append -Encoding ascii
+
+      - name: Version is new and has changelog notes
+        id: version
+        run: |
+          $version = (Get-Content app/src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          $npm = (Get-Content app/package.json -Raw | ConvertFrom-Json).version
+          $cargo = (Select-String -Path app/src-tauri/Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          if ($npm -ne $version -or $cargo -ne $version) {
+            Write-Output "::error::Versions differ: tauri.conf.json $version, package.json $npm, Cargo.toml $cargo"
+            exit 1
+          }
+          git ls-remote --exit-code --tags origin "refs/tags/$version" | Out-Null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Output "::error::Tag $version already exists. Bump the version before releasing."
+            exit 1
+          }
+          $changelog = Get-Content CHANGELOG.md -Raw -Encoding UTF8
+          $match = [regex]::Match($changelog, "(?ms)^## \[$([regex]::Escape($version))\][^\n]*\n(.*?)(?=^## \[|\z)")
+          if (-not $match.Success -or -not $match.Groups[1].Value.Trim()) {
+            Write-Output "::error::CHANGELOG.md has no ## [$version] section"
+            exit 1
+          }
+          $notes = "Release notes for Holdem ${version}:`n`n" + $match.Groups[1].Value.Trim() + "`n"
+          [IO.File]::WriteAllText("$env:RUNNER_TEMP\notes.md", $notes, (New-Object Text.UTF8Encoding $false))
+          "version=$version" | Out-File $env:GITHUB_OUTPUT -Append -Encoding ascii
+          Write-Output "Releasing $version from $env:GITHUB_SHA"
+          # git ls-remote left exit code 2 (no such tag), which would fail the step.
+          exit 0
+
+      - name: Signing secrets are set
+        env:
+          HAS_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' }}
+          HAS_POSTHOG: ${{ secrets.POSTHOG_KEY != '' }}
+        run: |
+          if ($env:HAS_KEY -ne 'true') { Write-Output "::error::Set the TAURI_SIGNING_PRIVATE_KEY repo secret"; exit 1 }
+          if ($env:HAS_POSTHOG -ne 'true') { Write-Output "::error::Set the POSTHOG_KEY repo secret, or the release ships with analytics off"; exit 1 }
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: npm ci
+        working-directory: app
+        run: |
+          npm ci
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Build and sign
+        working-directory: app
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          POSTHOG_KEY: ${{ secrets.POSTHOG_KEY }}
+        run: |
+          rustc -V
+          npm run tauri build
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Check the signature and write the updater files
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $out = "$env:RUNNER_TEMP\release"
+          New-Item -ItemType Directory -Force $out | Out-Null
+          $setup = "holdem_${env:VERSION}_x64-setup.exe"
+          Copy-Item "$env:CARGO_TARGET_DIR\release\bundle\nsis\$setup" $out
+          Copy-Item "$env:CARGO_TARGET_DIR\release\bundle\nsis\$setup.sig" $out
+          Copy-Item "$env:CARGO_TARGET_DIR\release\holdem.exe" $out
+          node scripts/verify-updater-signature.mjs "$out\$setup" "$out\$setup.sig"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          # The same manifest under both names, in the format of earlier releases.
+          $env:OUT = $out
+          $env:SIGNATURE = (Get-Content "$out\$setup.sig" -Raw).Trim()
+          $env:URL = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$env:VERSION/$setup"
+          node -e "const e = process.env; const m = { version: e.VERSION, notes: 'Release notes for Holdem ' + e.VERSION, pub_date: new Date().toISOString(), platforms: { 'windows-x86_64': { signature: e.SIGNATURE, url: e.URL } } }; for (const n of ['latest.json', 'update.json']) require('fs').writeFileSync(e.OUT + '/' + n, JSON.stringify(m, null, 2) + '\n')"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Get-Content "$out\update.json"
+
+      - name: Publish the release
+        if: inputs.publish
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $out = "$env:RUNNER_TEMP\release"
+          gh release create $env:VERSION --target $env:GITHUB_SHA --title "Holdem $env:VERSION" `
+            --notes-file "$env:RUNNER_TEMP\notes.md" `
+            "$out\holdem_${env:VERSION}_x64-setup.exe" "$out\holdem.exe" "$out\latest.json" "$out\update.json"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }

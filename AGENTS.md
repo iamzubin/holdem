@@ -51,6 +51,17 @@ holdem_website/{app,components,hooks}
 
 Since 2026-11-16 this open-source version gets bug fixes only. New features go to the Microsoft Store version, which is built from the private repo `iamzubin/holdem-pro` and sells for $4.99 (https://apps.microsoft.com/detail/9NPKBTJ0SZ05). Don't add features here unless the user asks for that change in this repo. Store links carry a `cid` parameter (`?cid=github`, `?cid=website`, `?cid=app`) so Partner Center shows where each click came from.
 
+## Releasing
+
+Releases build on Zubin's PC through GitHub Actions (`.github/workflows/release.yml`); CI on pull requests stays on GitHub's runners.
+
+1. Bump the version in `app/package.json`, `app/package-lock.json`, `app/src-tauri/tauri.conf.json`, `app/src-tauri/Cargo.toml` and `Cargo.lock`, and move `## [Unreleased]` in `CHANGELOG.md` to `## [x.y.z] - date`. Merge that to `master`.
+2. On the PC, run `powershell -ExecutionPolicy Bypass -File scripts/release-runner.ps1` for a dry run. It starts a one-job runner, builds `master`, and checks the installer's signature against the public key in `tauri.conf.json`. It publishes nothing.
+3. Run it again with `-Publish`. That tags `x.y.z` (no `v`) and creates the release "Holdem x.y.z" with the changelog section as notes, the installer, `holdem.exe`, `latest.json` and `update.json`.
+4. Copy the release's `update.json` to `holdem_website/public/update.json` and update the download links (README, `holdem_website/lib/constants.ts`, `public/llms.txt`) in a pull request. Installed copies check the website's `update.json` first, so they see the update once that merges and the site deploys.
+
+The workflow uses the repo secrets `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` and `POSTHOG_KEY` (the app reads it at compile time; without it analytics stays off). Don't add a runner that stays online: the repo is public, and a pull request can add a workflow that targets it.
+
 ## Keep docs current
 
 Before a task hands back, it updates the docs its change affects, in the same branch or PR as the code:
