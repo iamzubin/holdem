@@ -1,4 +1,5 @@
 import { NumberField, SectionTitle, SettingRow } from '@/components/settings-section';
+import { StoreBanner } from '@/components/store-banner';
 import { useTheme } from '@/components/theme-provider';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -316,6 +317,7 @@ export default function SettingsPage() {
 
       <main className="flex-1 overflow-y-auto px-5 py-5">
         <div className="mx-auto max-w-xl space-y-6">
+          <StoreBanner />
           <section className="space-y-3">
             <SectionTitle
               icon={<Monitor />}

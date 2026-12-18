@@ -402,5 +402,12 @@
       "alreadyOnShelf": "“{{name}}” is already on this shelf."
     },
     "addedAnd": "Added {{count}} · {{text}}"
+  },
+  "storeBanner": {
+    "title": "This version gets bug fixes only",
+    "body": "New features now come only to the Microsoft Store version of Holdem, a one-time purchase that funds its development.",
+    "open": "Open in Microsoft Store",
+    "openFailed": "Windows couldn't open the Microsoft Store.",
+    "dismiss": "Hide this notice"
   }
 }

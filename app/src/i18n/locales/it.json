@@ -402,5 +402,12 @@
       "alreadyOnShelf": "“{{name}}” è già su questa mensola."
     },
     "addedAnd": "Aggiunti: {{count}} · {{text}}"
+  },
+  "storeBanner": {
+    "title": "Questa versione riceve solo correzioni di bug",
+    "body": "Le nuove funzionalità ora arrivano solo nella versione di Holdem su Microsoft Store, un acquisto una tantum che ne finanzia lo sviluppo.",
+    "open": "Apri in Microsoft Store",
+    "openFailed": "Windows non è riuscito ad aprire Microsoft Store.",
+    "dismiss": "Nascondi questo avviso"
   }
 }

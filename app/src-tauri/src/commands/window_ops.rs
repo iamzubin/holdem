@@ -540,6 +540,27 @@ pub fn open_consent_window(app: AppHandle) -> Result<(), String> {
     Ok(())
 }
 
+/// Holdem's Microsoft Store listing. The web page offers to open the Store
+/// app, and still works where policy blocks the `ms-windows-store:` link.
+/// `cid` tags clicks from the app in Partner Center's acquisition reports.
+const STORE_URL: &str = "https://apps.microsoft.com/detail/9NPKBTJ0SZ05?cid=app";
+
+/// Opens Holdem's Microsoft Store listing in the browser. Async so the shell
+/// call, which can take a second while the browser starts, runs off the main
+/// thread.
+#[tauri::command]
+pub async fn open_store_listing() -> Result<(), String> {
+    crate::utils::shell_open(&windows::core::HSTRING::from(STORE_URL))
+        .map_err(|code| format!("Windows couldn't open the Microsoft Store (code {})", code))
+}
+
+/// True in the Microsoft Store build, which must not show the GitHub build's
+/// "bug fixes only" notice.
+#[tauri::command]
+pub fn is_store_build() -> bool {
+    crate::package::is_packaged()
+}
+
 #[tauri::command]
 pub fn mark_drop_received(drag_state: State<'_, Arc<DragState>>) -> Result<(), String> {
     drag_state.successful_drop.store(true, Ordering::Relaxed);

@@ -374,5 +374,12 @@
       "alreadyOnShelf": "“{{name}}”已在此暂存架上。"
     },
     "addedAnd": "已添加 {{count}} 项 · {{text}}"
+  },
+  "storeBanner": {
+    "title": "此版本今后仅提供错误修复",
+    "body": "新功能今后仅在 Microsoft Store 版 Holdem 中推出。该版本一次性购买，收入用于支持开发。",
+    "open": "在 Microsoft Store 中打开",
+    "openFailed": "Windows 无法打开 Microsoft Store。",
+    "dismiss": "隐藏此通知"
   }
 }

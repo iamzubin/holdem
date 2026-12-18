@@ -13,6 +13,10 @@ release — do not hand-edit it.
 - A "What's new" window on the first start after updating from 3.2.0 or
   earlier: what changed, where to find it, and links to support Holdem,
   request a feature or report a problem. New installs don't see it.
+- The open-source version's Settings window shows a notice that this
+  version now gets bug fixes only and that new features ship in the
+  Microsoft Store version, with a button that opens the Store listing. Close
+  it with its X and it stays hidden. The Store version never shows it.
 - Website: new pages for search. "A drag and drop shelf for Windows"
   (`/drag-and-drop-shelf-windows`), Holdem vs Tokri (`/vs/tokri`), and three
   guides under `/guides`: moving files between windows, collecting files from

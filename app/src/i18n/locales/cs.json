@@ -462,5 +462,12 @@
       "alreadyOnShelf": "„{{name}}“ už na této poličce je."
     },
     "addedAnd": "Přidáno: {{count}} · {{text}}"
+  },
+  "storeBanner": {
+    "title": "Tato verze dostává jen opravy chyb",
+    "body": "Nové funkce teď dostává jen verze Holdemu z Microsoft Storu. Platí se za ni jednou a financuje další vývoj.",
+    "open": "Otevřít v Microsoft Storu",
+    "openFailed": "Windows nedokázal otevřít Microsoft Store.",
+    "dismiss": "Skrýt toto upozornění"
   }
 }

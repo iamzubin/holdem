@@ -402,5 +402,12 @@
       "alreadyOnShelf": "“{{name}}” zaten bu rafta."
     },
     "addedAnd": "{{count}} eklendi · {{text}}"
+  },
+  "storeBanner": {
+    "title": "Bu sürüm yalnızca hata düzeltmeleri alıyor",
+    "body": "Yeni özellikler artık yalnızca Holdem'in Microsoft Store sürümüne geliyor. Tek seferlik satın alma, geliştirmeyi finanse ediyor.",
+    "open": "Microsoft Store'da aç",
+    "openFailed": "Windows, Microsoft Store'u açamadı.",
+    "dismiss": "Bu bildirimi gizle"
   }
 }
