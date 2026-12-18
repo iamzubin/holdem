@@ -85,13 +85,26 @@
       "dragToCopy": "파일을 밖으로 드래그하여 복사",
       "shiftToMove": "놓을 때 Shift를 누른 채로 있으면 파일을 이동합니다"
     },
+    "shelf": {
+      "title": "선반",
+      "description": "선반이 숨겨지는 시점과 항목을 밖으로 드래그할 때의 동작",
+      "hideWhenIdle": "사용하지 않을 때 선반 숨기기",
+      "hideWhenIdleDesc": "어떻게 열었든, 항목이 있어도 숨깁니다. 항목은 다음에도 그대로 있습니다. 끄면 흔들어서 연 빈 선반만 숨겨집니다.",
+      "dragOut": "항목을 밖으로 드래그할 때",
+      "copy": "복사",
+      "move": "이동",
+      "explorer": "파일 탐색기처럼",
+      "copyHint": "원본은 그대로 남습니다. 이동하려면 놓을 때 Shift를 누르고 있으세요.",
+      "moveHint": "원본이 이동되고 선반에서 사라집니다. 복사하려면 놓을 때 Ctrl을 누르고 있으세요.",
+      "explorerHint": "파일 탐색기처럼 같은 드라이브 안에서는 이동하고 다른 드라이브로는 복사합니다. Shift는 이동, Ctrl은 복사입니다.",
+      "closeDelay": "사용하지 않는 선반 숨김 시간(초)"
+    },
     "mouse": {
       "title": "흔들어서 열기",
       "description": "드래그 중 흔들기를 인식하는 방법",
       "requiredShakes": "필요한 흔들기 횟수",
       "shakeThreshold": "흔들기 거리(픽셀)",
       "timeLimit": "흔들기 제한 시간(초)",
-      "closeDelay": "사용하지 않는 선반 숨김 시간(초)",
       "addPlaceholder": "프로세스 이름 추가...",
       "add": "추가",
       "removeApp": "{{app}} 제거",

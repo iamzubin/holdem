@@ -92,13 +92,26 @@
       "dragToCopy": "Arraste ficheiros para fora para os copiar",
       "shiftToMove": "Segure Shift enquanto solta para mover arquivos"
     },
+    "shelf": {
+      "title": "Prateleira",
+      "description": "Quando se oculta e o que acontece ao arrastar itens para fora",
+      "hideWhenIdle": "Ocultar a prateleira quando não está a ser utilizada",
+      "hideWhenIdleDesc": "Independentemente de como foi aberta, mesmo com itens. Os itens continuam lá na próxima vez. Quando desativado, só se oculta uma prateleira vazia aberta ao abanar.",
+      "dragOut": "Ao arrastar itens para fora",
+      "copy": "Copiar",
+      "move": "Mover",
+      "explorer": "Como o Explorador",
+      "copyHint": "O original fica onde está. Mantenha Shift premido ao largar para o mover.",
+      "moveHint": "O original é movido e sai da prateleira. Mantenha Ctrl premido ao largar para o copiar.",
+      "explorerHint": "Move dentro da mesma unidade e copia para outra unidade, como o Explorador de Ficheiros. Shift move, Ctrl copia.",
+      "closeDelay": "Ocultar prateleira não utilizada após (segundos)"
+    },
     "mouse": {
       "title": "Abanar para abrir",
       "description": "Como é reconhecido um abanão ao arrastar",
       "requiredShakes": "Abanões necessários",
       "shakeThreshold": "Distância da agitação (px)",
       "timeLimit": "Agitar no espaço de (segundos)",
-      "closeDelay": "Ocultar prateleira não utilizada após (segundos)",
       "addPlaceholder": "Adicionar nome do processo...",
       "add": "Adicionar",
       "removeApp": "Remover {{app}}",

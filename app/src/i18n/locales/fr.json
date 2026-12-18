@@ -92,13 +92,26 @@
       "dragToCopy": "Faites glisser les fichiers vers l'extérieur pour les copier",
       "shiftToMove": "Maintenez la touche Maj enfoncée pour déplacer les fichiers"
     },
+    "shelf": {
+      "title": "Étagère",
+      "description": "Quand elle se masque et ce que fait le glisser d'éléments vers l'extérieur",
+      "hideWhenIdle": "Masquer l'étagère quand elle ne sert pas",
+      "hideWhenIdleDesc": "Quelle que soit la façon dont elle a été ouverte, même avec des éléments dessus. Les éléments y seront encore la prochaine fois. Désactivé, seule une étagère vide ouverte en secouant se masque.",
+      "dragOut": "En faisant glisser des éléments vers l'extérieur",
+      "copy": "Copier",
+      "move": "Déplacer",
+      "explorer": "Comme l'Explorateur",
+      "copyHint": "L'original reste à sa place. Maintenez Maj en déposant pour le déplacer.",
+      "moveHint": "L'original est déplacé et quitte l'étagère. Maintenez Ctrl en déposant pour le copier.",
+      "explorerHint": "Déplace sur un même lecteur et copie vers un autre lecteur, comme l'Explorateur de fichiers. Maj déplace, Ctrl copie.",
+      "closeDelay": "Masquer l'étagère inutilisée après (secondes)"
+    },
     "mouse": {
       "title": "Secouer pour ouvrir",
       "description": "Comment une secousse pendant un glissement est détectée",
       "requiredShakes": "Secousses requises",
       "shakeThreshold": "Distance de secousse (px)",
       "timeLimit": "Secouer en moins de (secondes)",
-      "closeDelay": "Masquer l'étagère inutilisée après (secondes)",
       "addPlaceholder": "Ajouter un nom de processus...",
       "add": "Ajouter",
       "removeApp": "Supprimer {{app}}",

@@ -92,13 +92,26 @@
       "dragToCopy": "Træk filer ud for at kopiere dem",
       "shiftToMove": "Hold Shift nede mens du slipper for at flytte filer"
     },
+    "shelf": {
+      "title": "Hylde",
+      "description": "Hvornår den skjules, og hvad det gør at trække elementer ud",
+      "hideWhenIdle": "Skjul hylden, når den ikke bruges",
+      "hideWhenIdleDesc": "Uanset hvordan den blev åbnet, også med elementer på. Elementerne er der stadig næste gang. Når det er slået fra, skjules kun en tom hylde, der blev åbnet ved at ryste.",
+      "dragOut": "Når elementer trækkes ud",
+      "copy": "Kopiér",
+      "move": "Flyt",
+      "explorer": "Som Stifinder",
+      "copyHint": "Originalen bliver, hvor den er. Hold Shift nede, mens du slipper, for at flytte den.",
+      "moveHint": "Originalen flyttes og forlader hylden. Hold Ctrl nede, mens du slipper, for at kopiere den.",
+      "explorerHint": "Flytter inden for samme drev og kopierer til et andet drev, som Stifinder gør. Shift flytter, Ctrl kopierer.",
+      "closeDelay": "Skjul ubrugt hylde efter (sekunder)"
+    },
     "mouse": {
       "title": "Ryst for at åbne",
       "description": "Sådan genkendes en rystelse, mens du trækker",
       "requiredShakes": "Påkrævede rystelser",
       "shakeThreshold": "Rysteafstand (px)",
       "timeLimit": "Ryst inden for (sekunder)",
-      "closeDelay": "Skjul ubrugt hylde efter (sekunder)",
       "addPlaceholder": "Tilføj procesnavn...",
       "add": "Tilføj",
       "removeApp": "Fjern {{app}}",

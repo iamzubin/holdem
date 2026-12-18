@@ -92,13 +92,26 @@
       "dragToCopy": "Sleep bestanden naar buiten om ze te kopiëren",
       "shiftToMove": "Houd Shift ingedrukt tijdens dropping om bestanden te verplaatsen"
     },
+    "shelf": {
+      "title": "Plank",
+      "description": "Wanneer de plank verdwijnt en wat het naar buiten slepen van items doet",
+      "hideWhenIdle": "Plank verbergen als hij niet wordt gebruikt",
+      "hideWhenIdleDesc": "Hoe hij ook is geopend, ook met items erop. De items staan er de volgende keer nog. Als dit uit staat, verdwijnt alleen een lege plank die door schudden is geopend.",
+      "dragOut": "Bij het naar buiten slepen van items",
+      "copy": "Kopiëren",
+      "move": "Verplaatsen",
+      "explorer": "Zoals Verkenner",
+      "copyHint": "Het origineel blijft waar het is. Houd Shift ingedrukt bij het neerzetten om het te verplaatsen.",
+      "moveHint": "Het origineel wordt verplaatst en verdwijnt van de plank. Houd Ctrl ingedrukt bij het neerzetten om het te kopiëren.",
+      "explorerHint": "Verplaatst binnen hetzelfde station en kopieert naar een ander station, zoals Verkenner. Shift verplaatst, Ctrl kopieert.",
+      "closeDelay": "Ongebruikte plank verbergen na (seconden)"
+    },
     "mouse": {
       "title": "Schudden om te openen",
       "description": "Hoe schudden tijdens het slepen wordt herkend",
       "requiredShakes": "Vereist aantal keer schudden",
       "shakeThreshold": "Schudafstand (px)",
       "timeLimit": "Schudden binnen (seconden)",
-      "closeDelay": "Ongebruikte plank verbergen na (seconden)",
       "addPlaceholder": "Voeg procesnaam toe...",
       "add": "Toevoegen",
       "removeApp": "{{app}} verwijderen",

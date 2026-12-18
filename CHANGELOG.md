@@ -17,6 +17,13 @@ release — do not hand-edit it.
   version now gets bug fixes only and that new features ship in the
   Microsoft Store version, with a button that opens the Store listing. Close
   it with its X and it stays hidden. The Store version never shows it.
+- "Hide the shelf when not in use", in a new Shelf section of Settings. The
+  shelf hides after the set time however it was opened, even with items on
+  it, and the items are still there the next time it opens. Off by default:
+  then only an empty shelf opened by shaking hides by itself.
+- "When dragging items out", also under Shelf: Copy (the default, as
+  before), Move, or Like Explorer (moves within a drive, copies to another
+  drive). Shift still moves and Ctrl still copies whatever the setting.
 - Website: new pages for search. "A drag and drop shelf for Windows"
   (`/drag-and-drop-shelf-windows`), Holdem vs Tokri (`/vs/tokri`), and three
   guides under `/guides`: moving files between windows, collecting files from
@@ -30,6 +37,8 @@ release — do not hand-edit it.
 
 ### Changed
 
+- "Hide unused shelf after" moved from Shake to open to the Shelf section,
+  and goes up to 10 minutes instead of 30 seconds.
 - Website: redesigned to send visitors to the Microsoft Store version. Every
   page leads with the official Store badge, and the open-source version is a
   quieter link labeled as getting bug fixes only. The home page has a light
@@ -50,6 +59,10 @@ release — do not hand-edit it.
 
 ### Fixed
 
+- Items whose file or folder was deleted or moved away now leave the shelf
+  each time the shelf or its item list opens, not only when Holdem starts.
+- Starting with Windows no longer flashes an empty window on screen before
+  Holdem goes to the tray.
 - Website: pages now use the Inter font. They had fallen back to the system
   font because the font variable was set on `<body>` instead of `<html>`.
 

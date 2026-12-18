@@ -92,13 +92,26 @@
       "dragToCopy": "Drag files out to copy them",
       "shiftToMove": "Hold Shift while dropping to move files"
     },
+    "shelf": {
+      "title": "Shelf",
+      "description": "When it hides and what dragging items out does",
+      "hideWhenIdle": "Hide the shelf when not in use",
+      "hideWhenIdleDesc": "However it was opened, even with items on it. The items are still there next time. When off, only an empty shelf opened by shaking hides.",
+      "dragOut": "When dragging items out",
+      "copy": "Copy",
+      "move": "Move",
+      "explorer": "Like Explorer",
+      "copyHint": "The original stays where it is. Hold Shift while dropping to move it.",
+      "moveHint": "The original moves and leaves the shelf. Hold Ctrl while dropping to copy it.",
+      "explorerHint": "Moves within a drive and copies to another drive, as File Explorer does. Shift moves, Ctrl copies.",
+      "closeDelay": "Hide unused shelf after (seconds)"
+    },
     "mouse": {
       "title": "Shake to open",
       "description": "How a shake while dragging is recognized",
       "requiredShakes": "Required shakes",
       "shakeThreshold": "Shake distance (px)",
       "timeLimit": "Shake within (seconds)",
-      "closeDelay": "Hide unused shelf after (seconds)",
       "addPlaceholder": "Add process name...",
       "add": "Add",
       "removeApp": "Remove {{app}}",

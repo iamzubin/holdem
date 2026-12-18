@@ -92,13 +92,26 @@
       "dragToCopy": "Dra filer ut for å kopiere dem",
       "shiftToMove": "Hold Shift mens du dropper for å flytte filer"
     },
+    "shelf": {
+      "title": "Hylle",
+      "description": "Når den skjules, og hva det gjør å dra elementer ut",
+      "hideWhenIdle": "Skjul hyllen når den ikke er i bruk",
+      "hideWhenIdleDesc": "Uansett hvordan den ble åpnet, også med elementer på. Elementene er der fortsatt neste gang. Når dette er av, skjules bare en tom hylle som ble åpnet ved å riste.",
+      "dragOut": "Når elementer dras ut",
+      "copy": "Kopier",
+      "move": "Flytt",
+      "explorer": "Som Filutforsker",
+      "copyHint": "Originalen blir der den er. Hold Shift mens du slipper for å flytte den.",
+      "moveHint": "Originalen flyttes og forsvinner fra hyllen. Hold Ctrl mens du slipper for å kopiere den.",
+      "explorerHint": "Flytter innenfor samme stasjon og kopierer til en annen stasjon, slik Filutforsker gjør. Shift flytter, Ctrl kopierer.",
+      "closeDelay": "Skjul ubrukt hylle etter (sekunder)"
+    },
     "mouse": {
       "title": "Rist for å åpne",
       "description": "Slik gjenkjennes risting mens du drar",
       "requiredShakes": "Nødvendige ristinger",
       "shakeThreshold": "Risteavstand (px)",
       "timeLimit": "Rist innen (sekunder)",
-      "closeDelay": "Skjul ubrukt hylle etter (sekunder)",
       "addPlaceholder": "Legg til prosessnavn...",
       "add": "Legg til",
       "removeApp": "Fjern {{app}}",

@@ -1,4 +1,6 @@
+use crate::config::{AppConfig, DragOut};
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tauri::{AppHandle, Manager};
 use tracing::{error, info, warn};
@@ -44,7 +46,7 @@ fn on_drop_close_popup(app: &AppHandle, result: drag::DragResult) {
 /// take them back in (see drop_target.rs).
 pub static OUTGOING_DRAG: AtomicBool = AtomicBool::new(false);
 
-/// After a drop, check the shelf again: a Shift-drop moved the files away,
+/// After a drop, check the shelf again: a move took the files away,
 /// and those entries must leave the shelf. Explorer finishes a move on its
 /// own thread after the drop, so look twice.
 fn refresh_after_drop(app: &AppHandle) {
@@ -59,6 +61,18 @@ fn refresh_after_drop(app: &AppHandle) {
             }
         }
     });
+}
+
+/// The drop the user chose in Settings ("When dragging items out"). Either
+/// way the modifier keys still work: Shift moves, Ctrl copies.
+fn preferred_drop(app: &AppHandle) -> drag::Preferred {
+    let config = app.state::<Arc<Mutex<AppConfig>>>();
+    let drag_out = config.lock().map(|c| c.drag_out).unwrap_or_default();
+    match drag_out {
+        DragOut::Copy => drag::Preferred::Copy,
+        DragOut::Move => drag::Preferred::Move,
+        DragOut::Explorer => drag::Preferred::Target,
+    }
 }
 
 fn launch_drag(
@@ -105,6 +119,7 @@ fn launch_drag(
         drag::Options {
             skip_animatation_on_cancel_or_failure: true,
             mode: drag::DragMode::CopyOrMove,
+            preferred: preferred_drop(app),
         },
     ) {
         Ok(_) => {

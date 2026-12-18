@@ -85,13 +85,26 @@
       "dragToCopy": "將檔案拖曳出去即可複製",
       "shiftToMove": "拖放時按住 Shift 即可移動檔案"
     },
+    "shelf": {
+      "title": "暫存架",
+      "description": "暫存架何時隱藏，以及將項目拖曳出去時執行的動作",
+      "hideWhenIdle": "不使用時隱藏暫存架",
+      "hideWhenIdleDesc": "無論以何種方式開啟，即使上面有項目也會隱藏。項目下次仍會在上面。關閉時，只有以晃動開啟的空暫存架會隱藏。",
+      "dragOut": "將項目拖曳出去時",
+      "copy": "複製",
+      "move": "移動",
+      "explorer": "與檔案總管相同",
+      "copyHint": "原始檔案會留在原處。放開時按住 Shift 即可移動。",
+      "moveHint": "原始檔案會被移動並離開暫存架。放開時按住 Ctrl 即可複製。",
+      "explorerHint": "與檔案總管相同，在同一磁碟機內移動，到其他磁碟機則複製。Shift 移動，Ctrl 複製。",
+      "closeDelay": "未使用時隱藏暫存架的延遲（秒）"
+    },
     "mouse": {
       "title": "晃動開啟",
       "description": "拖曳時如何辨識晃動",
       "requiredShakes": "所需晃動次數",
       "shakeThreshold": "晃動距離（像素）",
       "timeLimit": "晃動時限（秒）",
-      "closeDelay": "未使用時隱藏暫存架的延遲（秒）",
       "addPlaceholder": "新增處理程序名稱...",
       "add": "新增",
       "removeApp": "移除 {{app}}",

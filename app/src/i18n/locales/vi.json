@@ -85,13 +85,26 @@
       "dragToCopy": "Kéo tệp ra ngoài để sao chép",
       "shiftToMove": "Giữ Shift khi thả để di chuyển tệp"
     },
+    "shelf": {
+      "title": "Kệ",
+      "description": "Khi nào kệ ẩn đi và kéo mục ra ngoài sẽ làm gì",
+      "hideWhenIdle": "Ẩn kệ khi không dùng",
+      "hideWhenIdleDesc": "Dù kệ được mở bằng cách nào, kể cả khi có mục trên kệ. Các mục vẫn còn ở đó lần sau. Khi tắt, chỉ kệ trống được mở bằng cách lắc mới ẩn đi.",
+      "dragOut": "Khi kéo mục ra ngoài",
+      "copy": "Sao chép",
+      "move": "Di chuyển",
+      "explorer": "Giống File Explorer",
+      "copyHint": "Bản gốc vẫn ở nguyên chỗ cũ. Giữ Shift khi thả để di chuyển nó.",
+      "moveHint": "Bản gốc được di chuyển và rời khỏi kệ. Giữ Ctrl khi thả để sao chép nó.",
+      "explorerHint": "Di chuyển trong cùng một ổ đĩa và sao chép sang ổ đĩa khác, giống File Explorer. Shift để di chuyển, Ctrl để sao chép.",
+      "closeDelay": "Ẩn kệ không dùng sau (giây)"
+    },
     "mouse": {
       "title": "Lắc để mở",
       "description": "Cách nhận biết thao tác lắc khi kéo",
       "requiredShakes": "Số lần lắc cần thiết",
       "shakeThreshold": "Khoảng cách lắc (px)",
       "timeLimit": "Lắc trong vòng (giây)",
-      "closeDelay": "Ẩn kệ không dùng sau (giây)",
       "addPlaceholder": "Thêm tên tiến trình...",
       "add": "Thêm",
       "removeApp": "Xóa {{app}}",

@@ -92,13 +92,26 @@
       "dragToCopy": "Trascina i file fuori per copiarli",
       "shiftToMove": "Tieni premuto Maiusc mentre rilascia per spostare i file"
     },
+    "shelf": {
+      "title": "Mensola",
+      "description": "Quando si nasconde e cosa succede trascinando fuori gli elementi",
+      "hideWhenIdle": "Nascondi la mensola quando non è in uso",
+      "hideWhenIdleDesc": "Comunque sia stata aperta, anche con elementi sopra. Gli elementi restano lì per la prossima volta. Se disattivato, si nasconde solo una mensola vuota aperta scuotendo.",
+      "dragOut": "Quando trascini fuori gli elementi",
+      "copy": "Copia",
+      "move": "Sposta",
+      "explorer": "Come Esplora file",
+      "copyHint": "L'originale resta dov'è. Tieni premuto Maiusc mentre rilasci per spostarlo.",
+      "moveHint": "L'originale viene spostato e lascia la mensola. Tieni premuto Ctrl mentre rilasci per copiarlo.",
+      "explorerHint": "Sposta all'interno della stessa unità e copia su un'altra unità, come fa Esplora file. Maiusc sposta, Ctrl copia.",
+      "closeDelay": "Nascondi la mensola inutilizzata dopo (secondi)"
+    },
     "mouse": {
       "title": "Scuoti per aprire",
       "description": "Come viene riconosciuto uno scuotimento durante il trascinamento",
       "requiredShakes": "Scuotimenti richiesti",
       "shakeThreshold": "Distanza di scuotimento (px)",
       "timeLimit": "Scuoti entro (secondi)",
-      "closeDelay": "Nascondi la mensola inutilizzata dopo (secondi)",
       "addPlaceholder": "Aggiungi nome processo...",
       "add": "Aggiungi",
       "removeApp": "Rimuovi {{app}}",

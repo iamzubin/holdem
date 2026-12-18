@@ -25,6 +25,7 @@ mod package;
 mod mouse_monitor;
 mod presence;
 mod shelf_store;
+mod shelf_watch;
 mod shelves;
 mod preview;
 mod image_tools;
@@ -288,6 +289,7 @@ fn build_app() -> tauri::Builder<tauri::Wry> {
                 tray::create_tray(handle)?;
             }
 
+            shelf_watch::start(app.handle().clone());
             mouse_monitor::start_mouse_monitor(
                 config.mouse_monitor.clone(),
                 app.handle().clone(),
@@ -298,8 +300,10 @@ fn build_app() -> tauri::Builder<tauri::Wry> {
             add_launch_paths(app.handle(), &launch_args);
             let is_autostart = launch_args.iter().any(|arg| arg == "--autostart");
             if let Some(window) = app.get_webview_window("main") {
-                if is_autostart {
-                    let _ = window.hide();
+                // The shelf starts hidden (tauri.conf.json), so starting with
+                // Windows never flashes it. Any other start shows it.
+                if !is_autostart {
+                    let _ = window.show();
                 }
 
                 #[cfg(target_os = "windows")]

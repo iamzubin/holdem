@@ -19,6 +19,13 @@ pub struct AppConfig {
     pub analytics_uuid: String,
     /// Windows 11 Mica backdrop behind Holdem's windows.
     pub mica: bool,
+    /// Hide the shelf once it has gone unused for
+    /// `mouse_monitor.window_close_delay`, however it was opened and even
+    /// with items on it (see `shelf_watch`). Off: only a shelf opened by
+    /// shaking, and still empty, hides by itself.
+    pub hide_when_idle: bool,
+    /// What dragging items out of the shelf does when no key is held.
+    pub drag_out: DragOut,
     /// The app version that was running when the user last closed the
     /// "what's new" window. Configs from 3.2.0 and earlier don't have it,
     /// which is how an upgrade is told apart from a fresh install: a missing
@@ -29,6 +36,20 @@ pub struct AppConfig {
     /// `Default`'s current version and no upgrader would see the window.
     #[serde(default)]
     pub last_seen_version: Option<String>,
+}
+
+/// What a drag out of the shelf does when no key is held. The other action
+/// is a key away, as in Explorer: Shift moves, Ctrl copies.
+#[derive(Debug, Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum DragOut {
+    /// The original stays where it is.
+    #[default]
+    Copy,
+    /// The original moves to where it is dropped, and leaves the shelf.
+    Move,
+    /// As Explorer does it: a move within a drive, a copy to another drive.
+    Explorer,
 }
 
 /// The running version, from Cargo.toml.
@@ -51,6 +72,10 @@ pub struct MouseMonitorConfig {
     /// Apps where shaking never opens the shelf.
     pub blocklist: Vec<String>,
 }
+
+/// Longest "hide unused shelf" delay: ten minutes. It was 30 seconds while
+/// the delay only applied to an empty shelf opened by shaking.
+pub const MAX_HIDE_DELAY_MS: u64 = 600_000;
 
 pub const DEFAULT_HOTKEY: &str = "Win+Shift+H";
 
@@ -119,6 +144,8 @@ impl Default for AppConfig {
             analytics_enabled: false,
             analytics_uuid: Uuid::new_v4().to_string(),
             mica: true,
+            hide_when_idle: false,
+            drag_out: DragOut::Copy,
             // A fresh install, or a config that failed to load, has nothing
             // to compare with, so it counts as already seen.
             last_seen_version: Some(APP_VERSION.to_string()),
@@ -146,7 +173,7 @@ impl AppConfig {
         m.required_shakes = m.required_shakes.clamp(1, 20);
         m.shake_threshold = m.shake_threshold.clamp(20, 1000);
         m.shake_time_limit = m.shake_time_limit.clamp(300, 10_000);
-        m.window_close_delay = m.window_close_delay.clamp(500, 30_000);
+        m.window_close_delay = m.window_close_delay.clamp(500, MAX_HIDE_DELAY_MS);
         self
     }
 
@@ -447,6 +474,34 @@ mod whats_new_tests {
 }
 
 #[cfg(test)]
+mod shelf_option_tests {
+    use super::*;
+
+    #[test]
+    fn older_configs_keep_the_old_behaviour() {
+        let config = AppConfig::from_json(r#"{"hotkey": "Alt+Q"}"#).unwrap();
+        assert!(!config.hide_when_idle);
+        assert_eq!(config.drag_out, DragOut::Copy);
+    }
+
+    #[test]
+    fn options_round_trip_as_the_settings_page_sends_them() {
+        let config = AppConfig::from_json(r#"{"hide_when_idle": true, "drag_out": "move"}"#).unwrap();
+        assert!(config.hide_when_idle);
+        assert_eq!(config.drag_out, DragOut::Move);
+        let json = serde_json::to_value(&config).unwrap();
+        assert_eq!(json["drag_out"], "move");
+        let explorer = AppConfig::from_json(r#"{"drag_out": "explorer"}"#).unwrap();
+        assert_eq!(explorer.drag_out, DragOut::Explorer);
+    }
+
+    #[test]
+    fn unknown_drag_out_value_is_an_error() {
+        assert!(AppConfig::from_json(r#"{"drag_out": "link"}"#).is_err());
+    }
+}
+
+#[cfg(test)]
 mod clamp_tests {
     use super::*;
 
@@ -458,5 +513,7 @@ mod clamp_tests {
         .unwrap();
         let m = config.mouse_monitor;
         assert_eq!((m.required_shakes, m.shake_threshold, m.shake_time_limit, m.window_close_delay), (1, 20, 300, 500));
+        let long = AppConfig::from_json(r#"{"mouse_monitor": {"window_close_delay": 3600000}}"#).unwrap();
+        assert_eq!(long.mouse_monitor.window_close_delay, MAX_HIDE_DELAY_MS);
     }
 }

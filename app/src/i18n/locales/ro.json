@@ -101,13 +101,26 @@
       "dragToCopy": "Trageți fișierele în afară pentru a le copia",
       "shiftToMove": "Țineți apăsat Shift în timp ce plasați pentru a muta fișiere"
     },
+    "shelf": {
+      "title": "Raft",
+      "description": "Când se ascunde și ce face tragerea elementelor în afară",
+      "hideWhenIdle": "Ascunde raftul când nu este folosit",
+      "hideWhenIdleDesc": "Indiferent cum a fost deschis, chiar și cu elemente pe el. Elementele rămân acolo data viitoare. Când este dezactivat, se ascunde doar un raft gol deschis prin scuturare.",
+      "dragOut": "La tragerea elementelor în afară",
+      "copy": "Copiază",
+      "move": "Mută",
+      "explorer": "Ca Explorer",
+      "copyHint": "Originalul rămâne unde este. Țineți apăsat Shift când plasați pentru a-l muta.",
+      "moveHint": "Originalul este mutat și dispare de pe raft. Țineți apăsat Ctrl când plasați pentru a-l copia.",
+      "explorerHint": "Mută pe aceeași unitate și copiază pe altă unitate, ca Explorer. Shift mută, Ctrl copiază.",
+      "closeDelay": "Ascunde raftul nefolosit după (secunde)"
+    },
     "mouse": {
       "title": "Scuturați pentru a deschide",
       "description": "Cum este recunoscută o scuturare în timpul tragerii",
       "requiredShakes": "Scuturări necesare",
       "shakeThreshold": "Distanța de scuturare (px)",
       "timeLimit": "Scuturare în maximum (secunde)",
-      "closeDelay": "Ascunde raftul nefolosit după (secunde)",
       "addPlaceholder": "Adaugă numele procesului...",
       "add": "Adăugare",
       "removeApp": "Elimină {{app}}",

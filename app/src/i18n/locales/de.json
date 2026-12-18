@@ -92,13 +92,26 @@
       "dragToCopy": "Dateien zum Kopieren herausziehen",
       "shiftToMove": "Shift während des Ablegens halten um Dateien zu verschieben"
     },
+    "shelf": {
+      "title": "Ablage",
+      "description": "Wann sie ausgeblendet wird und was das Herausziehen von Elementen bewirkt",
+      "hideWhenIdle": "Ablage ausblenden, wenn sie nicht benutzt wird",
+      "hideWhenIdleDesc": "Egal wie sie geöffnet wurde, auch wenn Elemente darauf liegen. Die Elemente sind beim nächsten Mal noch da. Ist dies aus, wird nur eine leere, durch Schütteln geöffnete Ablage ausgeblendet.",
+      "dragOut": "Beim Herausziehen von Elementen",
+      "copy": "Kopieren",
+      "move": "Verschieben",
+      "explorer": "Wie im Explorer",
+      "copyHint": "Das Original bleibt, wo es ist. Halten Sie beim Ablegen Shift gedrückt, um es zu verschieben.",
+      "moveHint": "Das Original wird verschoben und verlässt die Ablage. Halten Sie beim Ablegen Strg gedrückt, um es zu kopieren.",
+      "explorerHint": "Verschiebt innerhalb eines Laufwerks und kopiert auf ein anderes Laufwerk, wie der Datei-Explorer. Shift verschiebt, Strg kopiert.",
+      "closeDelay": "Unbenutzte Ablage ausblenden nach (Sekunden)"
+    },
     "mouse": {
       "title": "Schütteln zum Öffnen",
       "description": "Wie ein Schütteln beim Ziehen erkannt wird",
       "requiredShakes": "Erforderliche Schüttelbewegungen",
       "shakeThreshold": "Schüttelweite (px)",
       "timeLimit": "Schütteln innerhalb von (Sekunden)",
-      "closeDelay": "Unbenutzte Ablage ausblenden nach (Sekunden)",
       "addPlaceholder": "Prozessname hinzufügen...",
       "add": "Hinzufügen",
       "removeApp": "{{app}} entfernen",

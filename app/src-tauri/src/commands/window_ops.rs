@@ -177,6 +177,8 @@ fn show_popup(app: &AppHandle, popup: &WebviewWindow, keyboard: bool) -> Result<
     });
     let shelf_hwnd = main.hwnd().map_err(|e| e.to_string())?.0 as isize;
     watch_for_dismiss(app.clone(), hwnd.0 as isize, shelf_hwnd, generation);
+    // Files deleted since the shelf opened leave the list.
+    tauri::async_runtime::spawn(super::file_ops::refresh_shelf(app.clone()));
     analytics::track(app, "popup_window_opened", vec![]);
     Ok(())
 }
@@ -308,7 +310,7 @@ fn window_rect(hwnd: HWND) -> (i32, i32, i32, i32) {
 }
 
 /// True when the pointer is over `hwnd`.
-fn cursor_over(hwnd: HWND) -> bool {
+pub(crate) fn cursor_over(hwnd: HWND) -> bool {
     let mut point = POINT::default();
     let mut rect = RECT::default();
     let known = unsafe { GetCursorPos(&mut point).is_ok() && GetWindowRect(hwnd, &mut rect).is_ok() };

@@ -110,13 +110,26 @@
       "dragToCopy": "Přetažením souborů ven je zkopírujete",
       "shiftToMove": "Podržením Shift při přetažení přesunout soubory"
     },
+    "shelf": {
+      "title": "Polička",
+      "description": "Kdy se skryje a co dělá přetažení položek ven",
+      "hideWhenIdle": "Skrýt poličku, když se nepoužívá",
+      "hideWhenIdleDesc": "Bez ohledu na to, jak byla otevřena, i s položkami. Položky na ní příště zůstanou. Když je vypnuto, skryje se jen prázdná polička otevřená zatřesením.",
+      "dragOut": "Při přetažení položek ven",
+      "copy": "Kopírovat",
+      "move": "Přesunout",
+      "explorer": "Jako Průzkumník",
+      "copyHint": "Originál zůstane na místě. Podržením Shift při puštění ho přesunete.",
+      "moveHint": "Originál se přesune a zmizí z poličky. Podržením Ctrl při puštění ho zkopírujete.",
+      "explorerHint": "V rámci jednoho disku přesouvá a na jiný disk kopíruje, stejně jako Průzkumník souborů. Shift přesouvá, Ctrl kopíruje.",
+      "closeDelay": "Skrýt nepoužívanou poličku po (s)"
+    },
     "mouse": {
       "title": "Otevření zatřesením",
       "description": "Jak se rozpozná zatřesení při přetahování",
       "requiredShakes": "Požadovaný počet zatřesení",
       "shakeThreshold": "Vzdálenost zatřesení (px)",
       "timeLimit": "Zatřást během (s)",
-      "closeDelay": "Skrýt nepoužívanou poličku po (s)",
       "addPlaceholder": "Přidat název procesu...",
       "add": "Přidat",
       "removeApp": "Odebrat {{app}}",

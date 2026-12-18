@@ -92,13 +92,26 @@
       "dragToCopy": "Dra ut filer för att kopiera dem",
       "shiftToMove": "Håll ned Shift medan du släpper för att flytta filer"
     },
+    "shelf": {
+      "title": "Hylla",
+      "description": "När den döljs och vad det gör att dra ut objekt",
+      "hideWhenIdle": "Dölj hyllan när den inte används",
+      "hideWhenIdleDesc": "Oavsett hur den öppnades, även med objekt på. Objekten finns kvar nästa gång. När det är av döljs bara en tom hylla som öppnades genom att skaka.",
+      "dragOut": "När objekt dras ut",
+      "copy": "Kopiera",
+      "move": "Flytta",
+      "explorer": "Som Utforskaren",
+      "copyHint": "Originalet stannar där det är. Håll ned Shift när du släpper för att flytta det.",
+      "moveHint": "Originalet flyttas och försvinner från hyllan. Håll ned Ctrl när du släpper för att kopiera det.",
+      "explorerHint": "Flyttar inom samma enhet och kopierar till en annan enhet, som Utforskaren gör. Shift flyttar, Ctrl kopierar.",
+      "closeDelay": "Dölj oanvänd hylla efter (sekunder)"
+    },
     "mouse": {
       "title": "Skaka för att öppna",
       "description": "Hur en skakning när du drar känns igen",
       "requiredShakes": "Antal skakningar",
       "shakeThreshold": "Skakavstånd (px)",
       "timeLimit": "Skaka inom (sekunder)",
-      "closeDelay": "Dölj oanvänd hylla efter (sekunder)",
       "addPlaceholder": "Lägg till processnamn...",
       "add": "Lägg till",
       "removeApp": "Ta bort {{app}}",

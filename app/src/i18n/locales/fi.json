@@ -92,13 +92,26 @@
       "dragToCopy": "Kopioi tiedostot vetämällä ne ulos",
       "shiftToMove": "Pidä siirto pohjassa siirtääksesi tiedostoja"
     },
+    "shelf": {
+      "title": "Hylly",
+      "description": "Milloin se piilotetaan ja mitä kohteiden vetäminen ulos tekee",
+      "hideWhenIdle": "Piilota hylly, kun sitä ei käytetä",
+      "hideWhenIdleDesc": "Avattiinpa se miten tahansa, myös kun siinä on kohteita. Kohteet ovat siinä vielä seuraavalla kerralla. Kun tämä on pois päältä, piilotetaan vain tyhjä, ravistamalla avattu hylly.",
+      "dragOut": "Kun kohteita vedetään ulos",
+      "copy": "Kopioi",
+      "move": "Siirrä",
+      "explorer": "Kuten Resurssienhallinta",
+      "copyHint": "Alkuperäinen pysyy paikallaan. Siirrä se pitämällä Shift-näppäintä pohjassa pudottaessasi.",
+      "moveHint": "Alkuperäinen siirretään ja se poistuu hyllystä. Kopioi se pitämällä Ctrl-näppäintä pohjassa pudottaessasi.",
+      "explorerHint": "Siirtää saman aseman sisällä ja kopioi toiselle asemalle, kuten Resurssienhallinta. Shift siirtää, Ctrl kopioi.",
+      "closeDelay": "Käyttämättömän hyllyn piilotusviive (sekuntia)"
+    },
     "mouse": {
       "title": "Avaa ravistamalla",
       "description": "Miten ravistus vedon aikana tunnistetaan",
       "requiredShakes": "Vaaditut ravistukset",
       "shakeThreshold": "Ravistuksen etäisyys (px)",
       "timeLimit": "Ravistuksen aikaraja (sekuntia)",
-      "closeDelay": "Käyttämättömän hyllyn piilotusviive (sekuntia)",
       "addPlaceholder": "Lisää prosessin nimi...",
       "add": "Lisää",
       "removeApp": "Poista {{app}}",

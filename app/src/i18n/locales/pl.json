@@ -110,13 +110,26 @@
       "dragToCopy": "Przeciągnij pliki na zewnątrz, aby je skopiować",
       "shiftToMove": "Przytrzymaj Shift podczas upuszczania, aby przenieść pliki"
     },
+    "shelf": {
+      "title": "Półka",
+      "description": "Kiedy się chowa i co robi przeciąganie elementów na zewnątrz",
+      "hideWhenIdle": "Chowaj półkę, gdy nie jest używana",
+      "hideWhenIdleDesc": "Niezależnie od tego, jak została otwarta, także gdy są na niej elementy. Elementy będą na niej następnym razem. Po wyłączeniu chowa się tylko pusta półka otwarta potrząśnięciem.",
+      "dragOut": "Przy przeciąganiu elementów na zewnątrz",
+      "copy": "Kopiuj",
+      "move": "Przenieś",
+      "explorer": "Jak Eksplorator",
+      "copyHint": "Oryginał zostaje na miejscu. Przytrzymaj Shift podczas upuszczania, aby go przenieść.",
+      "moveHint": "Oryginał zostaje przeniesiony i znika z półki. Przytrzymaj Ctrl podczas upuszczania, aby go skopiować.",
+      "explorerHint": "Przenosi w obrębie dysku i kopiuje na inny dysk, tak jak Eksplorator plików. Shift przenosi, Ctrl kopiuje.",
+      "closeDelay": "Ukryj nieużywaną półkę po (s)"
+    },
     "mouse": {
       "title": "Potrząśnij, aby otworzyć",
       "description": "Jak rozpoznawane jest potrząśnięcie podczas przeciągania",
       "requiredShakes": "Wymagane potrząśnięcia",
       "shakeThreshold": "Odległość potrząśnięcia (px)",
       "timeLimit": "Potrząśnięcia w ciągu (s)",
-      "closeDelay": "Ukryj nieużywaną półkę po (s)",
       "addPlaceholder": "Dodaj nazwę procesu...",
       "add": "Dodaj",
       "removeApp": "Usuń {{app}}",

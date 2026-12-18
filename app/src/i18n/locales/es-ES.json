@@ -92,13 +92,26 @@
       "dragToCopy": "Arrastra archivos fuera para copiarlos",
       "shiftToMove": "Mantenga pulsado Shift mientras se suelta para mover archivos"
     },
+    "shelf": {
+      "title": "Estante",
+      "description": "Cuándo se oculta y qué hace arrastrar elementos fuera",
+      "hideWhenIdle": "Ocultar el estante cuando no se usa",
+      "hideWhenIdleDesc": "Se haya abierto como se haya abierto, aunque tenga elementos. Los elementos siguen ahí la próxima vez. Si está desactivado, solo se oculta un estante vacío abierto al agitar.",
+      "dragOut": "Al arrastrar elementos fuera",
+      "copy": "Copiar",
+      "move": "Mover",
+      "explorer": "Como el Explorador",
+      "copyHint": "El original se queda donde está. Mantén pulsado Shift al soltar para moverlo.",
+      "moveHint": "El original se mueve y sale del estante. Mantén pulsado Ctrl al soltar para copiarlo.",
+      "explorerHint": "Mueve dentro de una misma unidad y copia a otra unidad, como el Explorador de archivos. Shift mueve, Ctrl copia.",
+      "closeDelay": "Ocultar el estante sin usar tras (segundos)"
+    },
     "mouse": {
       "title": "Agitar para abrir",
       "description": "Cómo se detecta una sacudida al arrastrar",
       "requiredShakes": "Sacudidas necesarias",
       "shakeThreshold": "Distancia de sacudida (px)",
       "timeLimit": "Agitar en menos de (segundos)",
-      "closeDelay": "Ocultar el estante sin usar tras (segundos)",
       "addPlaceholder": "Añadir nombre de proceso...",
       "add": "Añadir",
       "removeApp": "Eliminar {{app}}",
