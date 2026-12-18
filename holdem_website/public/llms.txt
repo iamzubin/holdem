@@ -5,7 +5,7 @@
 ## Docs
 
 - [How to use Holdem](https://holdem.iamzub.in/docs): install, open the shelf with edge peek, a mouse shake or the hotkey, stash, drop. What you can stash, tips, comparisons.
-- [Download](https://holdem.iamzub.in/download): Microsoft Store (https://apps.microsoft.com/detail/9NPKBTJ0SZ05?cid=website), with a table of what each version has. The open-source version's installer: https://github.com/iamzubin/holdem/releases/download/3.2.0/holdem_3.2.0_x64-setup.exe
+- [Download](https://holdem.iamzub.in/download): Microsoft Store (https://apps.microsoft.com/detail/9NPKBTJ0SZ05?cid=website), with a table of what each version has. The open-source version's installer: https://github.com/iamzubin/holdem/releases/download/3.3.0/holdem_3.3.0_x64-setup.exe
 - [Pricing](https://holdem.iamzub.in/pricing): $4.99 one-time on the Microsoft Store, no subscription, no trial. A free, open-source version with fewer features is also available.
 - [Changelog](https://holdem.iamzub.in/changelog): Store 1.0.0 edge peek and a new app icon; earlier GitHub releases added multiple shelves, persistent shelf, preview, item actions, image resize and convert, paste, file-drop reliability, native OLE drops and 25 languages.
 - [Comparisons](https://holdem.iamzub.in/vs): Holdem compared with other shelf apps
