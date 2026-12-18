@@ -21,6 +21,7 @@ mod drop_target;
 
 mod file_drop;
 mod logging;
+mod package;
 mod mouse_monitor;
 mod presence;
 mod shelf_store;
@@ -160,6 +161,8 @@ fn build_app() -> tauri::Builder<tauri::Wry> {
             get_config,
             save_config,
             open_settings_window,
+            open_store_listing,
+            is_store_build,
             set_autostart,
             register_hotkey,
             is_hotkey_active,

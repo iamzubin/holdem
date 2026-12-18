@@ -402,5 +402,12 @@
       "alreadyOnShelf": "”{{name}}” on jo tässä hyllyssä."
     },
     "addedAnd": "Lisätty {{count}} · {{text}}"
+  },
+  "storeBanner": {
+    "title": "Tämä versio saa vain virhekorjauksia",
+    "body": "Uudet ominaisuudet tulevat nyt vain Holdemin Microsoft Store -versioon. Se on kertaosto, joka rahoittaa kehitystä.",
+    "open": "Avaa Microsoft Storessa",
+    "openFailed": "Windows ei voinut avata Microsoft Storea.",
+    "dismiss": "Piilota tämä ilmoitus"
   }
 }

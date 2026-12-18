@@ -402,5 +402,12 @@
       "alreadyOnShelf": "”{{name}}” finns redan på den här hyllan."
     },
     "addedAnd": "Lade till {{count}} · {{text}}"
+  },
+  "storeBanner": {
+    "title": "Den här versionen får bara buggfixar",
+    "body": "Nya funktioner kommer nu bara till Microsoft Store-versionen av Holdem, ett engångsköp som finansierar utvecklingen.",
+    "open": "Öppna i Microsoft Store",
+    "openFailed": "Windows kunde inte öppna Microsoft Store.",
+    "dismiss": "Dölj det här meddelandet"
   }
 }

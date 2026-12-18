@@ -432,5 +432,12 @@
       "alreadyOnShelf": "„{{name}}” este deja pe acest raft."
     },
     "addedAnd": "Adăugate: {{count}} · {{text}}"
+  },
+  "storeBanner": {
+    "title": "Această versiune primește doar remedieri de erori",
+    "body": "Funcțiile noi apar acum doar în versiunea Holdem din Microsoft Store, o achiziție unică ce finanțează dezvoltarea.",
+    "open": "Deschide în Microsoft Store",
+    "openFailed": "Windows nu a putut deschide Microsoft Store.",
+    "dismiss": "Ascunde acest anunț"
   }
 }

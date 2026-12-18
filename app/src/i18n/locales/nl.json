@@ -402,5 +402,12 @@
       "alreadyOnShelf": "„{{name}}” staat al op deze plank."
     },
     "addedAnd": "{{count}} toegevoegd · {{text}}"
+  },
+  "storeBanner": {
+    "title": "Deze versie krijgt alleen nog bugfixes",
+    "body": "Nieuwe functies komen nu alleen nog naar de Microsoft Store-versie van Holdem, een eenmalige aankoop die de ontwikkeling financiert.",
+    "open": "Openen in Microsoft Store",
+    "openFailed": "Windows kon de Microsoft Store niet openen.",
+    "dismiss": "Deze melding verbergen"
   }
 }

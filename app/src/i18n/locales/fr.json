@@ -402,5 +402,12 @@
       "alreadyOnShelf": "« {{name}} » est déjà sur cette étagère."
     },
     "addedAnd": "Ajoutés : {{count}} · {{text}}"
+  },
+  "storeBanner": {
+    "title": "Cette version ne reçoit plus que des correctifs",
+    "body": "Les nouvelles fonctionnalités arrivent désormais uniquement dans la version Microsoft Store de Holdem, un achat unique qui finance son développement.",
+    "open": "Ouvrir dans le Microsoft Store",
+    "openFailed": "Windows n'a pas pu ouvrir le Microsoft Store.",
+    "dismiss": "Masquer cet avis"
   }
 }

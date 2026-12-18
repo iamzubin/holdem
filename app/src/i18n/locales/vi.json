@@ -374,5 +374,12 @@
       "alreadyOnShelf": "“{{name}}” đã có trên kệ này."
     },
     "addedAnd": "Đã thêm {{count}} · {{text}}"
+  },
+  "storeBanner": {
+    "title": "Phiên bản này chỉ nhận bản sửa lỗi",
+    "body": "Tính năng mới giờ chỉ có trong phiên bản Holdem trên Microsoft Store, mua một lần và giúp tài trợ cho việc phát triển.",
+    "open": "Mở trong Microsoft Store",
+    "openFailed": "Windows không thể mở Microsoft Store.",
+    "dismiss": "Ẩn thông báo này"
   }
 }

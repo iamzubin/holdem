@@ -462,5 +462,12 @@
       "alreadyOnShelf": "„{{name}}” jest już na tej półce."
     },
     "addedAnd": "Dodano {{count}} · {{text}}"
+  },
+  "storeBanner": {
+    "title": "Ta wersja otrzymuje tylko poprawki błędów",
+    "body": "Nowe funkcje trafiają teraz tylko do wersji Holdem z Microsoft Store. To jednorazowy zakup, który finansuje dalszy rozwój.",
+    "open": "Otwórz w Microsoft Store",
+    "openFailed": "System Windows nie mógł otworzyć Microsoft Store.",
+    "dismiss": "Ukryj to powiadomienie"
   }
 }

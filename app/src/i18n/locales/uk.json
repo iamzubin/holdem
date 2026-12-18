@@ -462,5 +462,12 @@
       "alreadyOnShelf": "«{{name}}» уже є на цій полиці."
     },
     "addedAnd": "Додано: {{count}} · {{text}}"
+  },
+  "storeBanner": {
+    "title": "Ця версія отримує лише виправлення помилок",
+    "body": "Нові функції тепер з'являються лише у версії Holdem з Microsoft Store. Це разова покупка, яка фінансує розробку.",
+    "open": "Відкрити в Microsoft Store",
+    "openFailed": "Windows не вдалося відкрити Microsoft Store.",
+    "dismiss": "Сховати це повідомлення"
   }
 }

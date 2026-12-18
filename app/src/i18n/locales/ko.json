@@ -374,5 +374,12 @@
       "alreadyOnShelf": "‘{{name}}’이(가) 이미 이 선반에 있습니다."
     },
     "addedAnd": "{{count}}개 추가됨 · {{text}}"
+  },
+  "storeBanner": {
+    "title": "이 버전은 버그 수정만 제공됩니다",
+    "body": "이제 새 기능은 Microsoft Store 버전 Holdem에만 제공됩니다. 한 번 구매하면 되며, 구매 금액은 개발에 쓰입니다.",
+    "open": "Microsoft Store에서 열기",
+    "openFailed": "Windows에서 Microsoft Store를 열 수 없습니다.",
+    "dismiss": "이 알림 숨기기"
   }
 }

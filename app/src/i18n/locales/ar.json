@@ -522,5 +522,12 @@
       "alreadyOnShelf": "«{{name}}» موجود بالفعل على هذا الرف."
     },
     "addedAnd": "تمت إضافة {{count}} · {{text}}"
+  },
+  "storeBanner": {
+    "title": "هذا الإصدار يتلقى إصلاحات الأخطاء فقط",
+    "body": "تصل الميزات الجديدة الآن فقط إلى إصدار Holdem على Microsoft Store، وهو شراء لمرة واحدة يموّل تطويره.",
+    "open": "فتح في Microsoft Store",
+    "openFailed": "تعذّر على Windows فتح Microsoft Store.",
+    "dismiss": "إخفاء هذا الإشعار"
   }
 }
