@@ -10,6 +10,9 @@ release — do not hand-edit it.
 
 ### Added
 
+- A "What's new" window on the first start after updating from 3.2.0 or
+  earlier: what changed, where to find it, and links to support Holdem,
+  request a feature or report a problem. New installs don't see it.
 - Website: new pages for search. "A drag and drop shelf for Windows"
   (`/drag-and-drop-shelf-windows`), Holdem vs Tokri (`/vs/tokri`), and three
   guides under `/guides`: moving files between windows, collecting files from
@@ -45,6 +48,11 @@ release — do not hand-edit it.
 
 - Website: pages now use the Inter font. They had fallen back to the system
   font because the font variable was set on `<body>` instead of `<html>`.
+
+### Removed
+
+- Opening the shelf by holding a drag against a screen edge, added in
+  3.2.0. Shake while dragging, or press the hotkey, instead.
 
 ## [3.2.0] - 2026-11-16
 
