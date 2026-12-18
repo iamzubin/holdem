@@ -26,6 +26,7 @@ mod mouse_monitor;
 mod presence;
 mod shelf_store;
 mod shelf_watch;
+mod store_switch;
 mod shelves;
 mod preview;
 mod image_tools;
@@ -165,6 +166,8 @@ fn build_app() -> tauri::Builder<tauri::Wry> {
             open_store_listing,
             shelf_watch::shelf_notice_shown,
             is_store_build,
+            decline_store_switch,
+            switch_to_store_build,
             set_autostart,
             register_hotkey,
             is_hotkey_active,
@@ -177,9 +180,20 @@ fn build_app() -> tauri::Builder<tauri::Wry> {
             // Load configuration once. Saving creates the config directory.
             // Start-on-login is registered with Windows only once the user
             // answers the first-run window (see persist_analytics_consent).
-            let config = config::AppConfig::load(app.handle());
-            // Before anything can save the shelf (see `used_3_2`).
-            let shelf_saved_before = shelf_store::exists(app.handle());
+            // A fresh install gets the first-run window (App.tsx) and nothing else.
+            let fresh_install = config::AppConfig::get_config_path(app.handle())
+                .map(|path| !path.exists())
+                .unwrap_or(false);
+            let mut config = config::AppConfig::load(app.handle());
+            let launch_args: Vec<String> = std::env::args().collect();
+            let is_autostart = launch_args.iter().any(|arg| arg == "--autostart");
+            // Before anything can save the shelf or the config (see
+            // `settle_whats_new_tour`).
+            if !package::is_packaged() && config.settle_whats_new_tour(shelf_store::exists(app.handle())) {
+                if let Err(e) = config.save(app.handle()) {
+                    warn!("Couldn't save the what's new choice: {}", e);
+                }
+            }
             // The shelf from the previous run, saved again on every change.
             let loaded = shelf_store::load(app.handle());
             if loaded.failed {
@@ -247,9 +261,20 @@ fn build_app() -> tauri::Builder<tauri::Wry> {
 
             // First start after updating from an older version. Fresh installs
             // get the consent window instead (App.tsx), never this one.
-            if config.needs_whats_new() {
+            // Started by the user while the Store build is installed: offer
+            // to switch (not at sign-in, and not with the first-run window).
+            if !package::is_packaged()
+                && !is_autostart
+                && !fresh_install
+                && !config.store_switch_declined
+                && store_switch::store_build_installed()
+            {
+                info!("The Store build is installed; offering to switch to it");
+                commands::window_ops::open_store_switch_window(app.handle());
+            } else if !package::is_packaged() && config.needs_whats_new() {
+                // The Store build has its own release notes.
                 let seen = config.last_seen_version.as_deref().unwrap_or("3.2.0 or earlier");
-                let since_3_1 = !config.used_3_2(shelf_saved_before);
+                let since_3_1 = config.whats_new_tour.unwrap_or(false);
                 info!("Updated from {}; showing what's new (3.2 tour: {})", seen, since_3_1);
                 commands::window_ops::open_whats_new_window(app.handle(), since_3_1);
             }
@@ -300,9 +325,7 @@ fn build_app() -> tauri::Builder<tauri::Wry> {
                 drag_state.clone(),
             );
 
-            let launch_args: Vec<String> = std::env::args().collect();
             add_launch_paths(app.handle(), &launch_args);
-            let is_autostart = launch_args.iter().any(|arg| arg == "--autostart");
             if let Some(window) = app.get_webview_window("main") {
                 // The shelf starts hidden (tauri.conf.json), so starting with
                 // Windows never flashes it. Any other start shows it.

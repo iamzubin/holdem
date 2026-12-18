@@ -11,6 +11,7 @@ import SettingsWindow from "./pages/Settings";
 import Updater from "./pages/Updater";
 import Consent from "./pages/Consent";
 import WhatsNew from "./pages/WhatsNew";
+import StoreSwitch from "./pages/StoreSwitch";
 import { useWindowStyle } from "./hooks/useWindowStyle";
 
 const Main =  () => {
@@ -27,6 +28,7 @@ const Main =  () => {
           <Route path="/updater" element={<Updater />} />
           <Route path="/consent" element={<Consent />} />
           <Route path="/whats-new" element={<WhatsNew />} />
+          <Route path="/store-switch" element={<StoreSwitch />} />
         </Routes>
       </Router>
     </ThemeProvider>

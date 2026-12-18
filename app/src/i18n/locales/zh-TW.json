@@ -296,6 +296,7 @@
     "show": "顯示暫存架",
     "paste": "將剪貼簿新增至暫存架",
     "settings": "設定",
+    "getStore": "從 Microsoft Store 取得 Holdem",
     "checkUpdates": "檢查更新",
     "quit": "結束 Holdem"
   },
@@ -406,5 +407,14 @@
     "open": "在 Microsoft Store 中開啟",
     "openFailed": "Windows 無法開啟 Microsoft Store。",
     "dismiss": "隱藏此通知"
+  },
+  "storeSwitch": {
+    "title": "切換到 Microsoft Store 版本",
+    "text": "這台電腦已安裝 Microsoft Store 版的 Holdem。同一時間只能執行一個複本，因此此複本會關閉並啟動 Store 版本。你的暫存架和設定會保留。",
+    "remove": "移除此複本並切換",
+    "keep": "切換，但保留此複本",
+    "stay": "繼續使用此複本",
+    "cantRemove": "此複本無法自行移除。請選擇「切換，但保留此複本」，然後在 Windows 設定 > 應用程式中解除安裝。",
+    "cantStart": "Holdem 無法啟動 Store 版本。請改從「開始」功能表啟動 Holdem。"
   }
 }

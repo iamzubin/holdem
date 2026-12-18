@@ -312,6 +312,7 @@
     "show": "Afișează raftul",
     "paste": "Adaugă clipboardul pe raft",
     "settings": "Setări",
+    "getStore": "Obține Holdem din Microsoft Store",
     "checkUpdates": "Caută actualizări",
     "quit": "Ieșire din Holdem"
   },
@@ -464,5 +465,14 @@
     "open": "Deschide în Microsoft Store",
     "openFailed": "Windows nu a putut deschide Microsoft Store.",
     "dismiss": "Ascunde acest anunț"
+  },
+  "storeSwitch": {
+    "title": "Treceți la versiunea din Microsoft Store",
+    "text": "Holdem din Microsoft Store este instalat pe acest PC. Poate rula o singură copie odată, așa că aceasta se închide și pornește versiunea din Store. Rafturile și setările dvs. se păstrează.",
+    "remove": "Eliminați această copie și treceți",
+    "keep": "Treceți, dar păstrați această copie",
+    "stay": "Continuați cu această copie",
+    "cantRemove": "Această copie nu se poate elimina singură. Alegeți „Treceți, dar păstrați această copie”, apoi dezinstalați-o din Setări Windows > Aplicații.",
+    "cantStart": "Holdem nu a putut porni versiunea din Store. Porniți Holdem din meniul Start."
   }
 }

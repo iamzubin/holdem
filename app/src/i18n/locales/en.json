@@ -303,6 +303,7 @@
     "show": "Show shelf",
     "paste": "Add clipboard to shelf",
     "settings": "Settings",
+    "getStore": "Get Holdem from the Microsoft Store",
     "checkUpdates": "Check for updates",
     "quit": "Quit Holdem"
   },
@@ -434,5 +435,14 @@
     "open": "Open in Microsoft Store",
     "openFailed": "Windows couldn't open the Microsoft Store.",
     "dismiss": "Hide this notice"
+  },
+  "storeSwitch": {
+    "title": "Switch to the Microsoft Store version",
+    "text": "Holdem from the Microsoft Store is installed on this PC. Only one copy runs at a time, so this one closes and the Store version starts. Your shelves and settings carry over.",
+    "remove": "Remove this copy and switch",
+    "keep": "Switch, but keep this copy",
+    "stay": "Keep using this copy",
+    "cantRemove": "This copy can't remove itself. Choose \"Switch, but keep this copy\", then uninstall it in Windows Settings > Apps.",
+    "cantStart": "Holdem couldn't start the Store version. Start Holdem from the Start menu instead."
   }
 }

@@ -303,6 +303,7 @@
     "show": "Rafı göster",
     "paste": "Panoyu rafa ekle",
     "settings": "Ayarlar",
+    "getStore": "Holdem'i Microsoft Store'dan edinin",
     "checkUpdates": "Güncellemeleri denetle",
     "quit": "Holdem'den çık"
   },
@@ -434,5 +435,14 @@
     "open": "Microsoft Store'da aç",
     "openFailed": "Windows, Microsoft Store'u açamadı.",
     "dismiss": "Bu bildirimi gizle"
+  },
+  "storeSwitch": {
+    "title": "Microsoft Store sürümüne geç",
+    "text": "Bu bilgisayarda Microsoft Store'daki Holdem yüklü. Aynı anda yalnızca bir kopya çalışabilir; bu kopya kapanır ve Store sürümü başlar. Raflarınız ve ayarlarınız aktarılır.",
+    "remove": "Bu kopyayı kaldır ve geç",
+    "keep": "Geç, ama bu kopyayı tut",
+    "stay": "Bu kopyayı kullanmaya devam et",
+    "cantRemove": "Bu kopya kendini kaldıramıyor. \"Geç, ama bu kopyayı tut\" seçeneğini seçin, ardından Windows Ayarları > Uygulamalar'dan kaldırın.",
+    "cantStart": "Holdem, Store sürümünü başlatamadı. Holdem'i Başlat menüsünden başlatın."
   }
 }

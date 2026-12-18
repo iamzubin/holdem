@@ -19,6 +19,11 @@ release — do not hand-edit it.
   links to support Holdem, request a feature or report a problem. People
   updating from 3.1 or earlier also get a tour of 3.2. New installs don't
   see it.
+- "Get Holdem from the Microsoft Store" in the tray menu. With the Store
+  version installed, it offers to switch instead: this copy closes and starts
+  the Store version, and can uninstall itself first. Shelves and settings
+  carry over. Starting this copy yourself while the Store version is
+  installed offers the same, until you choose "Keep using this copy".
 - "Hide the shelf when not in use", in a new Shelf section of Settings. The
   shelf hides after the set time however it was opened, even with items on
   it, and the items are still there the next time it opens. Off by default:

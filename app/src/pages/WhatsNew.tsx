@@ -84,6 +84,14 @@ export default function WhatsNew() {
   const { theme } = useTheme();
   const mainRef = useRef<HTMLElement>(null);
   const micaApplied = useMicaApplied();
+  // The Store note is for the GitHub build only. Shown once the answer is in,
+  // so it never flashes in the Store build.
+  const [githubBuild, setGithubBuild] = useState(false);
+  useEffect(() => {
+    invoke<boolean>('is_store_build')
+      .then((store) => setGithubBuild(!store))
+      .catch(() => {});
+  }, []);
   // A link or Settings that couldn't be opened, shown above the links.
   const [failure, setFailure] = useState<string | null>(null);
   const title = t('whatsNew.title', { version: releaseName() });
@@ -152,13 +160,15 @@ export default function WhatsNew() {
       ],
       action: { label: t('whatsNew.openShelfSettings'), run: () => openSetting('hide_when_idle') },
     },
-    {
+  ];
+  if (githubBuild) {
+    current.push({
       id: 'store',
       title: t('whatsNew.storeTitle'),
       items: [{ name: t('whatsNew.storeName'), text: t('whatsNew.storeText') }],
       action: { label: t('storeBanner.open'), run: openStore },
-    },
-  ];
+    });
+  }
 
   const earlier: Section[] = [
     {

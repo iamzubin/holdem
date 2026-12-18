@@ -303,6 +303,7 @@
     "show": "Mostrar estante",
     "paste": "Añadir el portapapeles al estante",
     "settings": "Ajustes",
+    "getStore": "Conseguir Holdem en Microsoft Store",
     "checkUpdates": "Buscar actualizaciones",
     "quit": "Salir de Holdem"
   },
@@ -434,5 +435,14 @@
     "open": "Abrir en Microsoft Store",
     "openFailed": "Windows no ha podido abrir Microsoft Store.",
     "dismiss": "Ocultar este aviso"
+  },
+  "storeSwitch": {
+    "title": "Cambiar a la versión de Microsoft Store",
+    "text": "Holdem de Microsoft Store está instalado en este PC. Solo puede ejecutarse una copia a la vez, así que esta se cierra y se inicia la versión de la Store. Tus estantes y ajustes se conservan.",
+    "remove": "Quitar esta copia y cambiar",
+    "keep": "Cambiar, pero conservar esta copia",
+    "stay": "Seguir usando esta copia",
+    "cantRemove": "Esta copia no puede quitarse sola. Elige «Cambiar, pero conservar esta copia» y luego desinstálala en Configuración de Windows > Aplicaciones.",
+    "cantStart": "Holdem no ha podido iniciar la versión de la Store. Inicia Holdem desde el menú Inicio."
   }
 }

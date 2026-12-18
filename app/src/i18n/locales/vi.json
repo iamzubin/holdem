@@ -296,6 +296,7 @@
     "show": "Hiện kệ",
     "paste": "Thêm khay nhớ tạm vào kệ",
     "settings": "Cài đặt",
+    "getStore": "Tải Holdem từ Microsoft Store",
     "checkUpdates": "Kiểm tra cập nhật",
     "quit": "Thoát Holdem"
   },
@@ -406,5 +407,14 @@
     "open": "Mở trong Microsoft Store",
     "openFailed": "Windows không thể mở Microsoft Store.",
     "dismiss": "Ẩn thông báo này"
+  },
+  "storeSwitch": {
+    "title": "Chuyển sang phiên bản Microsoft Store",
+    "text": "Holdem từ Microsoft Store đã được cài trên máy này. Mỗi lúc chỉ chạy được một bản, nên bản này sẽ đóng và phiên bản Store sẽ khởi động. Kệ và cài đặt của bạn được giữ nguyên.",
+    "remove": "Gỡ bản này và chuyển",
+    "keep": "Chuyển, nhưng giữ bản này",
+    "stay": "Tiếp tục dùng bản này",
+    "cantRemove": "Bản này không tự gỡ được. Hãy chọn \"Chuyển, nhưng giữ bản này\", rồi gỡ nó trong Cài đặt Windows > Ứng dụng.",
+    "cantStart": "Holdem không khởi động được phiên bản Store. Hãy mở Holdem từ menu Start."
   }
 }

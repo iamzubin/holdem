@@ -154,6 +154,7 @@ function App() {
       show: t('tray.show'),
       paste: t('tray.paste'),
       settings: t('tray.settings'),
+      getStore: t('tray.getStore'),
       checkUpdates: t('tray.checkUpdates'),
       quit: t('tray.quit'),
     };

@@ -303,6 +303,7 @@
     "show": "Plank weergeven",
     "paste": "Klembord toevoegen aan plank",
     "settings": "Instellingen",
+    "getStore": "Holdem uit de Microsoft Store halen",
     "checkUpdates": "Controleren op updates",
     "quit": "Holdem afsluiten"
   },
@@ -434,5 +435,14 @@
     "open": "Openen in Microsoft Store",
     "openFailed": "Windows kon de Microsoft Store niet openen.",
     "dismiss": "Deze melding verbergen"
+  },
+  "storeSwitch": {
+    "title": "Overstappen op de Microsoft Store-versie",
+    "text": "Holdem uit de Microsoft Store is op deze pc geïnstalleerd. Er kan maar één kopie tegelijk draaien, dus deze sluit en de Store-versie start. Je planken en instellingen gaan mee.",
+    "remove": "Deze kopie verwijderen en overstappen",
+    "keep": "Overstappen, maar deze kopie houden",
+    "stay": "Deze kopie blijven gebruiken",
+    "cantRemove": "Deze kopie kan zichzelf niet verwijderen. Kies 'Overstappen, maar deze kopie houden' en verwijder hem daarna via Windows-instellingen > Apps.",
+    "cantStart": "Holdem kon de Store-versie niet starten. Start Holdem in plaats daarvan vanuit het menu Start."
   }
 }

@@ -165,20 +165,43 @@ pub(crate) fn has_shelf_files(app: &AppHandle) -> bool {
     false
 }
 
+/// Hides a shelf opened by shaking that is still unused after `delay_ms`.
+/// The delay can be minutes, so the shelf may have been opened again since
+/// (by the hotkey, say) or be in use now: then it stays.
 fn hide_main_window_after_delay(app_handle: AppHandle, drag_state: Arc<DragState>, delay_ms: u64) {
+    let opening = crate::shelf_watch::opening();
     thread::spawn(move || {
         thread::sleep(Duration::from_millis(delay_ms));
-        let successful_drop = drag_state.successful_drop.load(Ordering::Relaxed);
-        let mouse_down = is_mouse_button_down();
-        if !successful_drop && !mouse_down && !has_shelf_files(&app_handle) {
+        let unused = UnusedShelf {
+            opened_since: crate::shelf_watch::opened_since(opening),
+            dropped_on: drag_state.successful_drop.load(Ordering::Relaxed),
+            in_use: crate::shelf_watch::shelf_in_use(&app_handle),
+            has_items: has_shelf_files(&app_handle),
+        };
+        if unused.should_hide() {
             hide_main_window(&app_handle);
         }
     });
 }
 
+/// What the delayed hide of a shaken-open shelf looks at.
+struct UnusedShelf {
+    opened_since: bool,
+    dropped_on: bool,
+    in_use: bool,
+    has_items: bool,
+}
+
+impl UnusedShelf {
+    fn should_hide(&self) -> bool {
+        !(self.opened_since || self.dropped_on || self.in_use || self.has_items)
+    }
+}
+
 fn show_main_window(app: &AppHandle, pos: POINT, via: &'static str) {
     if let Some(window) = app.get_webview_window("main") {
         crate::utils::move_window_to_cursor(&window, pos.x, pos.y);
+        crate::shelf_watch::note_opened();
         let _ = window.show();
         info!("Opened main window near cursor ({}, {}) by {}", pos.x, pos.y, via);
         crate::analytics::track(app, "shelf_shown", vec![("via", via.into())]);
@@ -375,6 +398,17 @@ mod tests {
             }
         }
         xs
+    }
+
+    #[test]
+    fn a_shaken_open_shelf_hides_only_when_nothing_happened_since() {
+        let quiet = UnusedShelf { opened_since: false, dropped_on: false, in_use: false, has_items: false };
+        assert!(quiet.should_hide());
+        // Reopened by the hotkey while the timer ran: that opening has its own rules.
+        assert!(!UnusedShelf { opened_since: true, ..quiet }.should_hide());
+        assert!(!UnusedShelf { in_use: true, ..quiet }.should_hide(), "pointer on it");
+        assert!(!UnusedShelf { dropped_on: true, ..quiet }.should_hide());
+        assert!(!UnusedShelf { has_items: true, ..quiet }.should_hide());
     }
 
     #[test]

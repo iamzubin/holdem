@@ -303,6 +303,7 @@
     "show": "Mostra mensola",
     "paste": "Aggiungi gli Appunti alla mensola",
     "settings": "Impostazioni",
+    "getStore": "Scarica Holdem da Microsoft Store",
     "checkUpdates": "Controlla aggiornamenti",
     "quit": "Esci da Holdem"
   },
@@ -434,5 +435,14 @@
     "open": "Apri in Microsoft Store",
     "openFailed": "Windows non è riuscito ad aprire Microsoft Store.",
     "dismiss": "Nascondi questo avviso"
+  },
+  "storeSwitch": {
+    "title": "Passa alla versione di Microsoft Store",
+    "text": "Holdem di Microsoft Store è installato su questo PC. Può essere in esecuzione una sola copia alla volta, quindi questa si chiude e si avvia la versione dello Store. Le tue mensole e impostazioni vengono mantenute.",
+    "remove": "Rimuovi questa copia e passa",
+    "keep": "Passa, ma mantieni questa copia",
+    "stay": "Continua a usare questa copia",
+    "cantRemove": "Questa copia non può rimuoversi da sola. Scegli \"Passa, ma mantieni questa copia\", poi disinstallala in Impostazioni di Windows > App.",
+    "cantStart": "Holdem non è riuscito ad avviare la versione dello Store. Avvia Holdem dal menu Start."
   }
 }

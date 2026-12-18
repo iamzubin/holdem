@@ -309,6 +309,32 @@ pub(crate) fn mark_whats_new_seen(app_handle: &AppHandle) -> Result<(), String> 
     Ok(())
 }
 
+/// "Keep using this copy" in the window offering the Store build: starting
+/// Holdem stops asking. The tray item still opens the window.
+#[tauri::command]
+pub fn decline_store_switch(app_handle: AppHandle) -> Result<(), String> {
+    let config = app_handle.state::<Arc<Mutex<AppConfig>>>();
+    let mut config = config
+        .lock()
+        .map_err(|e| format!("Failed to lock config: {}", e))?;
+    let mut updated = config.clone();
+    updated.store_switch_declined = true;
+    updated.save(&app_handle)?;
+    *config = updated;
+    Ok(())
+}
+
+/// Quits this copy and starts the Store build, uninstalling this copy first
+/// when `remove` is set. Returns only on failure, with a code the page
+/// translates: on success Holdem exits.
+#[tauri::command]
+pub fn switch_to_store_build(app_handle: AppHandle, remove: bool) -> Result<(), String> {
+    crate::store_switch::switch_to_store_build(&app_handle, remove).map_err(|e| {
+        tracing::error!("Switching to the Store build failed: {}", e);
+        e.code().to_string()
+    })
+}
+
 #[tauri::command]
 pub fn check_config_exists(app_handle: AppHandle) -> bool {
     AppConfig::get_config_path(&app_handle)

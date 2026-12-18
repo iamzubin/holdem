@@ -303,6 +303,7 @@
     "show": "Vis hyllen",
     "paste": "Legg til utklippstavlen i hyllen",
     "settings": "Innstillinger",
+    "getStore": "Hent Holdem fra Microsoft Store",
     "checkUpdates": "Se etter oppdateringer",
     "quit": "Avslutt Holdem"
   },
@@ -434,5 +435,14 @@
     "open": "Åpne i Microsoft Store",
     "openFailed": "Windows kunne ikke åpne Microsoft Store.",
     "dismiss": "Skjul denne meldingen"
+  },
+  "storeSwitch": {
+    "title": "Bytt til Microsoft Store-versjonen",
+    "text": "Holdem fra Microsoft Store er installert på denne PC-en. Bare én kopi kan kjøre om gangen, så denne lukkes og Store-versjonen starter. Hyllene og innstillingene dine blir med.",
+    "remove": "Fjern denne kopien og bytt",
+    "keep": "Bytt, men behold denne kopien",
+    "stay": "Fortsett med denne kopien",
+    "cantRemove": "Denne kopien kan ikke fjerne seg selv. Velg «Bytt, men behold denne kopien», og avinstaller den deretter i Windows-innstillinger > Apper.",
+    "cantStart": "Holdem kunne ikke starte Store-versjonen. Start Holdem fra Start-menyen i stedet."
   }
 }
