@@ -443,6 +443,7 @@
     "keep": "Bytt, men behold denne kopien",
     "stay": "Fortsett med denne kopien",
     "cantRemove": "Denne kopien kan ikke fjerne seg selv. Velg «Bytt, men behold denne kopien», og avinstaller den deretter i Windows-innstillinger > Apper.",
-    "cantStart": "Holdem kunne ikke starte Store-versjonen. Start Holdem fra Start-menyen i stedet."
+    "cantStart": "Holdem kunne ikke starte Store-versjonen. Start Holdem fra Start-menyen i stedet.",
+    "cantHandOver": "Holdem kunne ikke overføre hyllene og innstillingene dine til Store-versjonen, så ingenting ble endret."
   }
 }

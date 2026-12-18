@@ -473,6 +473,7 @@
     "keep": "Treceți, dar păstrați această copie",
     "stay": "Continuați cu această copie",
     "cantRemove": "Această copie nu se poate elimina singură. Alegeți „Treceți, dar păstrați această copie”, apoi dezinstalați-o din Setări Windows > Aplicații.",
-    "cantStart": "Holdem nu a putut porni versiunea din Store. Porniți Holdem din meniul Start."
+    "cantStart": "Holdem nu a putut porni versiunea din Store. Porniți Holdem din meniul Start.",
+    "cantHandOver": "Holdem nu a putut transfera rafturile și setările dvs. către versiunea din Store, așa că nu s-a schimbat nimic."
   }
 }

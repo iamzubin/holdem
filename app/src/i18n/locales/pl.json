@@ -503,6 +503,7 @@
     "keep": "Przejdź, ale zachowaj tę kopię",
     "stay": "Używaj dalej tej kopii",
     "cantRemove": "Ta kopia nie może się sama usunąć. Wybierz „Przejdź, ale zachowaj tę kopię”, a potem odinstaluj ją w Ustawieniach systemu Windows > Aplikacje.",
-    "cantStart": "Holdem nie mógł uruchomić wersji ze Sklepu. Uruchom Holdem z menu Start."
+    "cantStart": "Holdem nie mógł uruchomić wersji ze Sklepu. Uruchom Holdem z menu Start.",
+    "cantHandOver": "Holdem nie mógł przekazać Twoich półek i ustawień wersji ze Sklepu, więc nic nie zmieniono."
   }
 }

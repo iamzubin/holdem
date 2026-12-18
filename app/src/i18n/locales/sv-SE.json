@@ -443,6 +443,7 @@
     "keep": "Byt, men behåll den här kopian",
     "stay": "Fortsätt använda den här kopian",
     "cantRemove": "Den här kopian kan inte ta bort sig själv. Välj ”Byt, men behåll den här kopian” och avinstallera den sedan i Windows-inställningar > Appar.",
-    "cantStart": "Holdem kunde inte starta Store-versionen. Starta Holdem från Start-menyn i stället."
+    "cantStart": "Holdem kunde inte starta Store-versionen. Starta Holdem från Start-menyn i stället.",
+    "cantHandOver": "Holdem kunde inte lämna över dina hyllor och inställningar till Store-versionen, så inget har ändrats."
   }
 }

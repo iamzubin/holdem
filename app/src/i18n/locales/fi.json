@@ -443,6 +443,7 @@
     "keep": "Siirry, mutta säilytä tämä kopio",
     "stay": "Jatka tämän kopion käyttöä",
     "cantRemove": "Tämä kopio ei voi poistaa itseään. Valitse ”Siirry, mutta säilytä tämä kopio” ja poista se sitten kohdassa Windowsin asetukset > Sovellukset.",
-    "cantStart": "Holdem ei voinut käynnistää Store-versiota. Käynnistä Holdem Käynnistä-valikosta."
+    "cantStart": "Holdem ei voinut käynnistää Store-versiota. Käynnistä Holdem Käynnistä-valikosta.",
+    "cantHandOver": "Holdem ei voinut siirtää hyllyjäsi ja asetuksiasi Store-versioon, joten mitään ei muutettu."
   }
 }

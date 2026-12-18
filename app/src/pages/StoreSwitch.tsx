@@ -42,7 +42,8 @@ export default function StoreSwitch() {
       console.error(error);
       setBusy(false);
       // The backend sends a code (store_switch.rs `SwitchError::code`).
-      setFailure(t(error === 'cantRemove' ? 'storeSwitch.cantRemove' : 'storeSwitch.cantStart'));
+      const known = ['cantRemove', 'cantStart', 'cantHandOver'];
+      setFailure(t(`storeSwitch.${known.includes(String(error)) ? String(error) : 'cantStart'}`));
     });
   };
 

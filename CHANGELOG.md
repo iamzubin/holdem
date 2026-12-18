@@ -41,8 +41,10 @@ release — do not hand-edit it.
 - "Get Holdem from the Microsoft Store" in the tray menu. With the Store
   version installed, it offers to switch instead: this copy closes and starts
   the Store version, and can uninstall itself first. Shelves and settings
-  carry over. Starting this copy yourself while the Store version is
-  installed offers the same, until you choose "Keep using this copy".
+  carry over, also when the Store version has run on this PC before: its
+  own settings and shelves are then kept as backups beside them. Starting
+  this copy yourself while the Store version is installed offers the same,
+  until you choose "Keep using this copy".
 - "Hide the shelf when not in use", in a new Shelf section of Settings. The
   shelf hides after the set time however it was opened, even with items on
   it, and the items are still there the next time it opens. Off by default:

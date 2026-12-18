@@ -415,6 +415,7 @@
     "keep": "Chuyển, nhưng giữ bản này",
     "stay": "Tiếp tục dùng bản này",
     "cantRemove": "Bản này không tự gỡ được. Hãy chọn \"Chuyển, nhưng giữ bản này\", rồi gỡ nó trong Cài đặt Windows > Ứng dụng.",
-    "cantStart": "Holdem không khởi động được phiên bản Store. Hãy mở Holdem từ menu Start."
+    "cantStart": "Holdem không khởi động được phiên bản Store. Hãy mở Holdem từ menu Start.",
+    "cantHandOver": "Holdem không chuyển được kệ và cài đặt của bạn sang phiên bản Store, nên chưa có gì thay đổi."
   }
 }
