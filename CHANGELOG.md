@@ -25,6 +25,11 @@ release — do not hand-edit it.
   written out on each page, `llms.txt` Store links carry `?cid=website`, and
   the nav's "Get" button has an accessible name.
 
+### Changed
+
+- Website: the changelog page lists 3.3.0, and the open-source download
+  links point to the 3.3.0 installer.
+
 ## [3.3.0] - 2026-12-18
 
 ### Added

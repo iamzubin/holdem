@@ -60,6 +60,32 @@ export default function ChangelogPage() {
       <div className="mt-8 space-y-4">
         <div className="border-hairline bg-surface-1 rounded-xl border p-5">
           <div className="flex items-baseline justify-between gap-3">
+            <h2 className="text-xl font-bold">v3.3.0</h2>
+            <span className="bg-success/15 text-success shrink-0 rounded-full px-3 py-1 text-xs font-medium">
+              Open source
+            </span>
+          </div>
+          <p className="text-ink-subtle mt-1 text-sm">18 December 2026</p>
+          <p className="text-ink-muted mt-2">
+            The shelf can hide itself after a set time however it was opened,
+            and dragging items out can copy, move, or work like Explorer. Items
+            whose file was deleted or moved leave the shelf each time it opens,
+            and starting with Windows no longer flashes an empty window. Holding
+            a drag against a screen edge no longer opens the shelf; shake or
+            press the hotkey. With the Store version installed, the tray menu
+            offers to switch to it and takes your shelves and settings along.
+          </p>
+          <a
+            href={`${GITHUB_REPO}/releases/tag/3.3.0`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-block text-sm underline"
+          >
+            View v3.3.0 on GitHub →
+          </a>
+        </div>
+        <div className="border-hairline bg-surface-1 rounded-xl border p-5">
+          <div className="flex items-baseline justify-between gap-3">
             <h2 className="text-xl font-bold">1.0.0</h2>
             <span className="bg-lavender text-ink shrink-0 rounded-full px-3 py-1 text-xs font-medium">
               Microsoft Store
