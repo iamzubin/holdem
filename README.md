@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/iamzubin/holdem/releases/download/3.3.0/holdem_3.3.0_x64-setup.exe">Or download the free open-source version</a><br />
+  <a href="https://github.com/iamzubin/holdem/releases/download/3.3.1/holdem_3.3.1_x64-setup.exe">Or download the free open-source version</a><br />
   <sub>Windows 10/11 x64 · MIT · fewer features than the Store version · <a href="https://holdem.iamzub.in">Website</a> · <a href="https://github.com/iamzubin/holdem/releases">All releases</a></sub>
 </p>
 
@@ -80,7 +80,7 @@ New features ship in the Microsoft Store version. This repo is the open-source v
 
 👉 **[Get it from the Microsoft Store](https://apps.microsoft.com/detail/9NPKBTJ0SZ05?cid=github)**
 
-Or [download the open-source installer](https://github.com/iamzubin/holdem/releases/download/3.3.0/holdem_3.3.0_x64-setup.exe), or browse [all releases](https://github.com/iamzubin/holdem/releases).
+Or [download the open-source installer](https://github.com/iamzubin/holdem/releases/download/3.3.1/holdem_3.3.1_x64-setup.exe), or browse [all releases](https://github.com/iamzubin/holdem/releases).
 
 ## 🚀 Quick start
 
