@@ -10,15 +10,15 @@ import { OSS_SECTION_PATH, STORE_PRICE } from '@/lib/constants'
 const FAQS = [
   {
     q: 'What is Holdem?',
-    a: 'Holdem is a floating drag-and-drop shelf for Windows 10 and 11. You drop files, images, links or text on it, go to another folder, email or chat, then drag them out. You open it by starting a file drag (edge peek), shaking the mouse while dragging, or pressing Win+Shift+H.',
+    a: 'Holdem is a floating drag-and-drop shelf for Windows 10 and 11. You drop files, images, links or text on it, go to another folder, email or chat, then drag them out. You open it by shaking the mouse while dragging or pressing Win+Shift+H. In the Microsoft Store version, the shelf also peeks in from the screen edge when you start dragging a file.',
   },
   {
     q: 'What is the difference between the Store version and the open-source version?',
-    a: `The Microsoft Store version gets every new feature, starting with edge peek and a new app icon, and the Store keeps it updated. The open-source version on GitHub keeps the features it has today and only gets bug fixes.`,
+    a: `The Microsoft Store version gets every new feature, starting with edge peek and a new app icon, and the Store keeps it updated. The open-source version on GitHub has no edge peek, so you open the shelf yourself each time. It keeps the features it has today and only gets bug fixes.`,
   },
   {
     q: 'How much does Holdem cost?',
-    a: `The Microsoft Store version is a one-time purchase of ${STORE_PRICE} in the US. Prices in other regions are set by the Store. There is no subscription. A free, open-source version with fewer features is also available.`,
+    a: `The Microsoft Store version is a one-time purchase of ${STORE_PRICE} in the US. Prices in other regions are set by the Store. There is no subscription. A free, open-source version without edge peek is also available.`,
   },
   {
     q: 'Which Windows versions are supported?',
@@ -66,6 +66,7 @@ const STORE_POINTS = [
 
 const OSS_POINTS = [
   'Shake, hotkey, shelves, preview and image tools',
+  'No edge peek: you open the shelf yourself',
   'Checks GitHub for updates and asks before installing',
   'MIT-licensed source on GitHub',
 ]
@@ -156,7 +157,7 @@ export default function Home() {
         />
         <p className="text-ink-muted mx-auto mt-6 max-w-xl text-center leading-relaxed">
           The Microsoft Store version is where Holdem grows. The free
-          open-source version has fewer features.
+          open-source version has no edge peek and only gets bug fixes.
         </p>
 
         <div className="mx-auto mt-14 grid max-w-5xl gap-4 md:grid-cols-[1.25fr_1fr]">

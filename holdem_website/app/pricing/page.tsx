@@ -34,7 +34,7 @@ const faqSchema = {
       name: 'How much does Holdem cost?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `The Microsoft Store version is a one-time purchase of ${STORE_PRICE} in the US. Prices in other regions are set by the Store. There is no subscription. A free, open-source version with fewer features is also available.`,
+        text: `The Microsoft Store version is a one-time purchase of ${STORE_PRICE} in the US. Prices in other regions are set by the Store. There is no subscription. A free, open-source version without edge peek is also available.`,
       },
     },
     {
@@ -42,7 +42,7 @@ const faqSchema = {
       name: 'What do I get in the Store version?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Every new feature, starting with edge peek and a new app icon, and updates through the Microsoft Store. The open-source version keeps the features it has today and only gets bug fixes.',
+        text: 'Every new feature, starting with edge peek and a new app icon, and updates through the Microsoft Store. The open-source version has no edge peek. It keeps the features it has today and only gets bug fixes.',
       },
     },
     {
@@ -91,7 +91,7 @@ export default function PricingPage() {
         <Link href={OSS_SECTION_PATH} className="underline">
           open-source version
         </Link>{' '}
-        with fewer features is also available on GitHub.
+        without edge peek is also available on GitHub.
       </p>
       <p className="text-ink-muted mt-4">
         If you are comparing shelves, here is what the alternatives cost. We
@@ -113,7 +113,7 @@ export default function PricingPage() {
               <td className="px-4 py-3 font-medium">Holdem</td>
               <td className="px-4 py-3">
                 {STORE_PRICE} one-time on the Microsoft Store. A free,
-                open-source version with fewer features is also available.
+                open-source version without edge peek is also available.
               </td>
               <td className="px-4 py-3">Windows 10/11</td>
             </tr>

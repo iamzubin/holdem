@@ -31,7 +31,7 @@ const faqs = [
   },
   {
     q: 'How much does Holdem cost?',
-    a: `Holdem is a one-time purchase on the Microsoft Store (${STORE_PRICE} in the US). A free, open-source version with fewer features is also available.`,
+    a: `Holdem is a one-time purchase on the Microsoft Store (${STORE_PRICE} in the US). A free, open-source version without edge peek is also available.`,
   },
 ]
 
@@ -49,7 +49,7 @@ const related = [
 const ROWS: [string, string, string][] = [
   [
     'Price',
-    `${STORE_PRICE} one-time on the Microsoft Store. A free, open-source version with fewer features is also available.`,
+    `${STORE_PRICE} one-time on the Microsoft Store. A free, open-source version without edge peek is also available.`,
     'Free, open source (MIT)',
   ],
   [

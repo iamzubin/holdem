@@ -30,7 +30,7 @@ export function GetHoldem({
         href={OSS_SECTION_PATH}
         className="text-ink-subtle hover:text-ink text-xs underline decoration-current/30 underline-offset-4 transition-colors"
       >
-        Or get the free open-source version, with fewer features
+        Or get the free open-source version, without edge peek
       </Link>
     </div>
   )
