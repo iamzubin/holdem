@@ -60,6 +60,32 @@ export default function ChangelogPage() {
       <div className="mt-8 space-y-4">
         <div className="border-hairline bg-surface-1 rounded-xl border p-5">
           <div className="flex items-baseline justify-between gap-3">
+            <h2 className="text-xl font-bold">1.0.2</h2>
+            <span className="bg-lavender text-ink shrink-0 rounded-full px-3 py-1 text-xs font-medium">
+              Microsoft Store
+            </span>
+          </div>
+          <p className="text-ink-subtle mt-1 text-sm">24 December 2026</p>
+          <p className="text-ink-muted mt-2">
+            A short tutorial on the first run, which you can replay from
+            Settings &gt; General &gt; Tutorial. Drop an app from the Start
+            menu, This PC or a library on the shelf to keep a shortcut to it.
+            During a free trial, Settings shows the days left, and Holdem
+            reminds you two days before the trial ends and again on the last
+            day. Turning off &quot;Start Holdem when you sign in&quot; asks
+            first.
+          </p>
+          <p className="text-ink-muted mt-2">
+            The shelf no longer starts light grey with white text in dark mode.
+            Shaking and edge peek work from maximized windows when the taskbar
+            hides itself. A drop on the edge peek or a paste from the tray menu
+            that fails now opens the shelf and says why. Pasting and copying
+            wait up to half a second for another app that has the clipboard
+            open.
+          </p>
+        </div>
+        <div className="border-hairline bg-surface-1 rounded-xl border p-5">
+          <div className="flex items-baseline justify-between gap-3">
             <h2 className="text-xl font-bold">v3.3.1</h2>
             <span className="bg-success/15 text-success shrink-0 rounded-full px-3 py-1 text-xs font-medium">
               Open source
