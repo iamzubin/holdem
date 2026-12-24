@@ -1,11 +1,11 @@
 {
-  "version": "3.3.0",
-  "notes": "Release notes for Holdem 3.3.0",
-  "pub_date": "2026-12-18T18:40:59.969Z",
+  "version": "3.3.1",
+  "notes": "Release notes for Holdem 3.3.1",
+  "pub_date": "2026-12-24T16:32:07.978Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWUt1Nm91NG90ZU04eHZFazBLOUlQZ2FJM0hKSEU0NUpYUi8rQjNTTWZvMjlWRHhWOVFKV0hGaVlwWi9TL2RybmZEVzgzbmd5RXZYcmhxSnRsVEljREJjbzFiWE8xWkFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjE5MjU4CWZpbGU6aG9sZGVtXzMuMy4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjozLjMuMApaT3J4UU5XZUY1OWwwenc2U0t6S2VPbFpKUU16dnRVc0NsMitoOFBGbzJoVWJOdllEaFhrM2VvOStVdDlQUm9hdUFiU0krN2U4amZrRnZQenBUa25Bdz09Cg==",
-      "url": "https://github.com/iamzubin/holdem/releases/download/3.3.0/holdem_3.3.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWUt1Nm91NG90ZUFYSFR5cldFMlY2K0w0ZXhEcTF4YkRKeW9LWFBmVGhOUFhKVWJXeVUzWmQyWW5kTDVaQ2FVRC9nazZ5b0pQUEV4SDZzODdwUVhEazR2dEhHdGxuWnc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MTI5OTI2CWZpbGU6aG9sZGVtXzMuMy4xX3g2NC1zZXR1cC5leGUJdmVyc2lvbjozLjMuMQpsM1lFYXlUdHpFTUFwK2k5Sm9uR25lL3c2dG4xQmhGSGZRS3N2SmxpeXpVREtWT0toZlNkaC95RU9GS21TeS9sZlFoLzVGNTlTVXQ1cTk5TkQrV2VBdz09Cg==",
+      "url": "https://github.com/iamzubin/holdem/releases/download/3.3.1/holdem_3.3.1_x64-setup.exe"
     }
   }
 }

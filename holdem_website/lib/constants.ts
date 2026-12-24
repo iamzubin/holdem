@@ -10,6 +10,6 @@ export const STORE_PRICE = '$4.99'
 
 // The open-source build on GitHub. It stays on the 3.3.0 feature set and only
 // gets bug fixes; new features ship in the Store version.
-export const OSS_VERSION = '3.3.0'
+export const OSS_VERSION = '3.3.1'
 export const DOWNLOAD_URL_FALLBACK = `${GITHUB_REPO}/releases/download/${OSS_VERSION}/holdem_${OSS_VERSION}_x64-setup.exe`
 export const OSS_SECTION_PATH = '/download#open-source'

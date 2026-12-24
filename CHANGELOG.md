@@ -8,6 +8,11 @@ release — do not hand-edit it.
 
 ## [Unreleased]
 
+### Changed
+
+- Website: the changelog page lists 3.3.1, and the open-source download
+  links point to the 3.3.1 installer.
+
 ## [3.3.1] - 2026-12-24
 
 ### Fixed

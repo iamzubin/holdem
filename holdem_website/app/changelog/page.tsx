@@ -60,6 +60,28 @@ export default function ChangelogPage() {
       <div className="mt-8 space-y-4">
         <div className="border-hairline bg-surface-1 rounded-xl border p-5">
           <div className="flex items-baseline justify-between gap-3">
+            <h2 className="text-xl font-bold">v3.3.1</h2>
+            <span className="bg-success/15 text-success shrink-0 rounded-full px-3 py-1 text-xs font-medium">
+              Open source
+            </span>
+          </div>
+          <p className="text-ink-subtle mt-1 text-sm">24 December 2026</p>
+          <p className="text-ink-muted mt-2">
+            Shaking a file opens the shelf from a maximized window when the
+            taskbar hides itself or is on another monitor. Holdem took such
+            windows for full screen. Full-screen apps still block shaking.
+          </p>
+          <a
+            href={`${GITHUB_REPO}/releases/tag/3.3.1`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-block text-sm underline"
+          >
+            View v3.3.1 on GitHub →
+          </a>
+        </div>
+        <div className="border-hairline bg-surface-1 rounded-xl border p-5">
+          <div className="flex items-baseline justify-between gap-3">
             <h2 className="text-xl font-bold">v3.3.0</h2>
             <span className="bg-success/15 text-success shrink-0 rounded-full px-3 py-1 text-xs font-medium">
               Open source
