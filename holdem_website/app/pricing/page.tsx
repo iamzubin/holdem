@@ -1,17 +1,22 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { GetHoldem } from '../components/get-holdem'
-import { OSS_SECTION_PATH, STORE_PRICE, STORE_URL } from '@/lib/constants'
+import {
+  OSS_SECTION_PATH,
+  STORE_PRICE,
+  STORE_TRIAL,
+  STORE_URL,
+} from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: 'Pricing',
-  description: `Holdem is a ${STORE_PRICE} one-time purchase on the Microsoft Store. A free, open-source version with fewer features is also available. Compare it with Dropover Pro ($6.99), Yoink ($8.99), Dropshelf Pro, and DropPoint.`,
+  description: `Holdem is a ${STORE_PRICE} one-time purchase on the Microsoft Store, with a ${STORE_TRIAL}. A free, open-source version with fewer features is also available. Compare it with Dropover Pro ($6.99), Yoink ($8.99), Dropshelf Pro, and DropPoint.`,
   alternates: {
     canonical: 'https://holdem.iamzub.in/pricing',
   },
   openGraph: {
     title: 'Pricing | Holdem',
-    description: `${STORE_PRICE} one-time on the Microsoft Store. See how it compares.`,
+    description: `${STORE_PRICE} one-time on the Microsoft Store, with a ${STORE_TRIAL}. See how it compares.`,
     url: 'https://holdem.iamzub.in/pricing',
     images: [
       {
@@ -34,7 +39,7 @@ const faqSchema = {
       name: 'How much does Holdem cost?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `The Microsoft Store version is a one-time purchase of ${STORE_PRICE} in the US. Prices in other regions are set by the Store. There is no subscription. A free, open-source version without edge peek is also available.`,
+        text: `The Microsoft Store version is a one-time purchase of ${STORE_PRICE} in the US, with a ${STORE_TRIAL}. When the trial ends, Windows stops opening Holdem and offers to buy it. Prices in other regions are set by the Store. There is no subscription. A free, open-source version without edge peek is also available.`,
       },
     },
     {
@@ -82,9 +87,10 @@ export default function PricingPage() {
         >
           Microsoft Store
         </a>
-        . The price shown is in US dollars; the Store sets the price in other
-        regions. The Store version gets every new feature and updates through
-        the Store.
+        , with a {STORE_TRIAL}. When the trial ends, Windows stops opening
+        Holdem and offers to buy it. The price shown is in US dollars; the Store
+        sets the price in other regions. The Store version gets every new
+        feature and updates through the Store.
       </p>
       <p className="text-ink-muted mt-4">
         A free{' '}
@@ -112,8 +118,9 @@ export default function PricingPage() {
             <tr>
               <td className="px-4 py-3 font-medium">Holdem</td>
               <td className="px-4 py-3">
-                {STORE_PRICE} one-time on the Microsoft Store. A free,
-                open-source version without edge peek is also available.
+                {STORE_PRICE} one-time on the Microsoft Store, with a{' '}
+                {STORE_TRIAL}. A free, open-source version without edge peek is
+                also available.
               </td>
               <td className="px-4 py-3">Windows 10/11</td>
             </tr>

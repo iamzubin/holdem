@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { GetHoldem } from '../../components/get-holdem'
-import { STORE_PRICE } from '@/lib/constants'
+import { STORE_PRICE, STORE_TRIAL } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: 'Holdem vs Yoink: Yoink Alternative for Windows',
@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     q: 'How much does Yoink cost vs Holdem?',
-    a: `Per the developer site and Mac App Store, Yoink is a $8.99 (US) one-time purchase, also available through Setapp, with a free trial on the developer website. Holdem is a one-time purchase on the Microsoft Store (${STORE_PRICE} in the US). A free, open-source version without edge peek is also available.`,
+    a: `Per the developer site and Mac App Store, Yoink is a $8.99 (US) one-time purchase, also available through Setapp, with a free trial on the developer website. Holdem is a one-time purchase on the Microsoft Store (${STORE_PRICE} in the US), with a ${STORE_TRIAL}. A free, open-source version without edge peek is also available.`,
   },
   {
     q: "Does Holdem work like Yoink's shelf?",
@@ -138,8 +138,9 @@ export default function VsYoinkPage() {
               <tr>
                 <td className="px-4 py-3 font-medium">Pricing</td>
                 <td className="px-4 py-3">
-                  {STORE_PRICE} one-time on the Microsoft Store. A free,
-                  open-source version without edge peek is also available.
+                  {STORE_PRICE} one-time on the Microsoft Store, with a{' '}
+                  {STORE_TRIAL}. A free, open-source version without edge peek
+                  is also available.
                 </td>
                 <td className="px-4 py-3">
                   $8.99 (US) one-time from the Mac App Store, direct, or Setapp;
@@ -302,11 +303,11 @@ export default function VsYoinkPage() {
           free updates, and can try it first with the free trial from the
           developer&apos;s site. There is no subscription and no per-feature
           unlock. Holdem works the same way on Windows. It is a one-time
-          purchase on the Microsoft Store ({STORE_PRICE} in the US) with no
-          subscription. A free, open-source version without edge peek is also
-          available. Neither app has a wait timer, unlike the freemium shelves
-          on Windows and Mac. See <Link href="/pricing">pricing</Link> for
-          details.
+          purchase on the Microsoft Store ({STORE_PRICE} in the US) with a{' '}
+          {STORE_TRIAL} and no subscription. A free, open-source version without
+          edge peek is also available. Neither app has a wait timer, unlike the
+          freemium shelves on Windows and Mac. See{' '}
+          <Link href="/pricing">pricing</Link> for details.
         </p>
 
         <h2>Shelf behavior: edge vs cursor</h2>

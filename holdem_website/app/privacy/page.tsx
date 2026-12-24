@@ -22,7 +22,9 @@ const EVENTS = [
   'items dragged out, with a count and whether they were dropped somewhere',
   'items removed, with a count',
   'shelf cleared, with a count',
-  "a drop that couldn't be added, with the reason and a count",
+  "a drop or paste that couldn't be added, with the reason and a count. The Microsoft Store version also sends whether it was a drop or a paste, and for unsupported content its general kind, such as part of a web page",
+  'first launch, first item added, and first item dragged out (the Microsoft Store version only)',
+  'tutorial started, each step done, finished, or skipped, with the step, whether you did it or pressed Next, and whether it was a replay (the Microsoft Store version only)',
   'hotkey registered',
   'usage data turned on',
   'start with Windows turned on or off',
@@ -67,7 +69,7 @@ export default function PrivacyPage() {
         Privacy
       </p>
       <h1 className="mb-3 text-3xl font-bold md:text-4xl">Privacy policy</h1>
-      <p className="text-ink-subtle text-sm">Last updated November 17, 2026</p>
+      <p className="text-ink-subtle text-sm">Last updated December 24, 2026</p>
       <p className="text-ink-muted mt-4">
         Holdem is made by Zubin Choudhary. It needs no account, and your files
         never leave your computer.
@@ -110,9 +112,12 @@ export default function PrivacyPage() {
           ))}
         </ul>
         <p>
-          Each event carries the Holdem version and a random ID created on your
-          computer at install. Events never include file names, paths, file
-          contents, or anything you typed.
+          Each event carries the Holdem and Windows versions and a random ID
+          created on your computer at install. The Microsoft Store version also
+          sends whether the copy came from the Microsoft Store or GitHub. The
+          open-source version doesn&apos;t send that. Events never include file
+          names, paths, file contents, window titles, app names, or anything you
+          typed.
         </p>
         <p>
           Holdem turns off PostHog&apos;s IP-based location lookup and tells
@@ -133,7 +138,7 @@ export default function PrivacyPage() {
       </Section>
 
       <Section title="Internet use">
-        <p>Holdem uses the internet only for these three things:</p>
+        <p>Holdem uses the internet only for these four things:</p>
         <ul className="list-disc space-y-2 pl-6">
           <li>Usage data, only if you turn it on.</li>
           <li>
@@ -144,6 +149,11 @@ export default function PrivacyPage() {
             Updates. The Microsoft Store updates the Store version. The website
             version checks holdem.iamzub.in and GitHub for updates, and asks
             before installing one.
+          </li>
+          <li>
+            The Microsoft Store version asks the Store whether this is a free
+            trial and when it ends. Before a trial ends, it also asks what
+            Holdem costs in your region.
           </li>
         </ul>
       </Section>

@@ -7,11 +7,12 @@ import {
   DOWNLOAD_URL_FALLBACK,
   GITHUB_REPO,
   STORE_PRICE,
+  STORE_TRIAL,
 } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: 'Download Holdem for Windows',
-  description: `Get Holdem from the Microsoft Store: a drag-and-drop file shelf for Windows 10 and 11, ${STORE_PRICE} one-time purchase. A free, open-source version with fewer features is also available.`,
+  description: `Get Holdem from the Microsoft Store: a drag-and-drop file shelf for Windows 10 and 11, ${STORE_PRICE} one-time purchase with a ${STORE_TRIAL}. A free, open-source version with fewer features is also available.`,
   alternates: {
     canonical: 'https://holdem.iamzub.in/download',
   },
@@ -73,7 +74,8 @@ export default function DownloadPage() {
         </h1>
         <p className="text-ink-muted mt-6 max-w-lg leading-relaxed">
           The Microsoft Store version gets every new feature and updates through
-          the Store. It&apos;s a one-time purchase of {STORE_PRICE} in the US.
+          the Store. It&apos;s a one-time purchase of {STORE_PRICE} in the US,
+          with a {STORE_TRIAL}.
         </p>
         <StoreBadge className="mt-8" height={56} />
         <p className="text-ink-subtle mt-3 text-xs">
@@ -156,8 +158,8 @@ export default function DownloadPage() {
       <h2 className="mt-16 mb-4 text-xl font-medium">Install</h2>
       <ol className="text-ink-muted list-decimal space-y-2 pl-6">
         <li>
-          Click <strong>Get it from Microsoft</strong> above, then{' '}
-          <strong>Buy</strong> in the Store.
+          Click <strong>Get it from Microsoft</strong> above, then start the
+          free trial or buy Holdem in the Store.
         </li>
         <li>Holdem starts in the system tray and starts with Windows.</li>
         <li>

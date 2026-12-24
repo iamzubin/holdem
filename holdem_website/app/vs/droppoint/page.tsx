@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { GetHoldem } from '../../components/get-holdem'
-import { STORE_PRICE } from '@/lib/constants'
+import { STORE_PRICE, STORE_TRIAL } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: 'Holdem vs DropPoint: DropPoint Alternative for Windows',
@@ -129,8 +129,9 @@ export default function VsDroppointPage() {
               <tr>
                 <td className="px-4 py-3 font-medium">Pricing &amp; license</td>
                 <td className="px-4 py-3">
-                  {STORE_PRICE} one-time on the Microsoft Store. A free,
-                  open-source version without edge peek is also available.
+                  {STORE_PRICE} one-time on the Microsoft Store, with a{' '}
+                  {STORE_TRIAL}. A free, open-source version without edge peek
+                  is also available.
                 </td>
                 <td className="px-4 py-3">Free, open-source (GPL-3.0)</td>
               </tr>

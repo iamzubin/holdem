@@ -14,6 +14,11 @@ release — do not hand-edit it.
   links point to the 3.3.1 installer.
 - Website and README: say that the open-source version has no edge peek, and
   that edge peek is in the Store version wherever a page describes it.
+- Website: the privacy page lists the usage events that the next Store version
+  adds, says that each event carries the Windows version, and says that the
+  Store version asks the Store about the free trial and the price.
+- Website and README: the Store version has a 7-day free trial.
+- Website: the changelog page lists the Store's 1.0.1 release.
 
 ## [3.3.1] - 2026-12-24
 

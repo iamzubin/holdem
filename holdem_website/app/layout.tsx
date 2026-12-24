@@ -9,6 +9,8 @@ import {
   GITHUB_REPO,
   STORE_PRICE,
   STORE_PRODUCT_ID,
+  STORE_TRIAL,
+  STORE_VERSION,
   WEBSITE_URL,
 } from '@/lib/constants'
 
@@ -105,12 +107,11 @@ export default function RootLayout({
         '@id': `${WEBSITE_URL}/#app`,
         name: 'Holdem',
         alternateName: 'Holdem - Drag & Drop Shelf',
-        description:
-          'Holdem is a floating drag-and-drop shelf for Windows. Drop files, images, links and text on it, go to another folder, email or chat, then drag them out. A one-time purchase on the Microsoft Store. A free, open-source version with fewer features is also available.',
+        description: `Holdem is a floating drag-and-drop shelf for Windows. Drop files, images, links and text on it, go to another folder, email or chat, then drag them out. A one-time purchase on the Microsoft Store, with a ${STORE_TRIAL}. A free, open-source version with fewer features is also available.`,
         applicationCategory: 'UtilitiesApplication',
         applicationSubCategory: 'File management',
         operatingSystem: 'Windows 10 version 1809 or later, Windows 11 (x64)',
-        softwareVersion: '1.0.0',
+        softwareVersion: STORE_VERSION,
         url: WEBSITE_URL,
         image: `${WEBSITE_URL}/holdem-icon.svg`,
         screenshot: `${WEBSITE_URL}/og.png`,
