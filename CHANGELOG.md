@@ -8,6 +8,8 @@ release — do not hand-edit it.
 
 ## [Unreleased]
 
+## [3.3.1] - 2026-12-24
+
 ### Fixed
 
 - Shaking a file opens the shelf when the window in front is maximized, or as

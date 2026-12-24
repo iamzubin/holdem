@@ -1,6 +1,6 @@
 [package]
 name = "holdem"
-version = "3.3.0"
+version = "3.3.1"
 description = "Holdem: a floating file shelf for Windows"
 authors = ["Zubin"]
 edition = "2021"
