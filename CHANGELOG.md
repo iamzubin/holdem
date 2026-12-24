@@ -10,6 +10,10 @@ release — do not hand-edit it.
 
 ### Fixed
 
+- Shaking a file opens the shelf when the window in front is maximized, or as
+  big as the screen, and the taskbar hides itself or is on another monitor.
+  Holdem took such windows for full screen. Full-screen apps still block
+  shaking. (#112)
 - Website: the site-wide structured data no longer puts the open-source
   version's $0 offer on the Store app's entry; the open-source version has its
   own entry.

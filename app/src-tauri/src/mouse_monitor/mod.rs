@@ -10,13 +10,14 @@ use std::thread;
 use std::time::{Duration, Instant};
 use tauri::{AppHandle, Manager, State};
 use tracing::info;
-use windows::Win32::Foundation::POINT;
+use windows::Win32::Foundation::{POINT, RECT};
 use windows::Win32::System::Threading::{
     OpenProcess, QueryFullProcessImageNameW, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION,
 };
 use windows::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LBUTTON, VK_RBUTTON};
 use windows::Win32::UI::WindowsAndMessaging::{
-    GetCursorPos, GetForegroundWindow, GetWindowThreadProcessId,
+    GetCursorPos, GetForegroundWindow, GetWindowThreadProcessId, WS_CAPTION, WS_MAXIMIZE,
+    WS_THICKFRAME,
 };
 
 fn get_mouse_pos() -> POINT {
@@ -113,14 +114,38 @@ fn drag_in_progress() -> bool {
     }
 }
 
-/// True when the foreground window covers its whole monitor (games, videos,
+/// True when a window with this rectangle and style (`GWL_STYLE`) is full
+/// screen on a monitor with this rectangle.
+///
+/// The rectangle alone can't tell. A maximized window hangs its resize
+/// borders over the edges of the work area, and the work area is the whole
+/// monitor when the taskbar hides itself or is on another monitor. A window
+/// that isn't maximized can be that big too: Explorer reopens at the size it
+/// last had, and window managers fill the screen.
+///
+/// The maximized flag alone can't either: Explorer, Chromium browsers and
+/// Windows Terminal keep it when F11 is pressed in a maximized window. What
+/// apps drop for full screen is the title bar and the resize border.
+fn is_fullscreen(window: RECT, monitor: RECT, style: u32) -> bool {
+    let covers_monitor = window.left <= monitor.left
+        && window.top <= monitor.top
+        && window.right >= monitor.right
+        && window.bottom >= monitor.bottom;
+    // WS_CAPTION is two bits, and one of them alone is only a border.
+    let has_title_bar = style & WS_CAPTION.0 == WS_CAPTION.0;
+    let resizable_or_maximized = style & (WS_THICKFRAME.0 | WS_MAXIMIZE.0) != 0;
+    covers_monitor && !(has_title_bar && resizable_or_maximized)
+}
+
+/// True when the foreground window is full screen (games, videos,
 /// presentations). Shaking there is ordinary input, never a drag.
 fn foreground_is_fullscreen() -> bool {
-    use windows::Win32::Foundation::RECT;
     use windows::Win32::Graphics::Gdi::{
         GetMonitorInfoW, MonitorFromWindow, MONITORINFO, MONITOR_DEFAULTTONEAREST,
     };
-    use windows::Win32::UI::WindowsAndMessaging::{GetClassNameW, GetWindowRect};
+    use windows::Win32::UI::WindowsAndMessaging::{
+        GetClassNameW, GetWindowLongPtrW, GetWindowRect, GWL_STYLE,
+    };
     unsafe {
         let hwnd = GetForegroundWindow();
         if hwnd.0.is_null() {
@@ -145,8 +170,9 @@ fn foreground_is_fullscreen() -> bool {
         if !GetMonitorInfoW(monitor, &mut info).as_bool() {
             return false;
         }
-        let m = info.rcMonitor;
-        rect.left <= m.left && rect.top <= m.top && rect.right >= m.right && rect.bottom >= m.bottom
+        // Window styles are the low 32 bits.
+        let style = GetWindowLongPtrW(hwnd, GWL_STYLE) as u32;
+        is_fullscreen(rect, info.rcMonitor, style)
     }
 }
 
@@ -409,6 +435,74 @@ mod tests {
         assert!(!UnusedShelf { in_use: true, ..quiet }.should_hide(), "pointer on it");
         assert!(!UnusedShelf { dropped_on: true, ..quiet }.should_hide());
         assert!(!UnusedShelf { has_items: true, ..quiet }.should_hide());
+    }
+
+    fn rect(left: i32, top: i32, right: i32, bottom: i32) -> RECT {
+        RECT { left, top, right, bottom }
+    }
+
+    // Styles read from real windows on Windows 11.
+    const EXPLORER_NORMAL: u32 = 0x14cf_0000;
+    const EXPLORER_MAXIMIZED: u32 = 0x15cf_0000;
+    const EXPLORER_F11: u32 = 0x140a_0000;
+    const EXPLORER_F11_FROM_MAXIMIZED: u32 = 0x150a_0000;
+
+    #[test]
+    fn a_maximized_window_is_not_fullscreen() {
+        let monitor = rect(0, 0, 2560, 1440);
+        // Issue #112: with an auto-hidden taskbar it covers the monitor.
+        assert!(!is_fullscreen(rect(-8, -8, 2568, 1448), monitor, EXPLORER_MAXIMIZED));
+        // The taskbar always showing.
+        assert!(!is_fullscreen(rect(-8, -8, 2568, 1400), monitor, EXPLORER_MAXIMIZED));
+        // Apps that draw their own title bar and don't overhang the edges.
+        assert!(!is_fullscreen(monitor, monitor, EXPLORER_MAXIMIZED));
+        // The popup bit of UWP apps and VLC doesn't matter.
+        assert!(!is_fullscreen(rect(-8, -8, 2568, 1448), monitor, 0x95cf_0000));
+        assert!(!is_fullscreen(rect(-8, -8, 2568, 1448), monitor, 0x97cf_0000));
+    }
+
+    #[test]
+    fn a_normal_window_as_big_as_the_monitor_is_not_fullscreen() {
+        // Explorer, reopened at the size of a maximized window.
+        let monitor = rect(0, 0, 2560, 1440);
+        assert!(!is_fullscreen(rect(-8, -8, 2568, 1448), monitor, EXPLORER_NORMAL));
+        assert!(!is_fullscreen(monitor, monitor, EXPLORER_NORMAL));
+    }
+
+    #[test]
+    fn a_maximized_window_on_a_second_monitor_is_not_fullscreen() {
+        // Worked out, not measured: left of the main monitor, 150% scaling
+        // (wider borders), no taskbar.
+        let monitor = rect(-3840, -200, 0, 1960);
+        assert!(!is_fullscreen(rect(-3851, -211, 11, 1971), monitor, EXPLORER_MAXIMIZED));
+        assert!(is_fullscreen(monitor, monitor, EXPLORER_F11_FROM_MAXIMIZED));
+    }
+
+    #[test]
+    fn real_fullscreen_still_counts() {
+        let monitor = rect(0, 0, 2560, 1440);
+        for (app, style) in [
+            ("Explorer, F11", EXPLORER_F11),
+            ("Explorer, F11 while maximized", EXPLORER_F11_FROM_MAXIMIZED),
+            ("Brave, F11", 0x160b_0000),
+            ("Brave, F11 or page video while maximized", 0x170b_0000),
+            ("Windows Terminal, F11 while maximized", 0x9500_0000),
+            ("Calculator, Win+Shift+Enter", 0x940b_0000),
+            ("VLC, fullscreen video", 0x9608_0000),
+            ("a borderless game: WS_POPUP | WS_VISIBLE", 0x9000_0000),
+            // WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+            ("a fixed-size game that keeps its title bar style", 0x10ca_0000),
+        ] {
+            assert!(is_fullscreen(monitor, monitor, style), "{app}");
+        }
+    }
+
+    #[test]
+    fn a_window_smaller_than_the_monitor_is_not_fullscreen() {
+        let monitor = rect(0, 0, 2560, 1440);
+        assert!(!is_fullscreen(rect(908, 343, 2366, 1282), monitor, EXPLORER_NORMAL));
+        // Borderless, but it leaves the taskbar visible.
+        assert!(!is_fullscreen(rect(0, 0, 2560, 1392), monitor, 0x9000_0000));
     }
 
     #[test]
