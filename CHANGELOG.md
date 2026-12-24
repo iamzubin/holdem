@@ -18,7 +18,7 @@ release — do not hand-edit it.
   adds, says that each event carries the Windows version, and says that the
   Store version asks the Store about the free trial and the price.
 - Website and README: the Store version has a 7-day free trial.
-- Website: the changelog page lists the Store's 1.0.1 release.
+- Website: the changelog page lists the Store's 1.0.1 and 1.0.2 releases.
 
 ## [3.3.1] - 2026-12-24
 
