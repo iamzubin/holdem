@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SeoArticle, seoMetadata } from '../components/seo-article'
-import { STORE_PRICE } from '@/lib/constants'
+import { STORE_PRICE, STORE_TRIAL } from '@/lib/constants'
 
 export const metadata: Metadata = seoMetadata({
   path: '/drag-and-drop-shelf-windows',
@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: 'What does Holdem cost?',
-    a: `Holdem is a one-time purchase of ${STORE_PRICE} in the US on the Microsoft Store. A free, open-source version without edge peek is also available.`,
+    a: `Holdem is a one-time purchase of ${STORE_PRICE} in the US on the Microsoft Store, with a ${STORE_TRIAL}. A free, open-source version without edge peek is also available.`,
   },
 ]
 

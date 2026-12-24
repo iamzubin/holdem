@@ -1,13 +1,13 @@
 # Holdem
 
-> Holdem is a floating drag-and-drop file shelf for Windows, the Windows counterpart to Dropover. Get it from the Microsoft Store for $4.99 one-time (US price; the Store sets other regions). The Store version gets every new feature. A free, open-source (MIT) version without edge peek is also available on GitHub. Windows 10 (1809+) and 11, x64. Built with Tauri and Rust.
+> Holdem is a floating drag-and-drop file shelf for Windows, the Windows counterpart to Dropover. Get it from the Microsoft Store for $4.99 one-time, with a 7-day free trial (US price; the Store sets other regions). The Store version gets every new feature. A free, open-source (MIT) version without edge peek is also available on GitHub. Windows 10 (1809+) and 11, x64. Built with Tauri and Rust.
 
 ## Docs
 
 - [How to use Holdem](https://holdem.iamzub.in/docs): install, open the shelf with edge peek, a mouse shake or the hotkey, stash, drop. What you can stash, tips, comparisons.
 - [Download](https://holdem.iamzub.in/download): Microsoft Store (https://apps.microsoft.com/detail/9NPKBTJ0SZ05?cid=website), with a table of what each version has. The open-source version's installer: https://github.com/iamzubin/holdem/releases/download/3.3.1/holdem_3.3.1_x64-setup.exe
-- [Pricing](https://holdem.iamzub.in/pricing): $4.99 one-time on the Microsoft Store, no subscription, no trial. A free, open-source version without edge peek is also available.
-- [Changelog](https://holdem.iamzub.in/changelog): Store 1.0.0 edge peek and a new app icon; earlier GitHub releases added multiple shelves, persistent shelf, preview, item actions, image resize and convert, paste, file-drop reliability, native OLE drops and 25 languages.
+- [Pricing](https://holdem.iamzub.in/pricing): $4.99 one-time on the Microsoft Store, 7-day free trial, no subscription. A free, open-source version without edge peek is also available.
+- [Changelog](https://holdem.iamzub.in/changelog): Store 1.0.1 settings to hide the shelf after a set time and to move items when dragging out; Store 1.0.0 edge peek and a new app icon; earlier GitHub releases added multiple shelves, persistent shelf, preview, item actions, image resize and convert, paste, file-drop reliability, native OLE drops and 25 languages.
 - [Comparisons](https://holdem.iamzub.in/vs): Holdem compared with other shelf apps
   - [vs Dropover](https://holdem.iamzub.in/vs/dropover)
   - [vs Dropshelf](https://holdem.iamzub.in/vs/dropshelf)
@@ -22,7 +22,7 @@
 
 ## Two versions
 
-- Microsoft Store version 1.0.0: $4.99 one-time. Gets all new features. Updated by the Microsoft Store. Store-only today: edge peek and the new app icon.
+- Microsoft Store version 1.0.1: $4.99 one-time, with a 7-day free trial. Gets all new features. Updated by the Microsoft Store. Store-only today: edge peek and the new app icon.
 - Open-source version on GitHub: free, MIT. No edge peek. Bug fixes only since 2026-11-16, no new features. Checks holdem.iamzub.in and GitHub for updates and asks before installing one.
 - Installing the Store version closes a GitHub copy when it starts, and the GitHub copy stops opening the shelf at startup.
 
@@ -46,7 +46,7 @@
 
 ## FAQ
 
-- How much is it? $4.99 one-time on the Microsoft Store in the US. No subscription and no trial. A free, open-source version without edge peek is also available.
+- How much is it? $4.99 one-time on the Microsoft Store in the US. It has a 7-day free trial and no subscription. When the trial ends, Windows stops opening Holdem and offers to buy it. A free, open-source version without edge peek is also available.
 - Is the Store version open source? No. Only the open-source version on GitHub is.
 - Windows versions? Windows 10 version 1809 or later and Windows 11 (x64).
 - Dropover, Yoink or Dropshelf alternative? Yes. Dropover and Yoink are Mac-only. Holdem brings the shelf to Windows.

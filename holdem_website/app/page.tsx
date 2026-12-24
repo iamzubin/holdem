@@ -5,7 +5,7 @@ import { FeatureCards } from './components/feature-cards'
 import { GetHoldem } from './components/get-holdem'
 import { HeroMedia } from './components/hero-media'
 import { StoreBadge } from './components/store-badge'
-import { OSS_SECTION_PATH, STORE_PRICE } from '@/lib/constants'
+import { OSS_SECTION_PATH, STORE_PRICE, STORE_TRIAL } from '@/lib/constants'
 
 const FAQS = [
   {
@@ -18,7 +18,7 @@ const FAQS = [
   },
   {
     q: 'How much does Holdem cost?',
-    a: `The Microsoft Store version is a one-time purchase of ${STORE_PRICE} in the US. Prices in other regions are set by the Store. There is no subscription. A free, open-source version without edge peek is also available.`,
+    a: `The Microsoft Store version is a one-time purchase of ${STORE_PRICE} in the US, with a ${STORE_TRIAL}. When the trial ends, Windows stops opening Holdem and offers to buy it. Prices in other regions are set by the Store. There is no subscription. A free, open-source version without edge peek is also available.`,
   },
   {
     q: 'Which Windows versions are supported?',
@@ -177,7 +177,7 @@ export default function Home() {
               Microsoft Store
             </h3>
             <p className="text-night-muted mt-1 text-sm">
-              {STORE_PRICE} one-time purchase
+              {STORE_PRICE} one-time purchase · {STORE_TRIAL}
             </p>
             <ul className="mt-7 mb-9 flex-1 space-y-3 text-[15px]">
               {STORE_POINTS.map((p) => (

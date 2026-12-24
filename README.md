@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="https://apps.microsoft.com/detail/9NPKBTJ0SZ05?cid=github"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" width="200" /></a><br />
-  <sub>$4.99 one-time on the Microsoft Store · gets every new feature</sub>
+  <sub>$4.99 one-time on the Microsoft Store · 7-day free trial · gets every new feature</sub>
 </p>
 
 <p align="center">
@@ -74,7 +74,7 @@ New features ship in the Microsoft Store version. This repo is the open-source v
 
 | | Microsoft Store | Open source (this repo) |
 |---|---|---|
-| Price | $4.99 one-time | Free |
+| Price | $4.99 one-time, with a 7-day free trial | Free |
 | Features | Everything in the open-source version, plus edge peek, the new app icon and every new feature | Today's features, without edge peek |
 | Updates | Through the Microsoft Store | Through the built-in updater |
 
@@ -131,7 +131,7 @@ Project layout:
 ## ❓ FAQ
 
 **Is Holdem free?**
-The Microsoft Store version is a $4.99 one-time purchase and gets every new feature. A free, open-source version without edge peek (this repo) is also available.
+The Microsoft Store version is a $4.99 one-time purchase with a 7-day free trial, and gets every new feature. A free, open-source version without edge peek (this repo) is also available.
 
 **Windows versions?**
 Windows 10 version 1809 or later and Windows 11 (x64).

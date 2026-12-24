@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { SeoArticle, seoMetadata } from '../../components/seo-article'
-import { STORE_PRICE } from '@/lib/constants'
+import { STORE_PRICE, STORE_TRIAL } from '@/lib/constants'
 
 export const metadata: Metadata = seoMetadata({
   path: '/vs/tokri',
@@ -31,7 +31,7 @@ const faqs = [
   },
   {
     q: 'How much does Holdem cost?',
-    a: `Holdem is a one-time purchase on the Microsoft Store (${STORE_PRICE} in the US). A free, open-source version without edge peek is also available.`,
+    a: `Holdem is a one-time purchase on the Microsoft Store (${STORE_PRICE} in the US), with a ${STORE_TRIAL}. A free, open-source version without edge peek is also available.`,
   },
 ]
 
@@ -49,7 +49,7 @@ const related = [
 const ROWS: [string, string, string][] = [
   [
     'Price',
-    `${STORE_PRICE} one-time on the Microsoft Store. A free, open-source version without edge peek is also available.`,
+    `${STORE_PRICE} one-time on the Microsoft Store, with a ${STORE_TRIAL}. A free, open-source version without edge peek is also available.`,
     'Free, open source (MIT)',
   ],
   [

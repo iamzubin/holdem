@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
-import { OSS_SECTION_PATH } from '@/lib/constants'
+import { OSS_SECTION_PATH, STORE_TRIAL } from '@/lib/constants'
 import { StoreBadge } from './store-badge'
 
 // The one call to action used across the site: the Store badge first, the
@@ -24,7 +24,7 @@ export function GetHoldem({
     >
       <StoreBadge height={badgeHeight} />
       <p className="text-ink-subtle text-xs">
-        One-time purchase · Windows 10 and 11
+        {STORE_TRIAL} · One-time purchase · Windows 10 and 11
       </p>
       <Link
         href={OSS_SECTION_PATH}

@@ -82,6 +82,25 @@ export default function ChangelogPage() {
         </div>
         <div className="border-hairline bg-surface-1 rounded-xl border p-5">
           <div className="flex items-baseline justify-between gap-3">
+            <h2 className="text-xl font-bold">1.0.1</h2>
+            <span className="bg-lavender text-ink shrink-0 rounded-full px-3 py-1 text-xs font-medium">
+              Microsoft Store
+            </span>
+          </div>
+          <p className="text-ink-subtle mt-1 text-sm">18 December 2026</p>
+          <p className="text-ink-muted mt-2">
+            The shelf can hide itself after a set time however it was opened,
+            even while it holds items. Dragging items out can copy, move, or
+            work like Explorer, and Undo puts moved items back. Items can also
+            leave the shelf once you drag them out. All three are in Settings
+            &gt; Shelf, and the defaults work as before. Items whose file was
+            deleted or moved leave the shelf each time it opens, and starting
+            with Windows no longer flashes an empty window. The Edge peek
+            settings are translated into all 25 languages.
+          </p>
+        </div>
+        <div className="border-hairline bg-surface-1 rounded-xl border p-5">
+          <div className="flex items-baseline justify-between gap-3">
             <h2 className="text-xl font-bold">v3.3.0</h2>
             <span className="bg-success/15 text-success shrink-0 rounded-full px-3 py-1 text-xs font-medium">
               Open source
