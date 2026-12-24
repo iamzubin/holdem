@@ -54,7 +54,7 @@ export default function ChangelogPage() {
         >
           GitHub Releases
         </a>
-        . The free open-source version on GitHub has fewer features.
+        . The free open-source version on GitHub has no edge peek.
       </p>
 
       <div className="mt-8 space-y-4">

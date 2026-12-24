@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     q: 'How do Holdem and DropPoint differ technically?',
-    a: 'DropPoint is built on Electron and Node.js, and its release installers are about 54 to 78MB per asset. Holdem is built with Tauri and Rust, which use the Windows system webview instead of bundling Chromium. DropPoint is free and open source under GPL-3.0. Holdem is a one-time purchase on the Microsoft Store. A free, open-source version with fewer features is also available.',
+    a: 'DropPoint is built on Electron and Node.js, and its release installers are about 54 to 78MB per asset. Holdem is built with Tauri and Rust, which use the Windows system webview instead of bundling Chromium. DropPoint is free and open source under GPL-3.0. Holdem is a one-time purchase on the Microsoft Store. A free, open-source version without edge peek is also available.',
   },
   {
     q: 'How do you open each shelf?',
@@ -130,7 +130,7 @@ export default function VsDroppointPage() {
                 <td className="px-4 py-3 font-medium">Pricing &amp; license</td>
                 <td className="px-4 py-3">
                   {STORE_PRICE} one-time on the Microsoft Store. A free,
-                  open-source version with fewer features is also available.
+                  open-source version without edge peek is also available.
                 </td>
                 <td className="px-4 py-3">Free, open-source (GPL-3.0)</td>
               </tr>
@@ -304,7 +304,7 @@ export default function VsDroppointPage() {
           all three. Its multiple-instances model suits people who keep several
           staging piles open. DropPoint is also free and open source under
           GPL-3.0. Holdem is a one-time purchase on the Microsoft Store. A free,
-          open-source version with fewer features is also available.
+          open-source version without edge peek is also available.
         </p>
 
         <GetHoldem className="not-prose mt-6" />

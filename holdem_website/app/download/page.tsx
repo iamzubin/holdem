@@ -127,10 +127,10 @@ export default function DownloadPage() {
         <h2 className="text-lg font-medium">Open-source version</h2>
         <p className="text-ink-subtle mt-1 text-sm">Free · MIT license</p>
         <p className="text-ink-muted mt-4 text-sm leading-relaxed">
-          The GitHub build keeps the features it has today. It gets bug fixes
-          but no new features. It checks GitHub for updates and asks before
-          installing one. If you later install the Store version, it closes the
-          GitHub copy when it starts.
+          The GitHub build has no edge peek, so you open the shelf with a shake
+          or the hotkey. It gets bug fixes but no new features. It checks GitHub
+          for updates and asks before installing one. If you later install the
+          Store version, it closes the GitHub copy when it starts.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
           <ButtonLink

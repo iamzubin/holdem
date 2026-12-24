@@ -25,7 +25,7 @@ const howTo = {
     },
     {
       name: 'Drop on the shelf',
-      text: 'Drag onto the shelf when it peeks in from the screen edge, or shake the mouse to open it at the pointer, then drop.',
+      text: 'Shake the mouse to open the shelf at the pointer, then drop. In the Microsoft Store version, you can also drag onto the shelf when it peeks in from the screen edge.',
     },
     {
       name: 'Collect more',

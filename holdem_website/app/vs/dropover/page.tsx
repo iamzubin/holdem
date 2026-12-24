@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     q: "How does Holdem's price compare to Dropover's?",
-    a: `Dropover is a free download with a 14-day full trial. After the trial, a 3-second wait applies unless you buy Dropover Pro ($6.99 one-time). Holdem is a one-time purchase on the Microsoft Store (${STORE_PRICE} in the US) and has no wait timer. A free, open-source version with fewer features is also available.`,
+    a: `Dropover is a free download with a 14-day full trial. After the trial, a 3-second wait applies unless you buy Dropover Pro ($6.99 one-time). Holdem is a one-time purchase on the Microsoft Store (${STORE_PRICE} in the US) and has no wait timer. A free, open-source version without edge peek is also available.`,
   },
   {
     q: "Does Holdem work like Dropover's shelf?",
@@ -136,7 +136,7 @@ export default function VsDropoverPage() {
                 <td className="px-4 py-3 font-medium">Pricing</td>
                 <td className="px-4 py-3">
                   {STORE_PRICE} one-time on the Microsoft Store. A free,
-                  open-source version with fewer features is also available.
+                  open-source version without edge peek is also available.
                 </td>
                 <td className="px-4 py-3">
                   Free download; Dropover Pro $6.99 one-time in-app purchase

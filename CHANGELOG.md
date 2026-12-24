@@ -12,6 +12,8 @@ release — do not hand-edit it.
 
 - Website: the changelog page lists 3.3.1, and the open-source download
   links point to the 3.3.1 installer.
+- Website and README: say that the open-source version has no edge peek, and
+  that edge peek is in the Store version wherever a page describes it.
 
 ## [3.3.1] - 2026-12-24
 

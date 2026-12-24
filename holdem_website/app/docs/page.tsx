@@ -57,8 +57,8 @@ export default function DocsPage() {
         <Link href={OSS_SECTION_PATH} className="underline">
           open-source version
         </Link>{' '}
-        works the same way with fewer features. It has no edge peek, for
-        example.
+        works the same way but has no edge peek, so you open the shelf with a
+        shake or the hotkey.
       </p>
 
       <h2 className="mt-10 mb-4 text-2xl font-bold">2. Open the shelf</h2>

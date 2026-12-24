@@ -7,7 +7,7 @@ export const metadata: Metadata = seoMetadata({
   path: '/drag-and-drop-shelf-windows',
   title: 'A drag and drop shelf for Windows 10 and 11',
   description:
-    'Holdem is a drag and drop shelf for Windows. Drop files, images, links and text on a small floating window, go where you need, then drag them out. Edge peek, shake or Win+Shift+H opens it.',
+    'Holdem is a drag and drop shelf for Windows. Drop files, images, links and text on a small floating window, go where you need, then drag them out. Shake or Win+Shift+H opens it, and the Store version adds edge peek.',
   keywords: [
     'drag and drop shelf Windows',
     'file shelf Windows',
@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: 'What does Holdem cost?',
-    a: `Holdem is a one-time purchase of ${STORE_PRICE} in the US on the Microsoft Store. A free, open-source version with fewer features is also available.`,
+    a: `Holdem is a one-time purchase of ${STORE_PRICE} in the US on the Microsoft Store. A free, open-source version without edge peek is also available.`,
   },
 ]
 
