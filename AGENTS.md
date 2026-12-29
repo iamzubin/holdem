@@ -47,6 +47,11 @@ holdem_website/{app,components,hooks}
 - Website is Store-first: the Microsoft Store version ($4.99 one-time with a 7-day free trial, private `holdem-pro` repo) gets new features; this repo's open-source version gets bug fixes only. In site and doc copy, call it "the open-source version" and don't name its version number. Use `GetHoldem` (`app/components/get-holdem.tsx`) for calls to action, keep prices and versions in `lib/constants.ts`, and never call the Store version open source. Feature claims come from `holdem-store-launch/content/facts.md`; prices and versions from `holdem-store-launch/STATUS.md`.
 - Both projects use Tailwind 4.x with CSS-based config (no `tailwind.config.js`): `app/` via `@tailwindcss/vite` with theme tokens in `src/global.css` and animations from `tw-animate-css`; `holdem_website/` via PostCSS, light theme tokens in `app/globals.css`.
 
+## Website: crawler counts and IndexNow
+
+- `holdem_website/middleware.ts` counts visits from AI crawlers (the names in `lib/crawlers.ts`) as `ai_crawler_visit` events in PostHog, with the crawler and the page. It runs only for requests whose User-Agent names a crawler, and never for `update.json`. It sends nothing unless `POSTHOG_KEY` is set in Vercel > Settings > Environment Variables. A new crawler name goes in both `lib/crawlers.ts` and the matcher in `middleware.ts`, which Next.js needs as plain text.
+- `.github/workflows/indexnow.yml` runs `holdem_website/scripts/indexnow.mjs` after each production deploy. It sends the page addresses from the live sitemap to `api.indexnow.org`. The key is the name and content of a text file in `holdem_website/public/`. It is public by design. To change it, rename that file, put the new key inside it, and set the same key in the script.
+
 ## This repo and the Store version
 
 Since 2026-11-16 this open-source version gets bug fixes only. New features go to the Microsoft Store version, which is built from the private repo `iamzubin/holdem-pro` and sells for $4.99 with a 7-day free trial (https://apps.microsoft.com/detail/9NPKBTJ0SZ05). Don't add features here unless the user asks for that change in this repo. Store links carry a `cid` parameter (`?cid=github`, `?cid=website`, `?cid=app`) so Partner Center shows where each click came from.

@@ -30,6 +30,10 @@ release — do not hand-edit it.
   160 characters, its questions are headings, the brand has its own
   structured data, the footer has a Contact link, and every response
   carries four security headers.
+- Website: visits from AI crawlers are counted in PostHog, by crawler and
+  page, once `POSTHOG_KEY` is set in Vercel. After each production deploy a
+  workflow sends the sitemap's page addresses to IndexNow, so Bing crawls
+  them again.
 
 ## [3.3.1] - 2026-12-24
 
