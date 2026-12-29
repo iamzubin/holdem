@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: '%s | Holdem',
   },
   description:
-    'Holdem is a drag-and-drop file shelf for Windows 10 and 11. To move files between windows and apps, drop them on the shelf, switch, then drag them out. On the Microsoft Store.',
+    'Holdem is a drag-and-drop file shelf for Windows 10 and 11. To move files between windows and apps, drop them on the shelf, switch, then drag them out.',
   // Google Search Console: set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION in Vercel
   // env vars to emit the google-site-verification meta tag.
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
@@ -56,6 +56,8 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    // Lets Google show the full-size preview image with a result.
+    'max-image-preview': 'large',
   },
   openGraph: {
     title: 'Holdem: Dropover for Windows, a drag and drop file shelf',
@@ -141,6 +143,26 @@ export default function RootLayout({
         sameAs: [STORE_LISTING_URL],
         author: { '@id': `${WEBSITE_URL}/#author` },
         publisher: { '@id': `${WEBSITE_URL}/#author` },
+        brand: { '@id': `${WEBSITE_URL}/#brand` },
+      },
+      {
+        // The Holdem project as a named thing of its own, so search and
+        // answer engines can tell it from the card game and tie the site,
+        // the Store listing and the repo to one name.
+        '@type': 'Organization',
+        '@id': `${WEBSITE_URL}/#brand`,
+        name: 'Holdem',
+        url: WEBSITE_URL,
+        logo: `${WEBSITE_URL}/holdem-icon.svg`,
+        description:
+          'Holdem makes a drag-and-drop file shelf for Windows 10 and 11.',
+        founder: { '@id': `${WEBSITE_URL}/#author` },
+        sameAs: [STORE_LISTING_URL, GITHUB_REPO],
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'customer support',
+          url: `${GITHUB_REPO}/issues/new`,
+        },
       },
       {
         // The open-source build is a separate product with fewer features,

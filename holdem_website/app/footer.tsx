@@ -52,6 +52,14 @@ export function Footer() {
         >
           GitHub
         </a>
+        <a
+          href={`${GITHUB_REPO}/issues/new`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-ink-subtle hover:text-ink"
+        >
+          Contact
+        </a>
       </nav>
     </footer>
   )
