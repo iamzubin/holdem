@@ -3,9 +3,17 @@ import { WEBSITE_URL } from '@/lib/constants'
 import { GetHoldem } from './get-holdem'
 
 // Shown on the page and in the Article schema. Change it when the copy
-// changes.
+// changes. A page whose copy changed on another day passes its own `updated`.
 const UPDATED = '2026-12-18'
-const UPDATED_LABEL = 'December 18, 2026'
+
+function dateLabel(isoDate: string) {
+  return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
+}
 
 export interface Faq {
   q: string
@@ -28,6 +36,7 @@ export function SeoArticle({
   faqs,
   howTo,
   related,
+  updated = UPDATED,
   children,
 }: {
   path: string
@@ -37,6 +46,8 @@ export function SeoArticle({
   faqs: Faq[]
   howTo?: HowTo
   related: { href: string; label: string }[]
+  // ISO date (YYYY-MM-DD) of the page's last copy change.
+  updated?: string
   children: React.ReactNode
 }) {
   const url = `${WEBSITE_URL}${path}`
@@ -56,7 +67,7 @@ export function SeoArticle({
       '@type': 'Article',
       headline: title,
       url,
-      dateModified: UPDATED,
+      dateModified: updated,
       inLanguage: 'en',
       author: { '@id': `${WEBSITE_URL}/#author` },
       publisher: { '@id': `${WEBSITE_URL}/#author` },
@@ -117,7 +128,7 @@ export function SeoArticle({
         </h1>
         <p className="lead">{lead}</p>
         <p className="text-ink-subtle !mt-0 text-xs">
-          Updated <time dateTime={UPDATED}>{UPDATED_LABEL}</time>
+          Updated <time dateTime={updated}>{dateLabel(updated)}</time>
         </p>
 
         {howTo && (

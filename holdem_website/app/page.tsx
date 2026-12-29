@@ -44,6 +44,14 @@ const FAQS = [
     q: 'Is Holdem a Dropover alternative for Windows?',
     a: 'Yes. Dropover is Mac-only. Holdem brings the same shelf to Windows, built with Tauri and Rust.',
   },
+  {
+    q: 'I move files all day on Windows. Will Holdem help?',
+    a: 'Yes, when the files go into another app or come from several folders. Drop them on the shelf, switch to the email, chat, upload page or folder, then drag them out. For moves between two folders you can see at once, File Explorer or a dual-pane file manager is enough. For large transfers, use a copy tool such as TeraCopy.',
+  },
+  {
+    q: 'Is Holdem a file manager?',
+    a: 'No. Holdem is a drag and drop shelf. It holds files while you move between windows, and it works next to File Explorer or any file manager, including Files, OneCommander, Directory Opus and Total Commander.',
+  },
 ]
 
 const faqSchema = {
@@ -257,10 +265,17 @@ export default function Home() {
           More in the{' '}
           <Link href="/docs" className="hover:text-ink underline">
             docs
-          </Link>{' '}
-          and the{' '}
+          </Link>
+          , the{' '}
           <Link href="/changelog" className="hover:text-ink underline">
             changelog
+          </Link>{' '}
+          and the guide to{' '}
+          <Link
+            href="/guides/apps-for-moving-files-windows"
+            className="hover:text-ink underline"
+          >
+            apps for moving files on Windows
           </Link>
           .
         </p>

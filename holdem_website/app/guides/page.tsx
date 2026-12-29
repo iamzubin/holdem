@@ -7,15 +7,22 @@ export const metadata: Metadata = seoMetadata({
   path: '/guides',
   title: 'Holdem guides: moving files on Windows',
   description:
-    'Step-by-step guides for moving files between windows, collecting files from several folders, and dragging Outlook emails and attachments on Windows 10 and 11.',
+    'Guides for moving files on Windows 10 and 11: which app suits which job, moving files between windows, collecting files from several folders, and dragging Outlook emails and attachments.',
   keywords: [
     'Holdem guides',
     'move files Windows guide',
     'drag and drop tips Windows',
+    'apps for moving files Windows',
   ],
 })
 
 const GUIDES = [
+  {
+    href: '/guides/apps-for-moving-files-windows',
+    title: 'Apps for moving files on Windows',
+    blurb:
+      'File managers, copy tools, sorters, search and shelves, sorted by the kind of move each one suits.',
+  },
   {
     href: '/guides/move-files-between-windows',
     title: 'Move files between windows',
@@ -27,6 +34,12 @@ const GUIDES = [
     title: 'Collect files from several folders',
     blurb:
       'Pick files as you browse a big folder tree, then drag them all out at once.',
+  },
+  {
+    href: '/guides/attach-files-from-different-folders',
+    title: 'Attach files from different folders to one email',
+    blurb:
+      'The Attach dialog selects files in one folder at a time. Four ways around it.',
   },
   {
     href: '/guides/drag-outlook-emails-and-attachments',

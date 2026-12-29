@@ -53,6 +53,10 @@ const related = [
     href: '/guides/drag-outlook-emails-and-attachments',
     label: 'Outlook emails and attachments',
   },
+  {
+    href: '/guides/apps-for-moving-files-windows',
+    label: 'Apps for moving files on Windows',
+  },
   { href: '/vs', label: 'Compare shelf apps' },
   { href: '/download', label: 'Download' },
 ]

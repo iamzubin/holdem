@@ -67,6 +67,10 @@ const related = [
     label: 'Move files between windows',
   },
   {
+    href: '/guides/attach-files-from-different-folders',
+    label: 'Attach files from different folders',
+  },
+  {
     href: '/guides/drag-outlook-emails-and-attachments',
     label: 'Outlook emails and attachments',
   },

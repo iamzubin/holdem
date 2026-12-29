@@ -19,6 +19,13 @@ release — do not hand-edit it.
   Store version asks the Store about the free trial and the price.
 - Website and README: the Store version has a 7-day free trial.
 - Website: the changelog page lists the Store's 1.0.1 release.
+- Website: a new guide, "Apps for moving files on Windows", sorts file
+  managers, copy tools, sorters, search and shelves by the kind of move each
+  one suits. The home page title names the app's category, its questions say
+  that Holdem is not a file manager, and `llms.txt` says when Holdem fits.
+- Website: a new guide on attaching files from different folders to one
+  email, a comparison with DropIt, and the ways Windows itself moves a file
+  to another app in the guide on moving files between windows.
 
 ## [3.3.1] - 2026-12-24
 

@@ -4,7 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Compare Holdem vs Dropover, Yoink, Dropshelf & DropPoint',
   description:
-    'See how Holdem, a drag-and-drop shelf for Windows on the Microsoft Store, compares with Dropover, Yoink, Dropshelf and DropPoint.',
+    'See how Holdem, a drag-and-drop shelf for Windows on the Microsoft Store, compares with Dropover, Yoink, Dropshelf, DropPoint and Tokri.',
   alternates: {
     canonical: 'https://holdem.iamzub.in/vs',
   },
@@ -41,6 +41,12 @@ const COMPARISONS = [
     blurb:
       'Tokri is free and cross-platform. Holdem adds edge peek, a hotkey, several shelves and Outlook drops.',
   },
+  {
+    href: '/vs/dropit',
+    title: 'Holdem vs DropIt',
+    blurb:
+      'DropIt sorts files into folders by rules. Holdem holds files while you move between windows. Different jobs.',
+  },
 ]
 
 export default function VsIndex() {
@@ -51,7 +57,8 @@ export default function VsIndex() {
       </Link>
       <h1 className="mt-6 text-2xl font-bold">Compare Holdem</h1>
       <p className="text-ink-muted mt-2">
-        See how Holdem compares with other drag-and-drop shelves.
+        See how Holdem compares with other drag-and-drop shelves, and with
+        DropIt, a file sorter.
       </p>
       <div className="mt-6 grid gap-3">
         {COMPARISONS.map((c) => (

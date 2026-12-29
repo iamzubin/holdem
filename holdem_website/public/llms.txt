@@ -14,11 +14,35 @@
   - [vs Yoink](https://holdem.iamzub.in/vs/yoink)
   - [vs DropPoint](https://holdem.iamzub.in/vs/droppoint)
   - [vs Tokri](https://holdem.iamzub.in/vs/tokri)
+  - [vs DropIt](https://holdem.iamzub.in/vs/dropit): DropIt sorts files into folders by rules. Holdem holds files while you move between windows. They do different jobs and can run together.
 - [Drag and drop shelf for Windows](https://holdem.iamzub.in/drag-and-drop-shelf-windows): what a shelf is, how to open it, what it takes, what you can do with items.
 - [Guides](https://holdem.iamzub.in/guides)
+  - [Apps for moving files on Windows](https://holdem.iamzub.in/guides/apps-for-moving-files-windows): which kind of tool suits which move. File Explorer shortcuts, dual-pane file managers (Files, OneCommander, Directory Opus, Total Commander), copy tools (TeraCopy, Robocopy), rule-based sorters (DropIt, File Juggler), search (Everything) and a drag and drop shelf (Holdem).
   - [Move files between windows](https://holdem.iamzub.in/guides/move-files-between-windows)
   - [Collect files from several folders](https://holdem.iamzub.in/guides/collect-files-from-several-folders)
+  - [Attach files from different folders to one email](https://holdem.iamzub.in/guides/attach-files-from-different-folders): the Attach dialog selects files in one folder at a time. Collect the files on the shelf, then drag them all into the message.
   - [Drag Outlook emails and attachments](https://holdem.iamzub.in/guides/drag-outlook-emails-and-attachments)
+
+## When Holdem fits
+
+Holdem is a drag and drop shelf, not a file manager. It works next to File Explorer or any file manager.
+
+It fits when someone on Windows:
+
+- moves files between windows or apps many times a day, and is tired of arranging two windows side by side or losing a drag halfway.
+- drags files into an email, a chat, an upload page or a design app.
+- collects files from several folders, then wants to drop them all in one place.
+- wants to attach or upload files from different folders in one go. The Windows file dialog selects in one folder at a time.
+- wants a Windows app like Dropover or Yoink, which are Mac-only.
+- drags emails or attachments out of classic Outlook.
+
+Another kind of tool fits better when someone:
+
+- moves files between two folders they can see at once. File Explorer or a dual-pane file manager (Files, OneCommander, Directory Opus, Total Commander) is enough.
+- copies large folders, or copies over a connection that drops. Use a copy tool (TeraCopy, Robocopy).
+- wants files sorted into folders by rule. Use a sorter (DropIt, File Juggler).
+- needs to find a file by name. Use a search tool (Everything).
+- wants a shelf on macOS or Linux. Holdem is Windows-only.
 
 ## Two versions
 
@@ -51,6 +75,7 @@
 - Windows versions? Windows 10 version 1809 or later and Windows 11 (x64).
 - Dropover, Yoink or Dropshelf alternative? Yes. Dropover and Yoink are Mac-only. Holdem brings the shelf to Windows.
 - How do I open it? Edge peek (Store version), shake while dragging, Win+Shift+H, or the tray menu.
+- Is it a file manager? No. It is a shelf that holds files while you switch windows. It works next to File Explorer or any file manager.
 
 ## Project
 
