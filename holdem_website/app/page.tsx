@@ -117,7 +117,9 @@ export default function Home() {
           height={88}
           className="size-[72px] drop-shadow-[0_12px_20px_rgb(68_80_191/0.25)] sm:size-[88px]"
         />
-        <p className="text-ink-muted mt-4 text-[15px]">Holdem for Windows</p>
+        <p className="text-ink-muted mt-4 text-[15px]">
+          Holdem, a drag and drop shelf for Windows
+        </p>
         <h1 className="mt-5 max-w-4xl text-[2.2rem] leading-[1.04] font-light tracking-[-0.045em] sm:text-6xl md:text-7xl">
           A shelf for your files,
           <br />
