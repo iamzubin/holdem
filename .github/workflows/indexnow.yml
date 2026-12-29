@@ -1,0 +1,27 @@
+name: indexnow
+
+# After each production deploy of the website, tells Bing and the other
+# IndexNow search engines to crawl the pages again. It sends the public page
+# addresses from the sitemap and nothing else.
+
+permissions:
+  contents: read
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+jobs:
+  submit:
+    name: Submit pages
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node holdem_website/scripts/indexnow.mjs

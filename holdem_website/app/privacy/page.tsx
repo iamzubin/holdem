@@ -188,6 +188,12 @@ export default function PrivacyPage() {
           Analytics. Google Analytics uses cookies. They record pages viewed,
           the referring site, browser, device type, and country.
         </p>
+        <p>
+          It also counts visits from the crawlers of AI assistants and search
+          engines, such as GPTBot and Bingbot. For each one it records the
+          crawler&apos;s name and the page it read, in PostHog. Visits by people
+          are not part of that count.
+        </p>
       </Section>
 
       <Section title="Children">
