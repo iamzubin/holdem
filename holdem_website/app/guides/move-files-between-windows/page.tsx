@@ -13,6 +13,8 @@ export const metadata: Metadata = seoMetadata({
     'drag and drop between apps',
     'drag files without side by side',
     'move files between folders Windows',
+    'drag file to taskbar Windows 11',
+    'drag and drop to another app Windows 11',
   ],
 })
 
@@ -59,6 +61,14 @@ const faqs = [
     q: 'Does dropping a file on the shelf move it?',
     a: 'No. A dropped file stays where it is, and Holdem remembers its location. Where it ends up depends on the app you drag it into.',
   },
+  {
+    q: 'Can I drag a file onto a taskbar button in Windows 11?',
+    a: 'Not onto the button itself. Hold the file over the button until its window comes forward, then drop the file inside the window. A shelf skips the wait: drop the file on the shelf, click the taskbar button as usual, then drag the file out.',
+  },
+  {
+    q: 'How do I drag a file to another app without holding the mouse button the whole way?',
+    a: 'Put the file down in between. Drop it on a shelf such as Holdem, let go of the mouse, switch to the other app, then drag it off the shelf. Windows also has ClickLock, which keeps the button held for you after a short press.',
+  },
 ]
 
 const related = [
@@ -74,6 +84,14 @@ const related = [
     href: '/guides/drag-outlook-emails-and-attachments',
     label: 'Outlook emails and attachments',
   },
+  {
+    href: '/guides/attach-files-from-different-folders',
+    label: 'Attach files from different folders',
+  },
+  {
+    href: '/guides/apps-for-moving-files-windows',
+    label: 'Apps for moving files on Windows',
+  },
   { href: '/download', label: 'Download' },
 ]
 
@@ -87,6 +105,7 @@ export default function MoveFilesGuide() {
       faqs={faqs}
       howTo={howTo}
       related={related}
+      updated="2026-12-29"
     >
       <h2>The problem with a long drag</h2>
       <p>
@@ -95,6 +114,39 @@ export default function MoveFilesGuide() {
         slow and easy to get wrong. Finding a folder three levels deep while
         dragging is harder still. You end up arranging two windows side by side,
         or copying the files and pasting them later.
+      </p>
+
+      <h2>What Windows offers without another app</h2>
+      <ul>
+        <li>
+          <strong>Hover over the taskbar.</strong> While dragging, hold the file
+          over the target app&apos;s taskbar button until its window comes
+          forward, then drop the file inside the window. Dropping on the button
+          itself does nothing.
+        </li>
+        <li>
+          <strong>Alt+Tab while dragging.</strong> Keep the mouse button down,
+          press Alt+Tab to switch to the target window, then drop.
+        </li>
+        <li>
+          <strong>Copy and paste.</strong> Select the file in File Explorer and
+          press Ctrl+C. Many apps, including Outlook and Teams, take the file
+          when you press Ctrl+V in them.
+        </li>
+        <li>
+          <strong>Snap two windows.</strong> Win+Left and Win+Right put the
+          source and the target side by side before you drag.
+        </li>
+        <li>
+          <strong>ClickLock.</strong> In Control Panel, open Mouse and turn on
+          ClickLock on the Buttons tab. A short press then holds the button for
+          you until you click again.
+        </li>
+      </ul>
+      <p>
+        These work when the target is already open and easy to reach. They get
+        slow when you need to open the target first, or when the files come from
+        several places.
       </p>
 
       <h2>How the shelf helps</h2>

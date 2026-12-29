@@ -29,11 +29,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://holdem.iamzub.in'),
   title: {
-    default: 'Holdem - Dropover for Windows',
+    default: 'Holdem: Dropover for Windows, a drag and drop file shelf',
     template: '%s | Holdem',
   },
   description:
-    'Holdem is a drag-and-drop file shelf for Windows, on the Microsoft Store. Drop files on it, go to another folder, email or chat, then drag them out. The shelf peeks in from the screen edge when you start a drag.',
+    'Holdem is a drag-and-drop file shelf for Windows 10 and 11. To move files between windows and apps, drop them on the shelf, switch, then drag them out. On the Microsoft Store.',
   // Google Search Console: set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION in Vercel
   // env vars to emit the google-site-verification meta tag.
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
@@ -47,6 +47,8 @@ export const metadata: Metadata = {
     'DropPoint alternative',
     'file shelf Windows',
     'drag drop utility',
+    'move files between windows',
+    'app for moving files Windows',
   ],
   alternates: {
     canonical: 'https://holdem.iamzub.in',
@@ -56,7 +58,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: 'Holdem - Dropover for Windows',
+    title: 'Holdem: Dropover for Windows, a drag and drop file shelf',
     description:
       'A drag-and-drop file shelf for Windows. Collect files from several places, then drag them all out at once. Get it from the Microsoft Store.',
     url: 'https://holdem.iamzub.in',
@@ -75,7 +77,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@iamzub_in',
     creator: '@iamzub_in',
-    title: 'Holdem - Dropover for Windows',
+    title: 'Holdem: Dropover for Windows, a drag and drop file shelf',
     description:
       'A drag-and-drop file shelf for Windows. Get it from the Microsoft Store.',
     images: ['/og.png'],
