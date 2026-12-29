@@ -26,6 +26,10 @@ release — do not hand-edit it.
 - Website: a new guide on attaching files from different folders to one
   email, a comparison with DropIt, and the ways Windows itself moves a file
   to another app in the guide on moving files between windows.
+- Website: fixes from a site audit. The home page description fits in
+  160 characters, its questions are headings, the brand has its own
+  structured data, the footer has a Contact link, and every response
+  carries four security headers.
 
 ## [3.3.1] - 2026-12-24
 
